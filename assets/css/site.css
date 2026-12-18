@@ -79,8 +79,11 @@ img { max-width: 100%; height: auto; display: block; }
   background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 1px no-repeat; transition: background-size .35s ease;
   border: 0; border-radius: 0; background-color: transparent;
 }
-.site-nav a:hover, .site-nav a[aria-current], .theme-toggle:hover { background-size: 100% 1px; }
-.theme-toggle { color: var(--muted); }
+.site-nav a:hover, .site-nav a[aria-current] { background-size: 100% 1px; }
+.site-nav .theme-toggle { display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 50%; color: var(--ink); background: transparent; transition: background-color .2s; }
+.site-nav .theme-toggle:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.site-nav .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { display: block; width: 18px; height: 18px; }
 
 /* Sections */
 .band { padding-block: clamp(48px, 7vw, 104px); border-top: 1px solid var(--rule); }

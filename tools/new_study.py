@@ -49,7 +49,7 @@ STUB = """<!DOCTYPE html>
       <a href="/about.html" data-p="about">About</a>
       <a href="/#work" data-p="work">Work</a>
       <a href="#contact" data-p="contact">Contact</a>
-      <button class="theme-toggle" type="button" hidden>Dark mode</button>
+      <button class="theme-toggle" type="button" aria-label="Toggle colour theme" hidden></button>
     </nav>
   </div>
 </header>
