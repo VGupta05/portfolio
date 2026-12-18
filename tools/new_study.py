@@ -66,7 +66,7 @@ STUB = """<!DOCTYPE html>
     <div class="say">
       <h2>Say hello</h2>
       <div class="mail"><a href="mailto:hello@vardaangupta.com" data-cursor="Email">hello@vardaangupta.com</a><button type="button" class="fill" id="copy" data-copy="hello@vardaangupta.com">Copy</button><span id="copied" aria-live="polite"></span></div>
-      <div class="links"><a href="https://www.linkedin.com/in/var-gupta" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/VGupta05" target="_blank" rel="noopener">GitHub</a><a href="/assets/resume-web.pdf" data-resume data-cursor="View">Résumé</a></div>
+      <div class="links"><a href="https://www.linkedin.com/in/var-gupta" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/VGupta05" target="_blank" rel="noopener">GitHub</a><a href="/assets/resume-web.pdf?v=2" data-resume data-cursor="View">Résumé</a></div>
     </div>
     <div class="base">
       <div class="clocks"><span>Seattle <b id="sea">--:--</b></span><span>Minneapolis <b id="msp">--:--</b></span><span id="updated"></span></div>

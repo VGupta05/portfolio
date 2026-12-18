@@ -43,10 +43,17 @@
     // A click on the backdrop lands on the dialog itself, not on the panel inside it.
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener("close", function () {
+      cursor(document.body);
       document.documentElement.classList.remove("resume-open");
       if (opener) opener.focus();
     });
     document.body.appendChild(dlg);
+  }
+
+  // The dialog sits in the top layer, above every z-index, so the custom cursor
+  // from site.js moves inside it while it is open and back to the body after.
+  function cursor(parent) {
+    document.querySelectorAll(".cur-dot, .cur-tag").forEach(function (n) { parent.appendChild(n); });
   }
 
   function open(link) {
@@ -61,6 +68,7 @@
       frameBox.appendChild(el("iframe", { src: url + "#toolbar=0&navpanes=0&view=FitH", title: "Résumé preview" }));
     }
     document.documentElement.classList.add("resume-open");
+    cursor(dlg);
     dlg.showModal();
     track("resume_open");
   }
