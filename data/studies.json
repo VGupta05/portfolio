@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "placeholder-study",
+    "status": "live",
+    "number": 1,
+    "title": "Placeholder study title",
+    "role": "Placeholder role",
+    "headline": "Placeholder headline: metric changed by 000%."
+  },
+  {
+    "slug": "placeholder-study-two",
+    "status": "coming-soon",
+    "number": 2,
+    "title": "Placeholder study two",
+    "role": "Placeholder role",
+    "headline": ""
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "slug": "placeholder-study",
+  "status": "live",
+  "number": 1,
+  "title": "Placeholder study title",
+  "role": "Placeholder role",
+  "question": "Placeholder question: did metric 000 change after event 000?",
+  "headline": "Placeholder headline: metric changed by 000%.",
+  "data": {
+    "name": "Placeholder dataset",
+    "url": "https://example.com/placeholder-data",
+    "license": "Placeholder licence",
+    "credit": "Placeholder credit line",
+    "notes": [
+      "Placeholder data note: 000 rows removed as duplicates.",
+      "Placeholder data note: date range 0000 to 0000."
+    ]
+  },
+  "sql": [
+    {
+      "title": "Placeholder query",
+      "file": "sql/01_placeholder.sql",
+      "summary": "Placeholder summary: returns one row with value 000."
+    }
+  ],
+  "python": [
+    {
+      "title": "Placeholder script",
+      "file": "python/placeholder.py",
+      "summary": "Placeholder summary: prints 000."
+    }
+  ],
+  "dashboards": {
+    "tableau": {
+      "url": "https://public.tableau.com/views/Placeholder/Placeholder",
+      "mobileImage": "img/dashboard-placeholder.svg",
+      "alt": "Placeholder dashboard image with no data."
+    },
+    "powerbi": null
+  },
+  "findings": [
+    { "text": "Placeholder finding: 000 units, up 000%.", "evidence": "sql/01_placeholder.sql" },
+    { "text": "Placeholder finding: segment 000 accounts for 000% of total.", "evidence": "python/placeholder.py" }
+  ],
+  "nextSteps": [
+    "Placeholder next step one.",
+    "Placeholder next step two."
+  ],
+  "caveats": [
+    "Placeholder caveat one.",
+    "Placeholder caveat two."
+  ]
+}
