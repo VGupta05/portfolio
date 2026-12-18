@@ -3,38 +3,140 @@
   "title": "Case study",
   "description": "One file per study at case-studies/<slug>/study.json. data/studies.json holds the same slug, status, number, title, role and headline for the Home cards.",
   "type": "object",
-  "required": ["slug", "status", "number", "title", "role", "question", "headline", "data", "sql", "python", "dashboards", "findings", "nextSteps", "caveats"],
+  "required": [
+    "slug",
+    "status",
+    "number",
+    "title",
+    "role",
+    "question",
+    "headline",
+    "data",
+    "sql",
+    "python",
+    "dashboards",
+    "findings",
+    "nextSteps",
+    "caveats"
+  ],
   "additionalProperties": false,
   "properties": {
-    "slug": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "Folder name and URL segment, for example retail-reorder." },
-    "status": { "enum": ["coming-soon", "live"], "description": "coming-soon shows the Home card with no link. live shows the headline and links to the page." },
-    "number": { "type": "integer", "minimum": 1 },
-    "title": { "type": "string" },
-    "role": { "type": "string", "description": "Which target role the study speaks to, for example Pricing / category." },
-    "question": { "type": "string", "description": "The business question in one sentence." },
-    "headline": { "type": "string", "description": "One-sentence finding for the Home card. Empty while coming-soon." },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Folder name and URL segment, for example retail-reorder."
+    },
+    "status": {
+      "enum": [
+        "coming-soon",
+        "live",
+        "sample"
+      ],
+      "description": "coming-soon shows a short page with the question and data sources, and no results. live shows the full page. sample is a dev fixture with made-up numbers: its page is noindex and its Home tag shows only on localhost."
+    },
+    "number": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string",
+      "description": "Which target role the study speaks to, for example Pricing / category."
+    },
+    "question": {
+      "type": "string",
+      "description": "The business question in one sentence."
+    },
+    "headline": {
+      "type": "string",
+      "description": "One-sentence finding for the Home card. Empty while coming-soon."
+    },
     "data": {
       "type": "object",
-      "required": ["name", "url", "license", "credit", "notes"],
+      "required": [
+        "name",
+        "url",
+        "license",
+        "credit",
+        "notes"
+      ],
       "additionalProperties": false,
       "properties": {
-        "name": { "type": "string" },
-        "url": { "type": "string", "format": "uri" },
-        "license": { "type": "string", "description": "For example CC BY 4.0." },
-        "credit": { "type": "string", "description": "The credit line the license requires." },
-        "notes": { "type": "array", "items": { "type": "string" }, "description": "Data notes shown on the page, such as placeholder values in the GA4 sample." }
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "license": {
+          "type": "string",
+          "description": "For example CC BY 4.0."
+        },
+        "credit": {
+          "type": "string",
+          "description": "The credit line the license requires."
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Data notes shown on the page, such as placeholder values in the GA4 sample."
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "id",
+              "url",
+              "description"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          }
+        }
       }
     },
     "sql": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["title", "file"],
+        "required": [
+          "title",
+          "file"
+        ],
         "additionalProperties": false,
         "properties": {
-          "title": { "type": "string" },
-          "file": { "type": "string", "description": "Path inside the study folder, for example sql/01_clean.sql. The page fetches this file." },
-          "summary": { "type": "string", "description": "One line on what the query does." }
+          "title": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string",
+            "description": "Path inside the study folder, for example sql/01_clean.sql. The page fetches this file."
+          },
+          "summary": {
+            "type": "string",
+            "description": "One line on what the query does."
+          }
         }
       }
     },
@@ -42,47 +144,93 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["title", "file"],
+        "required": [
+          "title",
+          "file"
+        ],
         "additionalProperties": false,
         "properties": {
-          "title": { "type": "string" },
-          "file": { "type": "string" },
-          "notebook": { "type": "string", "description": "Optional .ipynb path. The page links to it on GitHub." },
-          "summary": { "type": "string" }
+          "title": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string"
+          },
+          "notebook": {
+            "type": "string",
+            "description": "Optional .ipynb path. The page links to it on GitHub."
+          },
+          "summary": {
+            "type": "string"
+          }
         }
       }
     },
     "dashboards": {
       "type": "object",
-      "required": ["tableau", "powerbi"],
+      "required": [
+        "tableau",
+        "powerbi"
+      ],
       "additionalProperties": false,
       "properties": {
         "tableau": {
           "oneOf": [
-            { "type": "null" },
+            {
+              "type": "null"
+            },
             {
               "type": "object",
-              "required": ["url", "mobileImage", "alt"],
+              "required": [
+                "url",
+                "mobileImage",
+                "alt"
+              ],
               "additionalProperties": false,
               "properties": {
-                "url": { "type": "string", "format": "uri", "description": "Public Tableau Public URL." },
-                "mobileImage": { "type": "string", "description": "Static image shown under 768 px, path inside the study folder." },
-                "alt": { "type": "string" }
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "Public Tableau Public URL."
+                },
+                "mobileImage": {
+                  "type": "string",
+                  "description": "Static image shown under 768 px, path inside the study folder."
+                },
+                "alt": {
+                  "type": "string"
+                }
               }
             }
           ]
         },
         "powerbi": {
           "oneOf": [
-            { "type": "null" },
+            {
+              "type": "null"
+            },
             {
               "type": "object",
-              "required": ["screenshots", "file", "alt"],
+              "required": [
+                "screenshots",
+                "file",
+                "alt"
+              ],
               "additionalProperties": false,
               "properties": {
-                "screenshots": { "type": "array", "items": { "type": "string" } },
-                "file": { "type": "string", "description": "Path to the .pbix file." },
-                "alt": { "type": "string" }
+                "screenshots": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "file": {
+                  "type": "string",
+                  "description": "Path to the .pbix file."
+                },
+                "alt": {
+                  "type": "string"
+                }
               }
             }
           ]
@@ -93,15 +241,191 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["text", "evidence"],
+        "required": [
+          "text",
+          "evidence"
+        ],
         "additionalProperties": false,
         "properties": {
-          "text": { "type": "string" },
-          "evidence": { "type": "string", "description": "The query file or output that produces every number in text. Used by the numbers audit." }
+          "text": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string",
+            "description": "The query file or output that produces every number in text. Used by the numbers audit."
+          },
+          "figure": {
+            "type": "string",
+            "description": "Optional big number shown beside the finding."
+          }
         }
       }
     },
-    "nextSteps": { "type": "array", "items": { "type": "string" }, "description": "What you would do next on the job." },
-    "caveats": { "type": "array", "items": { "type": "string" }, "description": "Limits of the data and the method." }
+    "nextSteps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "What you would do next on the job."
+    },
+    "caveats": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Limits of the data and the method."
+    },
+    "tag": {
+      "type": "object",
+      "required": [
+        "value",
+        "caption"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      },
+      "description": "The big number on the Home shelf tag. Copied into data/studies.json."
+    },
+    "figures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "value",
+          "label",
+          "evidence"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string",
+            "description": "Query file or output that produces the number."
+          }
+        }
+      },
+      "description": "Headline figures at the top of the page."
+    },
+    "cleaning": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "What was done to make the data comparable."
+    },
+    "chart": {
+      "type": "object",
+      "required": [
+        "file",
+        "caption",
+        "alt",
+        "series"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "Small aggregated CSV inside the study folder. First column is the x label."
+        },
+        "caption": {
+          "type": "string"
+        },
+        "alt": {
+          "type": "string"
+        },
+        "series": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "key",
+              "label",
+              "color"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "type": "string",
+                "description": "CSV column name."
+              },
+              "label": {
+                "type": "string"
+              },
+              "color": {
+                "enum": [
+                  "accent",
+                  "ink",
+                  "muted"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "story": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ask",
+          "answer",
+          "show",
+          "evidence"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "ask": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          },
+          "show": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "focus": {
+            "type": "string"
+          },
+          "shade": {
+            "type": "object",
+            "required": [
+              "from",
+              "to"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "from": {
+                "type": "integer"
+              },
+              "to": {
+                "type": "integer"
+              }
+            }
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "One entry per scroll step. show lists the series keys drawn at that step."
+    },
+    "findingsTitle": {
+      "type": "string"
+    }
   }
 }

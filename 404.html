@@ -5,40 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found · Vardaan Gupta</title>
 <meta name="description" content="Page not found.">
+<link rel="canonical" href="https://vardaangupta.com/404.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Page not found · Vardaan Gupta">
+<meta property="og:description" content="Page not found.">
+<meta property="og:url" content="https://vardaangupta.com/404.html">
+<meta name="twitter:card" content="summary">
 <meta name="robots" content="noindex">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="preload" href="/assets/fonts/EBGaramond-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
 </head>
-<body>
+<body data-page="none">
 <a class="skip" href="#main">Skip to content</a>
+<div class="wip" role="note"><span class="dot" aria-hidden="true"></span><span>Work in progress. I'm still building this, so some pages say coming soon.</span></div>
 <header class="site-header">
-  <div class="wrap-wide bar">
-    <a class="site-name" href="/">Vardaan Gupta</a>
+  <div class="wrap bar">
+    <a class="site-name" href="/" data-cursor="Home">Vardaan Gupta</a>
     <nav class="site-nav" aria-label="Main">
-      <ul>
-        <li><a href="/">Case studies</a></li>
-        <li><a href="/about.html">About</a></li>
-        <li><a href="/contact.html">Contact</a></li>
-        <li><button class="theme-toggle" type="button" hidden>Dark mode</button></li>
-      </ul>
+      <a href="/about.html" data-p="about">About</a>
+      <a href="/#work" data-p="work">Work</a>
+      <a href="#contact" data-p="contact">Contact</a>
+      <button class="theme-toggle" type="button" hidden>Dark mode</button>
     </nav>
   </div>
 </header>
 <main id="main">
-  <div class="wrap">
-    <section aria-labelledby="nf-title">
-      <h1 id="nf-title">Page not found</h1>
-      <p>That page does not exist. Try the <a href="/">case studies</a>.</p>
-    </section>
-  </div>
+<section class="band"><div class="wrap"><h1>Page not found</h1><p class="lede">That page doesn't exist. Try the <a href="/#work">case studies</a> or go <a href="/">home</a>.</p></div></section>
 </main>
-<footer class="site-footer">
-  <div class="wrap-wide">
-    <p>© 2027 Vardaan Gupta. Public data only.</p>
-    <p><a href="https://github.com/VGupta05/portfolio">Source on GitHub</a></p>
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="say">
+      <h2>Say hello</h2>
+      <div class="mail"><a href="mailto:hello@vardaangupta.com" data-cursor="Email">hello@vardaangupta.com</a><button type="button" class="fill" id="copy" data-copy="hello@vardaangupta.com">Copy</button><span id="copied" aria-live="polite"></span></div>
+      <div class="links"><a href="https://www.linkedin.com/in/var-gupta" rel="noopener">LinkedIn</a><a href="https://github.com/VGupta05" rel="noopener">GitHub</a></div>
+    </div>
+    <div class="base">
+      <div class="clocks"><span>Seattle <b id="sea">--:--</b></span><span>Minneapolis <b id="msp">--:--</b></span><span id="updated"></span></div>
+      <p>© 2027 Vardaan Gupta. Public data only. <a href="https://github.com/VGupta05/portfolio" rel="noopener">Source on GitHub</a></p>
+    </div>
   </div>
 </footer>
 </body>

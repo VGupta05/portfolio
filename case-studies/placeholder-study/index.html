@@ -3,46 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Placeholder study title · Vardaan Gupta</title>
+<title>Placeholder study · Vardaan Gupta</title>
 <meta name="description" content="Placeholder headline: metric changed by 000%.">
 <link rel="canonical" href="https://vardaangupta.com/case-studies/placeholder-study/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Placeholder study title">
+<meta property="og:title" content="Placeholder study · Vardaan Gupta">
 <meta property="og:description" content="Placeholder headline: metric changed by 000%.">
 <meta property="og:url" content="https://vardaangupta.com/case-studies/placeholder-study/">
 <meta name="twitter:card" content="summary">
+<meta name="robots" content="noindex">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="preload" href="/assets/fonts/EBGaramond-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
 <script src="/assets/js/study.js" defer></script>
 </head>
-<body>
+<body data-page="work">
 <a class="skip" href="#main">Skip to content</a>
+<div class="wip" role="note"><span class="dot" aria-hidden="true"></span><span>Work in progress. I'm still building this, so some pages say coming soon.</span></div>
 <header class="site-header">
-  <div class="wrap-wide bar">
-    <a class="site-name" href="/">Vardaan Gupta</a>
+  <div class="wrap bar">
+    <a class="site-name" href="/" data-cursor="Home">Vardaan Gupta</a>
     <nav class="site-nav" aria-label="Main">
-      <ul>
-        <li><a href="/">Case studies</a></li>
-        <li><a href="/about.html">About</a></li>
-        <li><a href="/contact.html">Contact</a></li>
-        <li><button class="theme-toggle" type="button" hidden>Dark mode</button></li>
-      </ul>
+      <a href="/about.html" data-p="about">About</a>
+      <a href="/#work" data-p="work">Work</a>
+      <a href="#contact" data-p="contact">Contact</a>
+      <button class="theme-toggle" type="button" hidden>Dark mode</button>
     </nav>
   </div>
 </header>
 <main id="main">
-  <article class="wrap" id="study" data-slug="placeholder-study">
-    <p class="status">Loading the case study…</p>
-    <noscript><p>This page needs JavaScript. The study's code and data are <a href="https://github.com/VGupta05/portfolio/tree/main/case-studies/placeholder-study">on GitHub</a>.</p></noscript>
-  </article>
+<article id="study" data-slug="placeholder-study">
+  <section class="ch short"><div class="wrap"><p class="status">Loading the case study…</p>
+  <noscript><p>This page needs JavaScript. The study's code and data are <a href="https://github.com/VGupta05/portfolio/tree/main/case-studies/placeholder-study">on GitHub</a>.</p></noscript></div></section>
+</article>
 </main>
-<footer class="site-footer">
-  <div class="wrap-wide">
-    <p>© 2027 Vardaan Gupta. Public data only.</p>
-    <p><a href="https://github.com/VGupta05/portfolio">Source on GitHub</a></p>
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="say">
+      <h2>Say hello</h2>
+      <div class="mail"><a href="mailto:hello@vardaangupta.com" data-cursor="Email">hello@vardaangupta.com</a><button type="button" class="fill" id="copy" data-copy="hello@vardaangupta.com">Copy</button><span id="copied" aria-live="polite"></span></div>
+      <div class="links"><a href="https://www.linkedin.com/in/var-gupta" rel="noopener">LinkedIn</a><a href="https://github.com/VGupta05" rel="noopener">GitHub</a></div>
+    </div>
+    <div class="base">
+      <div class="clocks"><span>Seattle <b id="sea">--:--</b></span><span>Minneapolis <b id="msp">--:--</b></span><span id="updated"></span></div>
+      <p>© 2027 Vardaan Gupta. Public data only. <a href="https://github.com/VGupta05/portfolio" rel="noopener">Source on GitHub</a></p>
+    </div>
   </div>
 </footer>
 </body>

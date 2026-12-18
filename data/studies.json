@@ -1,18 +1,38 @@
 [
   {
-    "slug": "placeholder-study",
-    "status": "live",
+    "slug": "coffee-pass-through",
+    "status": "coming-soon",
     "number": 1,
-    "title": "Placeholder study title",
-    "role": "Placeholder role",
-    "headline": "Placeholder headline: metric changed by 000%."
+    "title": "When coffee beans spike, how fast does your bag of coffee follow?",
+    "role": "Pricing",
+    "headline": ""
   },
   {
-    "slug": "placeholder-study-two",
+    "slug": "bike-weather",
     "status": "coming-soon",
     "number": 2,
-    "title": "Placeholder study two",
-    "role": "Placeholder role",
+    "title": "Can the weather forecast predict how many people bike to work?",
+    "role": "Demand forecasting",
     "headline": ""
+  },
+  {
+    "slug": "game-seasons",
+    "status": "coming-soon",
+    "number": 3,
+    "title": "Do new seasons bring players back, and for how long?",
+    "role": "Product analytics",
+    "headline": ""
+  },
+  {
+    "slug": "placeholder-study",
+    "status": "sample",
+    "number": 4,
+    "title": "Placeholder study",
+    "role": "Sample role",
+    "headline": "Placeholder headline: metric changed by 000%.",
+    "tag": {
+      "value": "000",
+      "caption": "placeholder"
+    }
   }
 ]

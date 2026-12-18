@@ -1,0 +1,39 @@
+{
+  "slug": "coffee-pass-through",
+  "status": "coming-soon",
+  "number": 1,
+  "title": "When coffee beans spike, how fast does your bag of coffee follow?",
+  "role": "Pricing",
+  "question": "Arabica prices jumped hard in the last few years. I drink a lot of coffee, so I want to know how long it takes a jump in the bean price to reach the grocery shelf, and whether the shelf price comes back down when the beans do.",
+  "headline": "",
+  "data": {
+    "name": "Global arabica price and US retail ground coffee price",
+    "url": "https://fred.stlouisfed.org/series/APU0000717311",
+    "license": "Public data. Cite the sources.",
+    "credit": "Sources: International Monetary Fund (global price of arabica) and U.S. Bureau of Labor Statistics (retail price), both through FRED, Federal Reserve Bank of St. Louis.",
+    "notes": [],
+    "sources": [
+      {
+        "name": "Global price of coffee, other mild arabica",
+        "id": "FRED · PCOFFOTMUSDM",
+        "url": "https://fred.stlouisfed.org/series/PCOFFOTMUSDM",
+        "description": "Monthly, US cents per pound. Comes from the IMF commodity price data."
+      },
+      {
+        "name": "Average price of ground coffee, US city average",
+        "id": "FRED · APU0000717311",
+        "url": "https://fred.stlouisfed.org/series/APU0000717311",
+        "description": "Monthly, US dollars per pound. What a shopper sees on the shelf."
+      }
+    ]
+  },
+  "sql": [],
+  "python": [],
+  "dashboards": {
+    "tableau": null,
+    "powerbi": null
+  },
+  "findings": [],
+  "nextSteps": [],
+  "caveats": []
+}

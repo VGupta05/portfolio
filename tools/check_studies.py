@@ -5,7 +5,9 @@
 - slug matches the folder name; the stub's <title> starts with the study title.
 - data/studies.json has an entry per study folder, with matching slug, status,
   number, title, role and headline. Live entries must have a folder.
-- A live study has a headline and at least one finding.
+- A live study has a headline and at least one finding. A coming-soon study carries no results.
+- A sample study (made-up numbers, dev only) is noindex.
+- Figure, story and chart paths exist, and story steps only show series the chart defines.
 - Every sql / python / notebook / evidence / image path exists.
 
 Needs jsonschema (dev only): .venv/bin/python tools/check_studies.py
@@ -22,7 +24,7 @@ except ImportError:
              "then .venv/bin/python tools/check_studies.py")
 
 ROOT = Path(__file__).resolve().parent.parent
-CARD_FIELDS = ("slug", "status", "number", "title", "role", "headline")
+CARD_FIELDS = ("slug", "status", "number", "title", "role", "headline", "tag")
 
 
 def main():
@@ -69,10 +71,23 @@ def main():
                 errors.append(f"{rel}: live study has no headline")
             if not d.get("findings"):
                 errors.append(f"{rel}: live study has no findings")
+        if d.get("status") == "coming-soon" and (d.get("findings") or d.get("figures") or d.get("story")):
+            errors.append(f"{rel}: coming-soon study must not carry results (figures, story or findings)")
+        if d.get("status") == "sample" and 'name="robots" content="noindex"' not in (folder / "index.html").read_text(encoding="utf-8"):
+            errors.append(f"{rel}/index.html: sample study page must be noindex")
 
         paths = [x["file"] for x in d.get("sql", []) + d.get("python", [])]
         paths += [x["notebook"] for x in d.get("python", []) if x.get("notebook")]
         paths += [f["evidence"] for f in d.get("findings", [])]
+        paths += [f["evidence"] for f in d.get("figures", [])]
+        paths += [s["evidence"] for s in d.get("story", [])]
+        if d.get("chart"):
+            paths.append(d["chart"]["file"])
+        keys = {s["key"] for s in d.get("chart", {}).get("series", [])}
+        for s in d.get("story", []):
+            for k in s["show"]:
+                if k not in keys:
+                    errors.append(f"{rel}: story step shows unknown series {k!r}")
         dash = d.get("dashboards") or {}
         if dash.get("tableau"):
             paths.append(dash["tableau"]["mobileImage"])

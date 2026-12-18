@@ -68,6 +68,12 @@ def main():
         paths = [x["file"] for x in d.get("sql", []) + d.get("python", [])]
         paths += [x["notebook"] for x in d.get("python", []) if x.get("notebook")]
         paths += [f["evidence"] for f in d.get("findings", [])]
+        paths += [f["evidence"] for f in d.get("figures", [])]
+        paths += [s["evidence"] for s in d.get("story", [])]
+        if d.get("chart"):
+            paths.append(d["chart"]["file"])
+        for s in d.get("data", {}).get("sources", []):
+            external.add(s["url"])
         dash = d.get("dashboards") or {}
         if dash.get("tableau"):
             paths.append(dash["tableau"]["mobileImage"])

@@ -3,56 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vardaan Gupta · Analytics case studies</title>
-<meta name="description" content="Placeholder description: analytics case studies built on public data.">
+<title>Vardaan Gupta · Merchandising analyst</title>
+<meta name="description" content="Vardaan Gupta is a merchandising analyst in Seattle. Case studies on pricing, demand and product questions, built on public data.">
 <link rel="canonical" href="https://vardaangupta.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Vardaan Gupta · Analytics case studies">
-<meta property="og:description" content="Placeholder description: analytics case studies built on public data.">
+<meta property="og:title" content="Vardaan Gupta · Merchandising analyst">
+<meta property="og:description" content="Vardaan Gupta is a merchandising analyst in Seattle. Case studies on pricing, demand and product questions, built on public data.">
 <meta property="og:url" content="https://vardaangupta.com/">
 <meta name="twitter:card" content="summary">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="preload" href="/assets/fonts/EBGaramond-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
 <script src="/assets/js/home.js" defer></script>
 </head>
-<body>
+<body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
+<div class="wip" role="note"><span class="dot" aria-hidden="true"></span><span>Work in progress. I'm still building this, so some pages say coming soon.</span></div>
 <header class="site-header">
-  <div class="wrap-wide bar">
-    <a class="site-name" href="/">Vardaan Gupta</a>
+  <div class="wrap bar">
+    <a class="site-name" href="/" data-cursor="Home">Vardaan Gupta</a>
     <nav class="site-nav" aria-label="Main">
-      <ul>
-        <li><a href="/" aria-current="page">Case studies</a></li>
-        <li><a href="/about.html">About</a></li>
-        <li><a href="/contact.html">Contact</a></li>
-        <li><button class="theme-toggle" type="button" hidden>Dark mode</button></li>
-      </ul>
+      <a href="/about.html" data-p="about">About</a>
+      <a href="/#work" data-p="work">Work</a>
+      <a href="#contact" data-p="contact">Contact</a>
+      <button class="theme-toggle" type="button" hidden>Dark mode</button>
     </nav>
   </div>
 </header>
 <main id="main">
-  <div class="wrap">
-    <section aria-labelledby="intro-title">
-      <h1 id="intro-title">Vardaan Gupta</h1>
-      <p class="intro">Placeholder intro: one or two sentences about who I am and what these case studies show.</p>
-      <p class="muted">Placeholder line: target roles and the public datasets used.</p>
-    </section>
-    <section aria-labelledby="studies-title">
-      <h2 id="studies-title">Case studies</h2>
-      <ol class="cards" id="cards">
-        <li class="card muted">Loading case studies…</li>
-      </ol>
-      <noscript><p>The case-study list needs JavaScript. The studies are also <a href="https://github.com/VGupta05/portfolio/tree/main/case-studies">on GitHub</a>.</p></noscript>
-    </section>
+<section class="band" aria-labelledby="hi">
+  <div class="wrap hero">
+    <figure class="photo"><img src="/assets/img/vardaan.jpg" alt="Vardaan smiling, in glasses and a dark quarter-zip, with Seattle hills behind him" width="720" height="1080" fetchpriority="high"><figcaption>Seattle, WA</figcaption></figure>
+    <div>
+      <h1 id="hi">Hi! I'm Vardaan.</h1>
+      <p>I grew up in Minneapolis and came to Seattle for school. I studied physics and math at the University of Washington, and I never left.</p>
+      <p>By day I'm a merchandising analyst. I work on pricing and promotions, which mostly means deciding what should go on sale and checking afterward if it worked.</p>
+      <p>By night I'm usually losing track of time in a video game, trying a recipe I saw once, or poking at a dataset. There's coffee involved. There's always music on.</p>
+      <a class="more" href="/about.html">More about me →</a>
+    </div>
   </div>
+</section>
+<section class="band" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="sec-h"><h2 class="big" id="work-h">Case studies</h2><p>Three questions I wanted answered, each with public data and the SQL and Python behind every number.</p></div>
+    <div class="rail" aria-hidden="true"></div>
+    <ol class="tags" id="tags"></ol>
+    <noscript><p><a href="/case-studies/coffee-pass-through/">Coffee prices</a> · <a href="/case-studies/bike-weather/">Weather and bikes</a> · <a href="/case-studies/game-seasons/">Game seasons</a></p></noscript>
+  </div>
+</section>
 </main>
-<footer class="site-footer">
-  <div class="wrap-wide">
-    <p>© 2027 Vardaan Gupta. Public data only.</p>
-    <p><a href="https://github.com/VGupta05/portfolio">Source on GitHub</a></p>
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="say">
+      <h2>Say hello</h2>
+      <div class="mail"><a href="mailto:hello@vardaangupta.com" data-cursor="Email">hello@vardaangupta.com</a><button type="button" class="fill" id="copy" data-copy="hello@vardaangupta.com">Copy</button><span id="copied" aria-live="polite"></span></div>
+      <div class="links"><a href="https://www.linkedin.com/in/var-gupta" rel="noopener">LinkedIn</a><a href="https://github.com/VGupta05" rel="noopener">GitHub</a></div>
+    </div>
+    <div class="base">
+      <div class="clocks"><span>Seattle <b id="sea">--:--</b></span><span>Minneapolis <b id="msp">--:--</b></span><span id="updated"></span></div>
+      <p>© 2027 Vardaan Gupta. Public data only. <a href="https://github.com/VGupta05/portfolio" rel="noopener">Source on GitHub</a></p>
+    </div>
   </div>
 </footer>
 </body>

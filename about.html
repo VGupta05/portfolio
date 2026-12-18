@@ -4,48 +4,98 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About · Vardaan Gupta</title>
-<meta name="description" content="Placeholder description: about Vardaan Gupta.">
+<meta name="description" content="Vardaan Gupta grew up in Minneapolis, studied physics and math at the University of Washington, and works as a merchandising analyst in Seattle.">
 <link rel="canonical" href="https://vardaangupta.com/about.html">
-<meta property="og:type" content="profile">
+<meta property="og:type" content="website">
 <meta property="og:title" content="About · Vardaan Gupta">
-<meta property="og:description" content="Placeholder description: about Vardaan Gupta.">
+<meta property="og:description" content="Vardaan Gupta grew up in Minneapolis, studied physics and math at the University of Washington, and works as a merchandising analyst in Seattle.">
 <meta property="og:url" content="https://vardaangupta.com/about.html">
 <meta name="twitter:card" content="summary">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="preload" href="/assets/fonts/EBGaramond-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
 </head>
-<body>
+<body data-page="about">
 <a class="skip" href="#main">Skip to content</a>
+<div class="wip" role="note"><span class="dot" aria-hidden="true"></span><span>Work in progress. I'm still building this, so some pages say coming soon.</span></div>
 <header class="site-header">
-  <div class="wrap-wide bar">
-    <a class="site-name" href="/">Vardaan Gupta</a>
+  <div class="wrap bar">
+    <a class="site-name" href="/" data-cursor="Home">Vardaan Gupta</a>
     <nav class="site-nav" aria-label="Main">
-      <ul>
-        <li><a href="/">Case studies</a></li>
-        <li><a href="/about.html" aria-current="page">About</a></li>
-        <li><a href="/contact.html">Contact</a></li>
-        <li><button class="theme-toggle" type="button" hidden>Dark mode</button></li>
-      </ul>
+      <a href="/about.html" data-p="about">About</a>
+      <a href="/#work" data-p="work">Work</a>
+      <a href="#contact" data-p="contact">Contact</a>
+      <button class="theme-toggle" type="button" hidden>Dark mode</button>
     </nav>
   </div>
 </header>
 <main id="main">
-  <div class="wrap">
-    <section aria-labelledby="about-title">
-      <h1 id="about-title">About</h1>
-      <p>Placeholder paragraph: background, current work and what I am looking for next.</p>
-      <p>Placeholder paragraph: tools used across the case studies, such as SQL, Python and Tableau.</p>
-      <p><a href="/assets/resume-web.pdf">Résumé (PDF)</a></p>
-    </section>
+<section class="band" aria-labelledby="ab">
+  <div class="wrap two">
+    <div>
+      <h1 id="ab" class="hero-h">About me</h1>
+      <p class="lede">I grew up in Minneapolis and have lived in Seattle since college. I studied physics and math at UW because I liked problems with a real answer at the end. Retail has plenty of those. They're just messier.</p>
+      <p class="lede">Now I'm a merchandising analyst. Most of my week goes to pricing and promotions. I look at what we put on sale and whether it was worth it.</p>
+    </div>
+    <figure class="photo"><img src="/assets/img/vardaan-bean.jpg" alt="Vardaan in a tan hoodie and sunglasses, standing under the Bean in Chicago" width="720" height="900" loading="lazy"><figcaption>Chicago, IL</figcaption></figure>
   </div>
+</section>
+<section class="band" aria-labelledby="facts-h">
+  <div class="wrap two">
+    <h2 class="big" id="facts-h">The short version</h2>
+    <ul class="facts">
+      <li><span>From</span><span>Minneapolis, MN</span></li>
+      <li><span>Lives in</span><span>Seattle, WA</span></li>
+      <li><span>Studied</span><span>University of Washington, Seattle</span></li>
+      <li><span>Degrees</span><span>BS Physics, BA Mathematics</span></li>
+      <li><span>Works as</span><span>Merchandising analyst</span></li>
+      <li><span>Uses</span><span>SQL, DuckDB, Python, Tableau, Excel</span></li>
+    </ul>
+  </div>
+</section>
+<section class="band" aria-labelledby="night-h">
+  <div class="wrap">
+    <div class="sec-h"><h2 class="big" id="night-h">After hours</h2><p>My current top picks. Press a song to play it right here.</p></div>
+    <div class="night">
+      <div><h3>Games</h3><ul class="picks">
+        <li class="game"><img src="/assets/img/valorant.png" alt="" width="28" height="28" loading="lazy">Valorant</li>
+        <li class="game"><img src="/assets/img/apex.png" alt="" width="28" height="28" loading="lazy">Apex Legends</li></ul></div>
+      <div><h3>Cooking</h3><ul class="picks"><li>Steak and potatoes</li><li>Honey garlic chicken with rice</li></ul></div>
+      <div><h3>Coffee</h3><ul class="picks"><li>Sugar-free caramel latte</li><li>Hot chocolate<small>Not coffee. I know.</small></li></ul></div>
+    </div>
+    <div class="repeat"><h3>On repeat</h3><ul class="picks" id="songs"><li><a class="song" href="https://open.spotify.com/track/0KZi2EIPlUGzm75Mcp9MGo" data-id="0KZi2EIPlUGzm75Mcp9MGo" data-title="VOGUE by Don Toliver" data-cursor="Play" aria-expanded="false" aria-controls="emb0" rel="noopener"><span class="play" aria-hidden="true"></span><span><b>VOGUE</b> · Don Toliver<small> · NITROUS</small></span></a><div class="embed" id="emb0"></div></li><li><a class="song" href="https://open.spotify.com/track/2J6OF7CkpdQGSfm1wdclqn" data-id="2J6OF7CkpdQGSfm1wdclqn" data-title="Clouded by Brent Faiyaz" data-cursor="Play" aria-expanded="false" aria-controls="emb1" rel="noopener"><span class="play" aria-hidden="true"></span><span><b>Clouded</b> · Brent Faiyaz<small> · F*ck The World</small></span></a><div class="embed" id="emb1"></div></li><li><a class="song" href="https://open.spotify.com/track/1PxKsGzQcmiwDHvA9ig5gv" data-id="1PxKsGzQcmiwDHvA9ig5gv" data-title="Witchy by KAYTRANADA" data-cursor="Play" aria-expanded="false" aria-controls="emb2" rel="noopener"><span class="play" aria-hidden="true"></span><span><b>Witchy</b> · KAYTRANADA<small> · TIMELESS</small></span></a><div class="embed" id="emb2"></div></li></ul></div>
+    <p class="fine">Valorant is a trademark of Riot Games. Apex Legends is a trademark of Electronic Arts. Their logos appear here only to show what I play, and I'm not affiliated with either company. Songs play through Spotify's own player. Signed in, you hear the full track. Otherwise you get a 30 second preview.</p>
+  </div>
+</section>
+<section class="band" aria-labelledby="how-h">
+  <div class="wrap two">
+    <div>
+      <h2 class="big" id="how-h">How a study gets made</h2>
+      <p class="lede">The same steps every time. The SQL and Python sit under each study, so you can check my work. If a number is on the page, a query in that folder produced it.</p>
+    </div>
+    <div class="receipt" aria-label="The steps, as a receipt">
+      <p class="c">VARDAANGUPTA.COM<br>PUBLIC DATA ONLY</p>
+      <ol><li><span>FRAME THE QUESTION</span><span>x1</span></li><li><span>GET PUBLIC DATA</span><span>x1</span></li><li><span>CLEAN IN DUCKDB</span><span>x1</span></li><li><span>ANALYSIS SQL</span><span>x3-5</span></li><li><span>PYTHON</span><span>x1-2</span></li><li><span>TABLEAU</span><span>x1</span></li><li><span>FINDINGS AND LIMITS</span><span>x1</span></li></ol>
+      <div class="tot"><span>CASE STUDIES</span><span>3</span></div>
+    </div>
+  </div>
+</section>
 </main>
-<footer class="site-footer">
-  <div class="wrap-wide">
-    <p>© 2027 Vardaan Gupta. Public data only.</p>
-    <p><a href="https://github.com/VGupta05/portfolio">Source on GitHub</a></p>
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="say">
+      <h2>Say hello</h2>
+      <div class="mail"><a href="mailto:hello@vardaangupta.com" data-cursor="Email">hello@vardaangupta.com</a><button type="button" class="fill" id="copy" data-copy="hello@vardaangupta.com">Copy</button><span id="copied" aria-live="polite"></span></div>
+      <div class="links"><a href="https://www.linkedin.com/in/var-gupta" rel="noopener">LinkedIn</a><a href="https://github.com/VGupta05" rel="noopener">GitHub</a></div>
+    </div>
+    <div class="base">
+      <div class="clocks"><span>Seattle <b id="sea">--:--</b></span><span>Minneapolis <b id="msp">--:--</b></span><span id="updated"></span></div>
+      <p>© 2027 Vardaan Gupta. Public data only. <a href="https://github.com/VGupta05/portfolio" rel="noopener">Source on GitHub</a></p>
+    </div>
   </div>
 </footer>
 </body>

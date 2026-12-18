@@ -1,0 +1,36 @@
+{
+  "slug": "game-seasons",
+  "status": "coming-soon",
+  "number": 3,
+  "title": "Do new seasons bring players back, and for how long?",
+  "role": "Product analytics",
+  "question": "Live-service games drop a new season every few months. I want to measure the bump in players each one brings and how fast it fades, which is the same retention question any app team asks.",
+  "headline": "",
+  "data": {
+    "name": "Steam player counts, top 2,000 games",
+    "url": "https://data.mendeley.com/datasets/ycy3sy3vj2/1",
+    "license": "CC BY 4.0",
+    "credit": "Wannigamage, D., Barlow, M., Lakshika, E., Kasmarik, K. (2020). Steam player counts. Mendeley Data, DOI 10.17632/ycy3sy3vj2.1.",
+    "notes": [
+      "The data covers December 2017 to August 2020, so the seasons studied are older ones.",
+      "I still need to check which games are in the file before I pick the main case."
+    ],
+    "sources": [
+      {
+        "name": "Steam player counts",
+        "id": "Mendeley Data · ycy3sy3vj2",
+        "url": "https://data.mendeley.com/datasets/ycy3sy3vj2/1",
+        "description": "Player counts for the top 2,000 Steam apps, every 5 minutes for the top 1,000 and hourly for the rest."
+      }
+    ]
+  },
+  "sql": [],
+  "python": [],
+  "dashboards": {
+    "tableau": null,
+    "powerbi": null
+  },
+  "findings": [],
+  "nextSteps": [],
+  "caveats": []
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "bike-weather",
+  "status": "coming-soon",
+  "number": 2,
+  "title": "Can the weather forecast predict how many people bike to work?",
+  "role": "Demand forecasting",
+  "question": "Seattle counts every bike that crosses the Fremont Bridge, every hour. I want to see how much of the daily swing comes from rain, temperature and the day of the week, and whether a simple model could plan for tomorrow.",
+  "headline": "",
+  "data": {
+    "name": "Fremont Bridge bike counts and Sea-Tac daily weather",
+    "url": "https://catalog.data.gov/dataset/fremont-bridge-bicycle-counter",
+    "license": "The City of Seattle dataset page names no licence. NOAA data is public.",
+    "credit": "Sources: Seattle Department of Transportation (Fremont Bridge counter) and NOAA National Centers for Environmental Information (GHCN-Daily, Sea-Tac station).",
+    "notes": [
+      "Check the Seattle licence terms before publishing results."
+    ],
+    "sources": [
+      {
+        "name": "Fremont Bridge bicycle counter",
+        "id": "data.gov · Seattle Open Data",
+        "url": "https://catalog.data.gov/dataset/fremont-bridge-bicycle-counter",
+        "description": "Hourly bike counts on each side of the bridge, from October 2012."
+      },
+      {
+        "name": "Daily weather, Seattle-Tacoma airport",
+        "id": "NOAA · GHCN-Daily",
+        "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+        "description": "Daily rain and temperature for the Sea-Tac station."
+      }
+    ]
+  },
+  "sql": [],
+  "python": [],
+  "dashboards": {
+    "tableau": null,
+    "powerbi": null
+  },
+  "findings": [],
+  "nextSteps": [],
+  "caveats": []
+}
