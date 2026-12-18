@@ -14,11 +14,12 @@
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=4">
+<link rel="stylesheet" href="/assets/css/site.css?v=5">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<script src="/assets/js/ga.js?v=1" async></script>
-<script src="/assets/js/theme.js?v=4" defer></script>
-<script src="/assets/js/site.js?v=2" defer></script>
+<script src="/assets/js/ga.js?v=2" defer></script>
+<script src="/assets/js/theme.js?v=5" defer></script>
+<script src="/assets/js/site.js?v=3" defer></script>
+<script src="/assets/js/resume.js?v=1" defer></script>
 </head>
 <body data-page="about">
 <a class="skip" href="#main">Skip to content</a>
@@ -35,7 +36,7 @@
   </div>
 </header>
 <main id="main">
-<section class="band" aria-labelledby="ab">
+<section class="band" aria-labelledby="ab" data-section="about">
   <div class="wrap two">
     <div>
       <h1 id="ab" class="hero-h">About me</h1>
@@ -45,20 +46,20 @@
     <figure class="photo"><img src="/assets/img/vardaan-bean.jpg" alt="Vardaan in a tan hoodie and sunglasses, standing under the Bean in Chicago" width="720" height="900" loading="lazy"></figure>
   </div>
 </section>
-<section class="band" aria-labelledby="facts-h">
+<section class="band" aria-labelledby="facts-h" data-section="short-version">
   <div class="wrap two">
     <h2 class="big" id="facts-h">The short version</h2>
     <ul class="facts">
       <li><span>From</span><span>Minneapolis, MN</span></li>
       <li><span>Lives in</span><span>Seattle, WA</span></li>
       <li><span>Studied</span><span>University of Washington, Seattle</span></li>
-      <li><span>Degrees</span><span>BS Physics, BA Mathematics</span></li>
+      <li><span>Degrees</span><span>BS Physics (Applied Physics track), BA Mathematics</span></li>
       <li><span>Works as</span><span>Merchandising analyst</span></li>
       <li><span>Uses</span><span>SQL, DuckDB, Python, Tableau, Excel</span></li>
     </ul>
   </div>
 </section>
-<section class="band" aria-labelledby="night-h">
+<section class="band" aria-labelledby="night-h" data-section="after-hours">
   <div class="wrap">
     <div class="sec-h"><h2 class="big" id="night-h">After hours</h2><p>My current top picks. Press a song to play it right here.</p></div>
     <div class="night">
@@ -71,7 +72,7 @@
     <div class="repeat"><h3>On repeat</h3><ul class="picks" id="songs"><li><a class="song" href="https://open.spotify.com/track/0KZi2EIPlUGzm75Mcp9MGo" data-id="0KZi2EIPlUGzm75Mcp9MGo" data-title="VOGUE by Don Toliver" data-cursor="Play" aria-expanded="false" aria-controls="emb0" rel="noopener"><span class="play" aria-hidden="true"></span><span><b>VOGUE</b> · Don Toliver<small> · NITROUS</small></span></a><div class="embed" id="emb0"></div></li><li><a class="song" href="https://open.spotify.com/track/2J6OF7CkpdQGSfm1wdclqn" data-id="2J6OF7CkpdQGSfm1wdclqn" data-title="Clouded by Brent Faiyaz" data-cursor="Play" aria-expanded="false" aria-controls="emb1" rel="noopener"><span class="play" aria-hidden="true"></span><span><b>Clouded</b> · Brent Faiyaz<small> · F*ck The World</small></span></a><div class="embed" id="emb1"></div></li><li><a class="song" href="https://open.spotify.com/track/1PxKsGzQcmiwDHvA9ig5gv" data-id="1PxKsGzQcmiwDHvA9ig5gv" data-title="Witchy by KAYTRANADA" data-cursor="Play" aria-expanded="false" aria-controls="emb2" rel="noopener"><span class="play" aria-hidden="true"></span><span><b>Witchy</b> · KAYTRANADA<small> · TIMELESS</small></span></a><div class="embed" id="emb2"></div></li></ul></div>
   </div>
 </section>
-<section class="band" aria-labelledby="how-h">
+<section class="band" aria-labelledby="how-h" data-section="how-a-study-is-made">
   <div class="wrap two">
     <div>
       <h2 class="big" id="how-h">How a study gets made</h2>
@@ -85,12 +86,12 @@
   </div>
 </section>
 </main>
-<footer class="site-footer" id="contact">
+<footer class="site-footer" id="contact" data-section="contact">
   <div class="wrap">
     <div class="say">
       <h2>Say hello</h2>
       <div class="mail"><a href="mailto:hello@vardaangupta.com" data-cursor="Email">hello@vardaangupta.com</a><button type="button" class="fill" id="copy" data-copy="hello@vardaangupta.com">Copy</button><span id="copied" aria-live="polite"></span></div>
-      <div class="links"><a href="https://www.linkedin.com/in/var-gupta" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/VGupta05" target="_blank" rel="noopener">GitHub</a></div>
+      <div class="links"><a href="https://www.linkedin.com/in/var-gupta" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/VGupta05" target="_blank" rel="noopener">GitHub</a><a href="/assets/resume-web.pdf" data-resume data-cursor="View">Résumé</a></div>
     </div>
     <div class="base">
       <div class="clocks"><span>Seattle <b id="sea">--:--</b></span><span>Minneapolis <b id="msp">--:--</b></span><span id="updated"></span></div>

@@ -1,5 +1,9 @@
 // Google Analytics 4. Loads only on the live domain, never on localhost or file:// previews.
+// window.track(name, params) sends a custom event. It does nothing when GA is not loaded.
 (function () {
+  window.track = function (name, params) {
+    if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+  };
   var host = location.hostname;
   if (host !== "vardaangupta.com" && host !== "www.vardaangupta.com") return;
   if (window.gtag) return; // already set up, never load twice

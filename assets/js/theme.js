@@ -39,6 +39,7 @@
     root.setAttribute("data-theme", next);
     try { localStorage.setItem("theme", next); } catch (e) { /* storage blocked */ }
     label();
+    try { if (typeof window.track === "function") window.track("theme_toggle", { theme: next }); } catch (e) { /* never break the page */ }
   }
   var washing = false;
   btn.addEventListener("click", function () {

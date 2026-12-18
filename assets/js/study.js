@@ -24,8 +24,10 @@
   function evLink(path) { var s = el("span", { "class": "ev" }, "Evidence: "); s.appendChild(link(repo + path, path, true)); return s; }
 
   var chapters = [];
+  // Names sent with the section_view analytics event
+  var SECTION = { q: "question", clean: "cleaning", dash: "dashboard", soon: "status" };
   function chapter(id, label, cls) {
-    var s = el("section", { "class": "ch" + (cls ? " " + cls : ""), id: id, "aria-labelledby": id + "-h" });
+    var s = el("section", { "class": "ch" + (cls ? " " + cls : ""), id: id, "aria-labelledby": id + "-h", "data-section": SECTION[id] || id });
     var wrap = el("div", { "class": "wrap" });
     s.appendChild(wrap);
     root.appendChild(s);
@@ -106,7 +108,7 @@
   }
   function storyChapter(d) {
     if (!d.chart || !d.story || !d.story.length) return;
-    var sec = el("section", { "class": "wrap scrolly", id: "story", "aria-label": "What the data shows" });
+    var sec = el("section", { "class": "wrap scrolly", id: "story", "aria-label": "What the data shows", "data-section": "story" });
     var box = el("div", { "class": "chartbox" });
     box.appendChild(el("p", { "class": "mono" }, d.chart.caption));
     var svg = svgEl("svg", { role: "img", "aria-label": d.chart.alt });
@@ -302,6 +304,7 @@
     if (d.status === "coming-soon") soonChapter(d);
     else { cleanChapter(d); storyChapter(d); dashChapter(d); foundChapter(d); limitsChapter(d); }
     railNav(); pager();
+    if (typeof window.watchSections === "function") window.watchSections(root);
     if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
   }
 

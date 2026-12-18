@@ -14,11 +14,12 @@
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=4">
+<link rel="stylesheet" href="/assets/css/site.css?v=5">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<script src="/assets/js/ga.js?v=1" async></script>
-<script src="/assets/js/theme.js?v=4" defer></script>
-<script src="/assets/js/site.js?v=2" defer></script>
+<script src="/assets/js/ga.js?v=2" defer></script>
+<script src="/assets/js/theme.js?v=5" defer></script>
+<script src="/assets/js/site.js?v=3" defer></script>
+<script src="/assets/js/resume.js?v=1" defer></script>
 <script src="/assets/js/home.js?v=2" defer></script>
 </head>
 <body data-page="home">
@@ -36,7 +37,7 @@
   </div>
 </header>
 <main id="main">
-<section class="band" aria-labelledby="hi">
+<section class="band" aria-labelledby="hi" data-section="intro">
   <div class="wrap hero">
     <figure class="photo"><img src="/assets/img/vardaan.jpg" alt="Vardaan smiling, in glasses and a dark quarter-zip, with Seattle hills behind him" width="720" height="1080" fetchpriority="high"></figure>
     <div>
@@ -48,7 +49,7 @@
     </div>
   </div>
 </section>
-<section class="band" id="work" aria-labelledby="work-h">
+<section class="band" id="work" aria-labelledby="work-h" data-section="case-studies">
   <div class="wrap">
     <div class="sec-h"><h2 class="big" id="work-h">Case studies</h2><p>Three questions I wanted answered, each with public data and the SQL and Python behind every number.</p></div>
     <div class="rail" aria-hidden="true"></div>
@@ -57,12 +58,12 @@
   </div>
 </section>
 </main>
-<footer class="site-footer" id="contact">
+<footer class="site-footer" id="contact" data-section="contact">
   <div class="wrap">
     <div class="say">
       <h2>Say hello</h2>
       <div class="mail"><a href="mailto:hello@vardaangupta.com" data-cursor="Email">hello@vardaangupta.com</a><button type="button" class="fill" id="copy" data-copy="hello@vardaangupta.com">Copy</button><span id="copied" aria-live="polite"></span></div>
-      <div class="links"><a href="https://www.linkedin.com/in/var-gupta" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/VGupta05" target="_blank" rel="noopener">GitHub</a></div>
+      <div class="links"><a href="https://www.linkedin.com/in/var-gupta" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/VGupta05" target="_blank" rel="noopener">GitHub</a><a href="/assets/resume-web.pdf" data-resume data-cursor="View">Résumé</a></div>
     </div>
     <div class="base">
       <div class="clocks"><span>Seattle <b id="sea">--:--</b></span><span>Minneapolis <b id="msp">--:--</b></span><span id="updated"></span></div>
