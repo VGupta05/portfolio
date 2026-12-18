@@ -60,6 +60,8 @@
       f.src = "https://open.spotify.com/embed/track/" + encodeURIComponent(b.getAttribute("data-id")) + "?utm_source=generator&theme=0";
       f.title = "Spotify player: " + b.getAttribute("data-title");
       f.loading = "lazy";
+      f.height = "352";
+      f.allowFullscreen = true;
       f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
       box.appendChild(f);
     }
