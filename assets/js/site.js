@@ -122,6 +122,8 @@
       var a = e.target.closest && e.target.closest("a,button,summary");
       tag.classList.toggle("on", !!a);
       label.textContent = a ? (a.getAttribute("data-cursor") || (a.tagName === "BUTTON" ? "Click" : "Open")) : "";
+      // The open tag grows to fit its word, never narrower than 64px.
+      tag.style.width = a ? Math.max(64, label.scrollWidth + 20) + "px" : "";
     });
     document.documentElement.addEventListener("pointerleave", function () { mx = my = -99; });
   }
