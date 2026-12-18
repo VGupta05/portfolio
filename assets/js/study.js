@@ -17,7 +17,7 @@
   }
   function link(href, text, external) {
     var a = el("a", { href: href }, text);
-    if (external) a.rel = "noopener";
+    if (external) { a.target = "_blank"; a.rel = "noopener"; }
     return a;
   }
   function pad(n) { return n < 10 ? "0" + n : String(n); }
@@ -57,7 +57,7 @@
         var div = el("div");
         div.appendChild(el("b", i === 0 ? { "class": "hi" } : null, x.value));
         div.appendChild(el("span", null, x.label));
-        div.appendChild(el("a", { href: repo + x.evidence, rel: "noopener" }, x.evidence));
+        div.appendChild(el("a", { href: repo + x.evidence, target: "_blank", rel: "noopener" }, x.evidence));
         f.appendChild(div);
       });
       w.appendChild(f);

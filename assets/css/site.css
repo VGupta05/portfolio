@@ -173,9 +173,9 @@ a.tag:hover { transform: rotate(calc(var(--r, 0deg) * -2)); }
 .mail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 16px 0 10px; }
 .mail a { font: 400 clamp(32px, 5vw, 60px) / 1.1 var(--serif); color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 1px; overflow-wrap: anywhere; }
 .fill { position: relative; overflow: hidden; isolation: isolate; font: 500 14px var(--sans); min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; transition: color .35s ease; }
-.fill::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); border-radius: inherit; transform: translateY(101%); transition: transform .45s cubic-bezier(.65, 0, .35, 1); }
+.fill::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); border-radius: inherit; transform: scale(0); transition: transform .45s cubic-bezier(.65, 0, .35, 1); }
 .fill:hover, .fill:focus-visible { color: var(--bg); }
-.fill:hover::before, .fill:focus-visible::before { transform: translateY(0); }
+.fill:hover::before, .fill:focus-visible::before { transform: scale(1); }
 #copied { font: 13px var(--mono); color: var(--muted); min-height: 1.4em; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 17px; margin: 0 0 36px; }
 .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; border-top: 1px solid var(--rule); padding-top: 18px; font: 13px var(--mono); color: var(--muted); }

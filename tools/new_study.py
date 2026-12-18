@@ -33,11 +33,12 @@ STUB = """<!DOCTYPE html>
 <script>try{{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
 <link rel="preload" href="/assets/fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<link rel="stylesheet" href="/assets/css/site.css?v=4">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<script src="/assets/js/theme.js?v=3" defer></script>
+<script src="/assets/js/ga.js?v=1" async></script>
+<script src="/assets/js/theme.js?v=4" defer></script>
 <script src="/assets/js/site.js?v=2" defer></script>
-<script src="/assets/js/study.js?v=2" defer></script>
+<script src="/assets/js/study.js?v=3" defer></script>
 </head>
 <body data-page="work">
 <a class="skip" href="#main">Skip to content</a>
@@ -64,11 +65,11 @@ STUB = """<!DOCTYPE html>
     <div class="say">
       <h2>Say hello</h2>
       <div class="mail"><a href="mailto:hello@vardaangupta.com" data-cursor="Email">hello@vardaangupta.com</a><button type="button" class="fill" id="copy" data-copy="hello@vardaangupta.com">Copy</button><span id="copied" aria-live="polite"></span></div>
-      <div class="links"><a href="https://www.linkedin.com/in/var-gupta" rel="noopener">LinkedIn</a><a href="https://github.com/VGupta05" rel="noopener">GitHub</a></div>
+      <div class="links"><a href="https://www.linkedin.com/in/var-gupta" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/VGupta05" target="_blank" rel="noopener">GitHub</a></div>
     </div>
     <div class="base">
       <div class="clocks"><span>Seattle <b id="sea">--:--</b></span><span>Minneapolis <b id="msp">--:--</b></span><span id="updated"></span></div>
-      <p>© 2027 Vardaan Gupta. Public data only. <a href="https://github.com/VGupta05/portfolio" rel="noopener">Source on GitHub</a></p>
+      <p>© 2027 Vardaan Gupta. Public data only. <a href="https://github.com/VGupta05/portfolio" target="_blank" rel="noopener">Source on GitHub</a></p>
     </div>
   </div>
 </footer>
