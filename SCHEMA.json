@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Case study",
+  "description": "One file per study at case-studies/<slug>/study.json. data/studies.json holds the same slug, status, number, title, role and headline for the Home cards.",
+  "type": "object",
+  "required": ["slug", "status", "number", "title", "role", "question", "headline", "data", "sql", "python", "dashboards", "findings", "nextSteps", "caveats"],
+  "additionalProperties": false,
+  "properties": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "Folder name and URL segment, for example retail-reorder." },
+    "status": { "enum": ["coming-soon", "live"], "description": "coming-soon shows the Home card with no link. live shows the headline and links to the page." },
+    "number": { "type": "integer", "minimum": 1 },
+    "title": { "type": "string" },
+    "role": { "type": "string", "description": "Which target role the study speaks to, for example Pricing / category." },
+    "question": { "type": "string", "description": "The business question in one sentence." },
+    "headline": { "type": "string", "description": "One-sentence finding for the Home card. Empty while coming-soon." },
+    "data": {
+      "type": "object",
+      "required": ["name", "url", "license", "credit", "notes"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "license": { "type": "string", "description": "For example CC BY 4.0." },
+        "credit": { "type": "string", "description": "The credit line the license requires." },
+        "notes": { "type": "array", "items": { "type": "string" }, "description": "Data notes shown on the page, such as placeholder values in the GA4 sample." }
+      }
+    },
+    "sql": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "file"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string" },
+          "file": { "type": "string", "description": "Path inside the study folder, for example sql/01_clean.sql. The page fetches this file." },
+          "summary": { "type": "string", "description": "One line on what the query does." }
+        }
+      }
+    },
+    "python": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "file"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string" },
+          "file": { "type": "string" },
+          "notebook": { "type": "string", "description": "Optional .ipynb path. The page links to it on GitHub." },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    "dashboards": {
+      "type": "object",
+      "required": ["tableau", "powerbi"],
+      "additionalProperties": false,
+      "properties": {
+        "tableau": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["url", "mobileImage", "alt"],
+              "additionalProperties": false,
+              "properties": {
+                "url": { "type": "string", "format": "uri", "description": "Public Tableau Public URL." },
+                "mobileImage": { "type": "string", "description": "Static image shown under 768 px, path inside the study folder." },
+                "alt": { "type": "string" }
+              }
+            }
+          ]
+        },
+        "powerbi": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["screenshots", "file", "alt"],
+              "additionalProperties": false,
+              "properties": {
+                "screenshots": { "type": "array", "items": { "type": "string" } },
+                "file": { "type": "string", "description": "Path to the .pbix file." },
+                "alt": { "type": "string" }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text", "evidence"],
+        "additionalProperties": false,
+        "properties": {
+          "text": { "type": "string" },
+          "evidence": { "type": "string", "description": "The query file or output that produces every number in text. Used by the numbers audit." }
+        }
+      }
+    },
+    "nextSteps": { "type": "array", "items": { "type": "string" }, "description": "What you would do next on the job." },
+    "caveats": { "type": "array", "items": { "type": "string" }, "description": "Limits of the data and the method." }
+  }
+}

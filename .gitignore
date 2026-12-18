@@ -1,0 +1,48 @@
+# Python
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+# Secrets and key files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.ppk
+id_rsa*
+id_ed25519*
+credentials*.json
+service-account*.json
+client_secret*.json
+
+# Raw data (raw files live in ../data-raw)
+data-raw/
+raw/
+*.parquet
+*.feather
+*.zip
+*.gz
+*.tar
+*.7z
+*.xls
+*.xlsx
+*.sqlite
+*.db
+*.duckdb
+*.jsonl
+
+# CSVs: only small aggregated tables inside a study's data folder
+*.csv
+!case-studies/*/data/*.csv
+
+# Claude Code local state
+.claude/settings.local.json
+.claude/.cc-writes

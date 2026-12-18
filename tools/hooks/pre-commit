@@ -1,0 +1,103 @@
+#!/bin/sh
+# Pre-commit guard for the portfolio repo.
+# Blocks: files over 50 MB, key/secret files, private keys, phone numbers,
+# email addresses outside the allowlist, and a non-noreply author email.
+# Checks staged content only. Turn on with: git config core.hooksPath tools/hooks
+
+MAX_BYTES=52428800
+ALLOWED_EMAILS='^(hello|vardaan)@vardaangupta\.com$'
+EMAIL_RE='[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+PHONE_NA='(^|[^0-9])(\+?1[ .-]?)?\(?[2-9][0-9]{2}\)?[ .-][0-9]{3}[ .-][0-9]{4}([^0-9]|$)'
+PHONE_INTL='(^|[^0-9A-Za-z])\+[0-9]{1,3}[ .-]?\(?[0-9]{1,4}\)?([ .-]?[0-9]{2,4}){2,4}([^0-9]|$)'
+PRIVKEY_RE='-----BEGIN [A-Z ]*PRIVATE KEY-----'
+AWSKEY_RE='AKIA[0-9A-Z]{16}'
+
+fail=0
+report() { printf 'pre-commit: %s\n' "$1" >&2; fail=1; }
+
+# Added lines of a staged file, as "lineno<TAB>text"
+added_lines() {
+  git -c core.quotepath=off diff --cached -U0 --no-color --no-ext-diff -- "$1" | awk '
+    /^@@/ { split($3, a, ","); n = substr(a[1], 2) + 0; next }
+    /^\+\+\+/ { next }
+    /^\+/ { print n "\t" substr($0, 2); n++ }
+  '
+}
+
+# Author identity
+author_email=$(git var GIT_AUTHOR_IDENT | sed -n 's/.*<\(.*\)>.*/\1/p')
+case "$author_email" in
+  *@users.noreply.github.com) ;;
+  *) report "author email is not a GitHub noreply address. Set: git config user.email <id>+<user>@users.noreply.github.com" ;;
+esac
+
+files=$(git -c core.quotepath=off diff --cached --name-only --diff-filter=ACMR)
+binaries=$(git -c core.quotepath=off diff --cached --numstat --diff-filter=ACMR | awk -F'\t' '$1 == "-" { print $3 }')
+
+OLDIFS=$IFS
+IFS='
+'
+for f in $files; do
+  base=${f##*/}
+
+  # Size
+  size=$(git cat-file -s ":$f" 2>/dev/null || echo 0)
+  if [ "$size" -gt "$MAX_BYTES" ]; then
+    report "$f is $size bytes, over the 50 MB limit"
+  fi
+
+  # Key and secret file names
+  case "$base" in
+    .env|.env.*|*.pem|*.key|*.p12|*.pfx|*.jks|*.keystore|*.ppk|id_rsa*|id_ed25519*|credentials*.json|service-account*.json|client_secret*.json)
+      report "$f looks like a key or secret file" ;;
+  esac
+
+  # Skip content checks on binary files
+  is_bin=0
+  for b in $binaries; do [ "$b" = "$f" ] && is_bin=1 && break; done
+  [ "$is_bin" -eq 1 ] && continue
+
+  lines=$(added_lines "$f")
+  [ -z "$lines" ] && continue
+
+  # Private keys and AWS key ids
+  echo "$lines" | grep -E -e "$PRIVKEY_RE" -e "$AWSKEY_RE" | while IFS='	' read -r n _; do
+    printf 'pre-commit: %s:%s contains a private key or access key\n' "$f" "$n" >&2
+  done
+  echo "$lines" | grep -qE -e "$PRIVKEY_RE" -e "$AWSKEY_RE" && fail=1
+
+  # Phone numbers (not in SVG path data)
+  case "$base" in
+    *.svg) ;;
+    *)
+      hits=$(echo "$lines" | grep -E -e "$PHONE_NA" -e "$PHONE_INTL")
+      if [ -n "$hits" ]; then
+        echo "$hits" | while IFS='	' read -r n _; do
+          printf 'pre-commit: %s:%s looks like a phone number\n' "$f" "$n" >&2
+        done
+        fail=1
+      fi
+      ;;
+  esac
+
+  # Email addresses outside the allowlist
+  bad=$(echo "$lines" | while IFS='	' read -r n text; do
+    printf '%s\n' "$text" | grep -oE "$EMAIL_RE" | while read -r e; do
+      lower=$(printf '%s' "$e" | tr 'A-Z' 'a-z')
+      printf '%s\n' "$lower" | grep -qE "$ALLOWED_EMAILS" || printf '%s:%s %s\n' "$f" "$n" "$e"
+    done
+  done)
+  if [ -n "$bad" ]; then
+    echo "$bad" | while read -r line; do
+      printf 'pre-commit: %s is not an allowed email address\n' "$line" >&2
+    done
+    fail=1
+  fi
+done
+IFS=$OLDIFS
+
+if [ "$fail" -ne 0 ]; then
+  echo "pre-commit: commit blocked. Fix the items above (bypass only on purpose with --no-verify)." >&2
+  exit 1
+fi
+exit 0
