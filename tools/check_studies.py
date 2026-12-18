@@ -2,7 +2,7 @@
 """Study check.
 
 - Each case-studies/<slug>/study.json validates against SCHEMA.json.
-- slug matches the folder name; the stub's <title> starts with the study title.
+- slug matches the folder name; the stub's <title> ends with " · Vardaan Gupta" and is 60 characters or fewer.
 - data/studies.json has an entry per study folder, with matching slug, status,
   number, title, role and headline. Live entries must have a folder.
 - A live study has a headline and at least one finding. A coming-soon study carries no results.
@@ -13,6 +13,7 @@
 Needs jsonschema (dev only): .venv/bin/python tools/check_studies.py
 """
 import json
+import html
 import re
 import sys
 from pathlib import Path
@@ -55,8 +56,9 @@ def main():
             errors.append(f"{rel}: index.html stub is missing")
         else:
             m = re.search(r"<title>(.*?)</title>", stub.read_text(encoding="utf-8"), re.S)
-            if not m or not m.group(1).strip().startswith(d.get("title", "")):
-                errors.append(f"{rel}/index.html: <title> does not start with the study title")
+            t = html.unescape(m.group(1).strip()) if m else ""
+            if not t.endswith(" · Vardaan Gupta") or len(t) > 60:
+                errors.append(f"{rel}/index.html: <title> must end with \" · Vardaan Gupta\" and be 60 characters or fewer")
 
         card = cards.get(folder.name)
         if not card:

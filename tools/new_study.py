@@ -25,11 +25,21 @@ STUB = """<!DOCTYPE html>
 <title>{title} · Vardaan Gupta</title>
 <meta name="description" content="{description}">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vardaan Gupta">
 <meta property="og:title" content="{title} · Vardaan Gupta">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{url}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://vardaangupta.com/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vardaan Gupta, merchandising analyst in Seattle">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title} · Vardaan Gupta">
+<meta name="twitter:description" content="{description}">
+<meta name="twitter:image" content="https://vardaangupta.com/assets/img/og-card.png">
+<meta name="twitter:image:alt" content="Vardaan Gupta, merchandising analyst in Seattle">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"Vardaan Gupta","url":"https://vardaangupta.com","email":"hello@vardaangupta.com","sameAs":["https://www.linkedin.com/in/var-gupta","https://github.com/VGupta05"]}}</script>
 <script>try{{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
 <link rel="preload" href="/assets/fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
