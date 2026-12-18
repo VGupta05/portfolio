@@ -273,6 +273,19 @@ html.study .ch { scroll-snap-align: start; }
 @keyframes turn-out { to { transform: perspective(1600px) rotateY(-28deg) translateX(-12%); opacity: 0; } }
 @keyframes turn-in { from { transform: perspective(1600px) rotateY(24deg) translateX(10%); opacity: 0; } }
 
+/* Theme wash: the new theme spreads from the toggle with a feathered edge. Only during a toggle. */
+@property --wash { syntax: "<length>"; inherits: false; initial-value: 0px; }
+html.theme-wash .site-header { view-transition-name: none; }
+html.theme-wash::view-transition-old(root), html.theme-wash::view-transition-new(root) { animation: none; mix-blend-mode: normal; transform: none; opacity: 1; }
+html.theme-wash::view-transition-old(root) { z-index: 1; }
+html.theme-wash::view-transition-new(root) {
+  z-index: 2;
+  -webkit-mask: radial-gradient(circle at var(--tx) var(--ty), #000 var(--wash), transparent calc(var(--wash) + 56px));
+  mask: radial-gradient(circle at var(--tx) var(--ty), #000 var(--wash), transparent calc(var(--wash) + 56px));
+  animation: theme-wash .9s cubic-bezier(.55, 0, .3, 1) both;
+}
+@keyframes theme-wash { from { --wash: -56px; } to { --wash: 160vmax; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   html.study { scroll-snap-type: none; }

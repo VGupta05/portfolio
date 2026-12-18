@@ -35,11 +35,29 @@
 
   btn.hidden = false;
   label();
-  btn.addEventListener("click", function () {
-    var next = current() === "dark" ? "light" : "dark";
+  function apply(next) {
     root.setAttribute("data-theme", next);
     try { localStorage.setItem("theme", next); } catch (e) { /* storage blocked */ }
     label();
+  }
+  var washing = false;
+  btn.addEventListener("click", function () {
+    var next = current() === "dark" ? "light" : "dark";
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || calm || washing) { apply(next); return; }
+    // The new theme washes out from the button with a soft, wet edge.
+    var r = btn.getBoundingClientRect();
+    root.style.setProperty("--tx", (r.left + r.width / 2) + "px");
+    root.style.setProperty("--ty", (r.top + r.height / 2) + "px");
+    root.classList.add("theme-wash");
+    washing = true;
+    var t = document.startViewTransition(function () { apply(next); });
+    t.finished.finally(function () {
+      root.classList.remove("theme-wash");
+      root.style.removeProperty("--tx");
+      root.style.removeProperty("--ty");
+      washing = false;
+    });
   });
   if (media.addEventListener) media.addEventListener("change", label);
 })();
