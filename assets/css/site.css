@@ -141,7 +141,10 @@ a.tag:hover { transform: rotate(calc(var(--r, 0deg) * -2)); }
 .game img { width: 28px; height: 28px; border-radius: 6px; flex: none; }
 .repeat { margin-top: 36px; border-top: 1px solid var(--ink); padding-top: 12px; }
 .repeat h3 { font-size: 28px; margin-bottom: 8px; }
-.repeat .picks { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 4px 24px; align-items: start; }
+.repeat .picks { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 24px; align-items: start; grid-auto-flow: row dense; }
+.repeat .picks li { display: contents; }
+.repeat .picks .song { margin: 2px -8px; }
+.repeat .embed { grid-column: 1 / -1; }
 .song { display: flex; align-items: center; gap: 12px; padding: 6px 8px; margin: 0 -8px; border-radius: 6px; color: var(--ink); text-decoration: none; font-size: 16px; transition: background .25s; }
 .song:hover, .song[aria-expanded="true"] { background: color-mix(in srgb, var(--ink) 6%, transparent); }
 .song .play { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--ink); display: grid; place-items: center; flex: none; transition: background .25s, color .25s; }
@@ -150,7 +153,8 @@ a.tag:hover { transform: rotate(calc(var(--r, 0deg) * -2)); }
 .song b { font-weight: 500; }
 .embed { overflow: hidden; max-height: 0; opacity: 0; transition: max-height .4s ease, opacity .3s ease, margin .3s ease; }
 .embed.open { max-height: 380px; opacity: 1; margin: 6px 0 10px; }
-.embed iframe { display: block; width: 100%; height: 352px; border: 0; border-radius: 12px; }
+.embed iframe { display: block; width: 100%; max-width: 720px; height: 352px; border: 0; border-radius: 12px; }
+@media (min-width: 760px) { .embed iframe { height: 152px; } }
 .fine { font: 12.5px/1.5 var(--mono); color: var(--muted); margin: 28px 0 0; max-width: 60em; }
 .receipt { background: var(--tag); color: var(--tag-ink); font: 14px/1.7 var(--mono); padding: 28px 26px 34px; max-width: 420px; box-shadow: 0 14px 28px -14px var(--shadow);
   -webkit-mask: radial-gradient(circle 7px at 50% 100%, #0000 98%, #000) 50% 100% / 18px 100% repeat-x; mask: radial-gradient(circle 7px at 50% 100%, #0000 98%, #000) 50% 100% / 18px 100% repeat-x; }
