@@ -162,7 +162,11 @@
     }
   ],
   "dashboards": {
-    "tableau": null,
+    "tableau": {
+      "url": "https://public.tableau.com/views/SteamPlayerCountsUpdateBumps20172020/SteamPlayerCountsUpdateBumps20172020",
+      "mobileImage": "images/tableau-mobile.png",
+      "alt": "Interactive Tableau Public dashboard showing weekly average concurrent Steam players for CS:GO, GTA V, and Rocket League (Dec 2017 to Aug 2020) and launch-week lift versus each game's pre-COVID 95th percentile."
+    },
     "powerbi": null
   },
   "findings": [
