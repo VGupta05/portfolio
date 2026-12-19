@@ -212,7 +212,7 @@
         }
         var W = svg.clientWidth || 600, H = svg.clientHeight || 300;
         var narrow = W < 440;
-        var p = { l: narrow ? 42 : (mode === "count" ? 50 : 48), r: mode === "count" ? 72 : 62, t: 16, b: 26 };
+        var p = { l: narrow ? 42 : (mode === "count" ? 50 : 48), r: slug === "game-seasons" ? (narrow ? 86 : 108) : (mode === "count" ? 72 : 62), t: 16, b: 26 };
         lastW = W;
         var X = function (i) { return p.l + (W - p.l - p.r) * i / (N - 1); };
         var Y = function (v) { return p.t + (H - p.t - p.b) * (hi - v) / (hi - lo); };
@@ -220,7 +220,7 @@
         svg.textContent = "";
         var t, i;
         for (var v = lo; v <= hi; v += tickStep) {
-          var isBase = mode === "index" && v === 100;
+          var isBase = (mode === "index" || slug === "game-seasons") && v === 100;
           var lineAttrs = { x1: p.l, x2: W - p.r, y1: Y(v), y2: Y(v), stroke: isBase ? "#C9C4B8" : "#E6E2D9" };
           if (isBase) lineAttrs["stroke-dasharray"] = "3 3";
           svg.appendChild(svgEl("line", lineAttrs));
@@ -228,8 +228,20 @@
           t = svgEl("text", { x: p.l - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 10.5, "font-family": "JetBrains Mono, monospace", fill: "var(--tag-muted)" }, lblTxt);
           svg.appendChild(t);
         }
-        for (i = 0; i < N; i += Math.max(1, Math.round(N / 5))) {
-          svg.appendChild(svgEl("text", { x: X(i), y: H - 6, "font-size": 11, "font-family": "JetBrains Mono, monospace", fill: "var(--tag-muted)" }, xs[i].slice(0, 4)));
+        if (slug === "game-seasons") {
+          var seenYr = { "2017": true };
+          for (i = 0; i < N; i++) {
+            var yr = xs[i].slice(0, 4);
+            if (!seenYr[yr]) {
+              seenYr[yr] = true;
+              svg.appendChild(svgEl("line", { x1: X(i), x2: X(i), y1: p.t, y2: H - p.b, stroke: "#F0ECE4" }));
+              svg.appendChild(svgEl("text", { x: X(i), y: H - 6, "text-anchor": "middle", "font-size": 11, "font-family": "JetBrains Mono, monospace", fill: "var(--tag-muted)" }, yr));
+            }
+          }
+        } else {
+          for (i = 0; i < N; i += Math.max(1, Math.round(N / 5))) {
+            svg.appendChild(svgEl("text", { x: X(i), y: H - 6, "font-size": 11, "font-family": "JetBrains Mono, monospace", fill: "var(--tag-muted)" }, xs[i].slice(0, 4)));
+          }
         }
         var cur = d.story[step];
         var activeShade = cur.shade || null;
@@ -302,7 +314,7 @@
               { idx: minI, above: isRetail || (mode === "count" && isSecond), tag: narrow ? "" : " low" }
             ];
             var extNodes = [];
-            ext.forEach(function (e) {
+            if (d.chart.series.length <= 2) ext.forEach(function (e) {
               var ev = vals[e.idx];
               var ex = X(e.idx), ey = Y(ev);
               var anchor = e.idx < N * 0.14 ? "start" : (e.idx > N * 0.86 ? "end" : "middle");

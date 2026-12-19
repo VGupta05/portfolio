@@ -7,23 +7,23 @@
   "question": "Live-service games drop a new update or season every few months. Using 5-minute Steam player counts for three games I actually play (GTA V, CS:GO, and Rocket League), I measured how big each launch bump is and how quickly it fades.",
   "headline": "GTA V's Diamond Casino & Resort drove the biggest launch spike (+78%), but CS:GO's Free-to-Play drop was the stickiest (+24% above baseline at day 60).",
   "tag": {
-    "value": "+78%",
-    "caption": "biggest launch spike (GTA V)"
+    "value": "22 days",
+    "caption": "until half a GTA V bump fades"
   },
   "figures": [
     {
-      "value": "+78%",
-      "label": "Diamond Casino peak day",
+      "value": "22 days",
+      "label": "half-life, GTA V Casino drop",
       "evidence": "python/retention.py"
     },
     {
       "value": "+24%",
-      "label": "CS:GO day-60 after F2P",
+      "label": "CS:GO players 60 days post-F2P",
       "evidence": "python/retention.py"
     },
     {
-      "value": "22 d",
-      "label": "Diamond Casino half-life",
+      "value": "+78%",
+      "label": "GTA V Casino peak-day jump",
       "evidence": "python/retention.py"
     }
   ],
@@ -187,8 +187,8 @@
     }
   ],
   "nextSteps": [
-    "Build a separate Valorant VCT and 2019 Overwatch League Grand Finals match-level analysis using esports data (since Riot and Blizzard don't publish concurrent player counts).",
-    "Add a gaming-themed cursor easter egg specifically for this page."
+    "Split returning players from brand-new signups (using new-account or review volume) to see whether big updates bring back old fans or attract new ones.",
+    "Extend past August 2020 to compare pre-pandemic updates against later seasons without the 2020 stay-at-home surge."
   ],
   "caveats": [
     "Steam data only covers PC players launching through Steam, not consoles, Epic Games, or Rockstar Launcher.",
