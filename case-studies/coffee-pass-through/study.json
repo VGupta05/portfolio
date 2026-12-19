@@ -81,7 +81,7 @@
   "story": [
     {
       "ask": "Start with raw arabica beans. Notice those sharp spikes?",
-      "answer": "That's the global commodity price before roasting or packaging. From 1992 to 2026, it swung from $0.51/lb all the way to $4.10/lb—wild jumps happen fast.",
+      "answer": "That's the raw bean price before roasting or packaging. From 1992 to 2026 it moved from $0.51/lb up to $4.10/lb, and the big spikes hit pretty fast.",
       "show": [
         "bean_index"
       ],
@@ -90,7 +90,7 @@
     },
     {
       "ask": "Now add the bag of coffee you actually buy.",
-      "answer": "The black line is the US grocery average ($2.35/lb to $9.72/lb). Notice how much smoother it climbs—roasting, shipping, packaging, and store contracts absorb a lot of the noise.",
+      "answer": "The black line is what shoppers actually pay in the grocery aisle ($2.35/lb to $9.72/lb). It moves a lot slower because roasting, shipping, and store contracts smooth out the swings.",
       "show": [
         "bean_index",
         "retail_index"
@@ -112,7 +112,7 @@
     },
     {
       "ask": "When beans drop back down, do shelf prices follow?",
-      "answer": "Barely. Two months after beans rose (+6.26% on average across 180 months), retail rose +1.14%. Two months after beans fell (-5.02% across 183 months), retail only edged down -0.33%.",
+      "answer": "Barely. Two months after beans rose (+6.26% on average across 180 months), retail rose +1.14%. Two months after beans fell (-5.02% on average across 183 months), retail only edged down -0.33%. As of Nov 2026, a 1 lb bag goes for $9.33, so that's roughly an 11¢ increase vs. 3¢ back down.",
       "show": [
         "bean_index",
         "retail_index"
@@ -172,13 +172,13 @@
       "label": "peak lag"
     },
     {
-      "text": "After months when arabica beans rose (+6.26% on average, 180 months), retail ground coffee rose +1.14% two months later.",
+      "text": "After months when arabica beans rose (+6.26% on average across 180 months), retail ground coffee rose +1.14% two months later. As of Nov 2026, a 1 lb bag goes for $9.33, so that would have been about an 11¢ increase.",
       "evidence": "sql/04_asymmetry.sql",
       "figure": "+1.14%",
       "label": "after bean hikes"
     },
     {
-      "text": "After months when arabica beans fell (-5.02% on average, 183 months), retail ground coffee fell just -0.33% two months later—a smaller response per percentage point than on the way up.",
+      "text": "After months when arabica beans fell (-5.02% on average across 183 months), retail ground coffee only dropped -0.33% two months later. As of Nov 2026, a 1 lb bag goes for $9.33, so that would have been just 3¢ back down.",
       "evidence": "sql/04_asymmetry.sql",
       "figure": "-0.33%",
       "label": "after bean drops"
@@ -191,9 +191,9 @@
     }
   ],
   "nextSteps": [
-    "Control for general US inflation (CPI) so the up-vs-down asymmetry separates commodity stickiness from background price drift.",
+    "Adjust for overall inflation (CPI) to see how much of the gap between hikes and drops is just normal price creep over time.",
     "Test whether the pass-through lag shortened after 2021 compared to the 1990s and 2000s.",
-    "Build a simple distributed-lag regression to estimate cumulative pass-through across months 0 to 6 simultaneously."
+    "Look at months 0 to 6 together instead of one month at a time, to see how much of a bean price swing actually shows up on the shelf in total."
   ],
   "caveats": [
     "Correlation at a lag shows the two series move together after a delay; it does not prove arabica prices alone cause retail changes.",
