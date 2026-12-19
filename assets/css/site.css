@@ -287,6 +287,29 @@ html.study .ch { scroll-snap-align: none; }
   }
   .cur-pill.on { opacity: 1; }
   .cur-c.off, .cur-pill.off { visibility: hidden; }
+  /* Page-specific easter egg: classic minimal CS:GO 4-tick crosshair on game-seasons */
+  html.cur-csgo .cur-c {
+    width: 14px; height: 14px; margin: -7px 0 0 -7px;
+    border-radius: 0; background: transparent; border: 0;
+    transition: width .12s ease, height .12s ease, margin .12s ease;
+  }
+  html.cur-csgo .cur-c::before, html.cur-csgo .cur-c::after {
+    content: ""; position: absolute; background: light-dark(#15803D, #4ADE80);
+    transition: background-color .15s ease;
+  }
+  html.cur-csgo .cur-c::before {
+    left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px;
+    background: linear-gradient(currentColor 0 5px, transparent 5px calc(100% - 5px), currentColor calc(100% - 5px));
+    color: light-dark(#15803D, #4ADE80);
+  }
+  html.cur-csgo .cur-c::after {
+    top: 50%; left: 0; right: 0; height: 2px; margin-top: -1px;
+    background: linear-gradient(90deg, currentColor 0 5px, transparent 5px calc(100% - 5px), currentColor calc(100% - 5px));
+    color: light-dark(#15803D, #4ADE80);
+  }
+  html.cur-csgo .cur-c.on { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
+  html.cur-csgo .cur-c.on::before, html.cur-csgo .cur-c.on::after { color: var(--accent); }
+  html.cur-csgo .cur-c.down { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
 }
 
 /* Page turn between pages (Chrome and Safari; other browsers just switch) */

@@ -105,6 +105,7 @@
   // Cursor: plain dot that morphs into an empty circle on hover, with a small label tag outside
   if (matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     document.documentElement.classList.add("cur");
+    if (document.querySelector('#study[data-slug="game-seasons"]')) document.documentElement.classList.add("cur-csgo");
     var c = document.createElement("div"), pill = document.createElement("div"), label = document.createElement("span");
     c.className = "cur-c"; pill.className = "cur-pill"; pill.appendChild(label);
     [c, pill].forEach(function (n) { n.setAttribute("aria-hidden", "true"); document.body.appendChild(n); });

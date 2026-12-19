@@ -397,7 +397,7 @@
             hDots[s.key].setAttribute("visibility", "visible");
             var txt = s.label + ": ";
             if (hasRaw) txt += "$" + raw[s.key][idx].toFixed(2) + "/lb  (" + fmtPct(data[s.key][idx]) + ")";
-            else txt += mode === "count" ? Math.round(val).toLocaleString() + " bikes/day" : val.toFixed(1);
+            else txt += mode === "count" ? (slug === "game-seasons" ? val.toFixed(1) + " (Jan 2018=100)" : Math.round(val).toLocaleString() + (slug === "bike-weather" ? " bikes/day" : "")) : val.toFixed(1);
             tip.appendChild(el("div", { style: "color:" + col }, txt));
           });
           if (hasRaw && visibleKeys.length === 2) {

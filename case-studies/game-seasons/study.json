@@ -1,36 +1,199 @@
 {
   "slug": "game-seasons",
-  "status": "coming-soon",
+  "status": "live",
   "number": 3,
   "title": "Do new seasons bring players back, and for how long?",
   "role": "Product analytics",
-  "question": "Live-service games drop a new season every few months. I want to measure the bump in players each one brings and how fast it fades, which is the same retention question any app team asks.",
-  "headline": "",
+  "question": "Live-service games drop a new update or season every few months. Using 5-minute Steam player counts for three games I actually play (GTA V, CS:GO, and Rocket League), I measured how big each launch bump is and how quickly it fades.",
+  "headline": "GTA V's Diamond Casino & Resort drove the biggest launch spike (+78%), but CS:GO's Free-to-Play drop was the stickiest (+24% above baseline at day 60).",
+  "tag": {
+    "value": "+78%",
+    "caption": "biggest launch spike (GTA V)"
+  },
+  "figures": [
+    {
+      "value": "+78%",
+      "label": "Diamond Casino peak day",
+      "evidence": "python/retention.py"
+    },
+    {
+      "value": "+24%",
+      "label": "CS:GO day-60 after F2P",
+      "evidence": "python/retention.py"
+    },
+    {
+      "value": "22 d",
+      "label": "Diamond Casino half-life",
+      "evidence": "python/retention.py"
+    }
+  ],
   "data": {
     "name": "Steam player counts, top 2,000 games",
     "url": "https://data.mendeley.com/datasets/ycy3sy3vj2/1",
     "license": "CC BY 4.0",
     "credit": "Wannigamage, D., Barlow, M., Lakshika, E., Kasmarik, K. (2020). Steam player counts. Mendeley Data, DOI 10.17632/ycy3sy3vj2.1.",
     "notes": [
-      "The data covers December 2017 to August 2020, so the seasons studied are older ones.",
-      "I still need to check which games are in the file before I pick the main case."
+      "Covers December 14, 2017 to August 12, 2020 at 5-minute intervals (280,224 raw rows per game).",
+      "Selected three live-service games with distinct update models: GTA V content DLCs, CS:GO Operations + Free-to-Play, and Rocket League Rocket Passes 1-6.",
+      "4 collector-outage days shared across all three games (Jan 11, Feb 10-11, 2018 and Mar 11, 2019) had under 200 of 288 readings and were dropped, leaving 969 valid days per game."
     ],
     "sources": [
       {
-        "name": "Steam player counts",
-        "id": "Mendeley Data · ycy3sy3vj2",
+        "name": "Steam player counts (Mendeley Data)",
+        "id": "Mendeley Data \u00b7 ycy3sy3vj2",
         "url": "https://data.mendeley.com/datasets/ycy3sy3vj2/1",
-        "description": "Player counts for the top 2,000 Steam apps, every 5 minutes for the top 1,000 and hourly for the rest."
+        "description": "5-minute Steamworks API concurrent player counts for GTA V (271590), CS:GO (730), and Rocket League (252950)."
       }
     ]
   },
-  "sql": [],
-  "python": [],
+  "cleaning": [
+    "Loaded all three 5-minute CSVs (280,224 rows each) and rolled them up to daily average and daily peak player counts.",
+    "Dropped the 4 days with fewer than 200 of 288 expected readings so collector outages don't drag down averages or baselines (969 valid days per game).",
+    "For each verified update or season launch, measured its baseline as the average of days -29 to -2 before launch, then compared launch week, day 30, and day 60 against that baseline.",
+    "Indexed weekly averages to January 2018 = 100 so CS:GO (~385K/day), GTA V (~81K/day), and Rocket League (~33K/day) sit on the same scale."
+  ],
+  "chart": {
+    "file": "data/games_chart.csv",
+    "caption": "Weekly avg concurrent Steam players indexed to Jan 2018 = 100 (Dec 2017 to Aug 2020).",
+    "alt": "Line chart comparing indexed weekly concurrent Steam player counts for GTA V, CS:GO, and Rocket League from December 2017 to August 2020.",
+    "series": [
+      {
+        "key": "gta_v_idx",
+        "label": "GTA V",
+        "color": "accent"
+      },
+      {
+        "key": "csgo_idx",
+        "label": "CS:GO",
+        "color": "ink"
+      },
+      {
+        "key": "rocket_league_idx",
+        "label": "Rocket League",
+        "color": "muted"
+      }
+    ]
+  },
+  "story": [
+    {
+      "ask": "How did all three games compare over 2018 to 2020?",
+      "answer": "All three lines start near 100 in January 2018. Over the next two and a half years, GTA V swings wildly around big DLC drops, Rocket League moves in tight, predictable waves, and CS:GO climbs to a much higher permanent floor.",
+      "show": [
+        "gta_v_idx",
+        "csgo_idx",
+        "rocket_league_idx"
+      ],
+      "evidence": "sql/01_clean.sql"
+    },
+    {
+      "ask": "What happens when a game goes Free-to-Play instead of dropping a DLC?",
+      "answer": "On December 6, 2018, CS:GO added Danger Zone and dropped its price tag. Peak-day players jumped +70.0% above baseline, and 60 days later it was still +24.1% higher. Unlike a content update that fades, removing the paywall reset the floor.",
+      "show": [
+        "gta_v_idx",
+        "csgo_idx",
+        "rocket_league_idx"
+      ],
+      "focus": "csgo_idx",
+      "shade": {
+        "from": 50,
+        "to": 59
+      },
+      "evidence": "python/retention.py"
+    },
+    {
+      "ask": "Which single update drew the biggest hype spike?",
+      "answer": "GTA V's Diamond Casino & Resort (July 23, 2019) spiked +78.0% on peak day and +64.1% across launch week, with a 22-day half-life. By day 60, though, players were already -23.3% below the pre-launch baseline.",
+      "show": [
+        "gta_v_idx",
+        "csgo_idx",
+        "rocket_league_idx"
+      ],
+      "focus": "gta_v_idx",
+      "shade": {
+        "from": 83,
+        "to": 91
+      },
+      "evidence": "python/retention.py"
+    },
+    {
+      "ask": "Do steady battle passes hold players differently?",
+      "answer": "Rocket Passes 1 through 5 produced smaller, repeatable bumps (+18.2% to +41.1% peak day). Rocket Pass 6 launched right into March 2020 lockdowns, hitting +43.6% on peak day and a 21-day half-life on top of an already elevated baseline.",
+      "show": [
+        "gta_v_idx",
+        "csgo_idx",
+        "rocket_league_idx"
+      ],
+      "focus": "rocket_league_idx",
+      "shade": {
+        "from": 118,
+        "to": 125
+      },
+      "evidence": "python/retention.py"
+    }
+  ],
+  "findingsTitle": "What the numbers show",
+  "sql": [
+    {
+      "title": "01 \u00b7 Clean and roll up to daily",
+      "file": "sql/01_clean.sql",
+      "summary": "Loads 5-minute Steam CSVs for GTA V, CS:GO, and Rocket League, rolls to daily avg/peak, and drops 4 collector-outage days."
+    },
+    {
+      "title": "02 \u00b7 Measure update bumps",
+      "file": "sql/02_seasons.sql",
+      "summary": "Joins 13 verified update/season dates against each event's prior 28-day baseline for launch week, day-30, and day-60 lift."
+    },
+    {
+      "title": "03 \u00b7 Export chart and summary CSVs",
+      "file": "sql/03_export.sql",
+      "summary": "Exports daily totals, season bumps, and weekly player counts indexed to Jan 2018 = 100."
+    }
+  ],
+  "python": [
+    {
+      "title": "Season bump and half-life script",
+      "file": "python/retention.py",
+      "summary": "Computes launch lift, day-30/day-60 retention, and 3-day rolling half-life across all 13 events, and writes the site CSVs."
+    }
+  ],
   "dashboards": {
     "tableau": null,
     "powerbi": null
   },
-  "findings": [],
-  "nextSteps": [],
-  "caveats": []
+  "findings": [
+    {
+      "text": "GTA V's Diamond Casino & Resort (July 23, 2019) generated the biggest peak-day jump of all 13 updates (+78.0%, week 1 +64.1%) and held half its bump for 22 days, before falling -23.3% below baseline at day 60.",
+      "evidence": "python/retention.py",
+      "figure": "+78%",
+      "label": "peak day, Diamond Casino"
+    },
+    {
+      "text": "CS:GO's Danger Zone + Free-to-Play update (Dec 6, 2018) jumped +70.0% on peak day and stayed +24.1% above baseline 60 days later. Removing the paywall lifted the active floor instead of just causing a temporary spike.",
+      "evidence": "python/retention.py",
+      "figure": "+24%",
+      "label": "CS:GO day-60 after F2P"
+    },
+    {
+      "text": "Rocket League's Rocket Passes 1-5 gave smaller, consistent bumps (+18.2% to +41.1% peak day) that usually faded within days. Rocket Pass 6 (Mar 25, 2020) launched during COVID lockdowns and held half its +43.6% spike for 21 days.",
+      "evidence": "python/retention.py",
+      "figure": "21 d",
+      "label": "Rocket Pass 6 half-life"
+    },
+    {
+      "text": "2020 lockdowns distort late-2019 updates badly: GTA V's Diamond Casino Heist (Dec 12, 2019) looks like a +122.9% day-60 win on paper, but that window runs straight into early 2020 surges rather than pure heist retention.",
+      "evidence": "python/retention.py",
+      "figure": "+123%",
+      "label": "Diamond Heist day 60"
+    }
+  ],
+  "nextSteps": [
+    "Build a separate Valorant VCT and 2019 Overwatch League Grand Finals match-level analysis using esports data (since Riot and Blizzard don't publish concurrent player counts).",
+    "Add a gaming-themed cursor easter egg specifically for this page."
+  ],
+  "caveats": [
+    "Steam data only covers PC players launching through Steam, not consoles, Epic Games, or Rockstar Launcher.",
+    "The dataset ends August 12, 2020, so these are older seasons and include the massive early-2020 COVID-19 stay-at-home surge.",
+    "Concurrent player counts mix new, returning, and veteran players together, so you can't tell which group drove a bump from total counts alone.",
+    "Day-60 lift for late-2019 drops (like GTA V's Diamond Casino Heist and CS:GO's Operation Shattered Web) is confounded by early-2020 growth and pandemic lockdowns."
+  ]
 }

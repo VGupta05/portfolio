@@ -25,11 +25,15 @@
   },
   {
     "slug": "game-seasons",
-    "status": "coming-soon",
+    "status": "live",
     "number": 3,
     "title": "Do new seasons bring players back, and for how long?",
     "role": "Product analytics",
-    "headline": ""
+    "headline": "GTA V's Diamond Casino & Resort drove the biggest launch spike (+78%), but CS:GO's Free-to-Play drop was the stickiest (+24% above baseline at day 60).",
+    "tag": {
+      "value": "+78%",
+      "caption": "biggest launch spike (GTA V)"
+    }
   },
   {
     "slug": "placeholder-study",

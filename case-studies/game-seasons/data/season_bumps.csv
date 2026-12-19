@@ -1,0 +1,14 @@
+game,event,launch_date,type,baseline_avg,week1_avg,peak_day_avg,peak_lift_pct,week1_lift_pct,week2_lift_pct,day30_lift_pct,day60_lift_pct,half_life_days
+gta_v,Southern SA Super Sport Series,2018-03-20,DLC,49345,43211,55337,12.1,-12.4,8.0,-21.1,-9.8,1
+gta_v,After Hours,2018-07-24,DLC,75516,95093,99855,32.2,25.9,12.3,-20.3,-39.9,9
+gta_v,Arena War,2018-12-11,DLC,42060,49047,65165,54.9,16.6,43.2,44.0,47.6,1
+gta_v,Diamond Casino & Resort,2019-07-23,DLC,75741,124256,134842,78.0,64.1,61.9,12.8,-23.3,22
+gta_v,Diamond Casino Heist,2019-12-12,DLC,70580,96324,122840,74.0,36.5,56.1,47.3,122.9,1
+csgo,Danger Zone + Free-to-Play,2018-12-06,F2P + Mode,312711,416593,531718,70.0,33.2,29.2,31.2,24.1,1
+csgo,Operation Shattered Web,2019-11-18,Operation,406911,451547,530101,30.3,11.0,7.6,9.9,20.0,1
+rocket_league,Rocket Pass 1,2018-09-05,Pass,31375,37657,43460,38.5,20.0,8.8,9.7,11.5,1
+rocket_league,Rocket Pass 2,2018-12-10,Pass,32499,33756,38572,18.7,3.9,15.5,3.5,-5.1,1
+rocket_league,Rocket Pass 3,2019-04-17,Pass,29676,36309,39178,32.0,22.4,20.5,16.0,23.2,8
+rocket_league,Rocket Pass 4,2019-08-28,Pass,30498,33620,36059,18.2,10.2,4.8,1.9,8.6,1
+rocket_league,Rocket Pass 5,2019-12-04,Pass,32417,39677,45750,41.1,22.4,17.4,32.8,23.9,1
+rocket_league,Rocket Pass 6,2020-03-25,Pass,43883,59611,63027,43.6,35.8,27.9,15.2,1.9,21
