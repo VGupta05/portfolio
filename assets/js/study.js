@@ -424,7 +424,8 @@
           }
         }, { threshold: 0.35 });
         reveal.observe(box);
-        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) set(+e.target.getAttribute("data-i")); }); }, { rootMargin: "-45% 0px -45% 0px" });
+        var stepMargin = window.matchMedia("(min-width: 900px)").matches ? "-45% 0px -45% 0px" : "-55% 0px -15% 0px";
+        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) set(+e.target.getAttribute("data-i")); }); }, { rootMargin: stepMargin });
         steps.querySelectorAll(".step").forEach(function (e) { io.observe(e); });
       }
     }).catch(function () { svg.parentNode.appendChild(el("p", { "class": "status" }, "The chart data could not be loaded.")); });
