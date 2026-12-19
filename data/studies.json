@@ -13,11 +13,15 @@
   },
   {
     "slug": "bike-weather",
-    "status": "coming-soon",
+    "status": "live",
     "number": 2,
     "title": "Can the weather forecast predict how many people bike to work?",
     "role": "Demand forecasting",
-    "headline": ""
+    "headline": "Adding weather cuts average daily prediction error by 21% on 2025-2026 data (off by 602 bikes/day instead of 761), and adding a 28-day rolling baseline cuts it further to 414.",
+    "tag": {
+      "value": "323",
+      "caption": "fewer bikes when it rains"
+    }
   },
   {
     "slug": "game-seasons",

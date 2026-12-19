@@ -82,7 +82,7 @@
       one.appendChild(h1); src.appendChild(one);
     }
     c.wrap.appendChild(src);
-    c.wrap.appendChild(el("p", { "class": "fine" }, "Licence: " + d.data.license.replace(/\.$/, "") + ". " + d.data.credit));
+    c.wrap.appendChild(el("p", { "class": "fine" }, "License: " + d.data.license.replace(/\.$/, "") + ". " + d.data.credit));
     if (d.data.notes.length) c.wrap.appendChild(list(d.data.notes, "list"));
   }
 
@@ -131,12 +131,15 @@
       d.chart.series.forEach(function (s) {
         var ix = csv.cols.indexOf(s.key);
         data[s.key] = csv.rows.map(function (r) { return parseFloat(r[ix]); });
-        var rKey = s.key.replace(/_index$/, "_usd_lb");
-        var rix = csv.cols.indexOf(rKey);
-        if (rix >= 0) raw[s.key] = csv.rows.map(function (r) { return parseFloat(r[rix]); });
+        if (/_index$/.test(s.key)) {
+          var rKey = s.key.replace(/_index$/, "_usd_lb");
+          var rix = csv.cols.indexOf(rKey);
+          if (rix >= 0) raw[s.key] = csv.rows.map(function (r) { return parseFloat(r[rix]); });
+        }
       });
       var hasRaw = d.chart.series.every(function (s) { return !!raw[s.key]; });
-      var mode = "index";
+      var isIndexed = d.chart.series.every(function (s) { return /_index$/.test(s.key); });
+      var mode = isIndexed ? "index" : "count";
       var step = 0, N = xs.length;
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var entered = !("IntersectionObserver" in window);
@@ -195,6 +198,13 @@
           tickStep = hi - lo > 6 ? 2 : 1;
           lo = 0;
           hi = Math.ceil(hi / tickStep) * tickStep;
+        } else if (mode === "count") {
+          var span = Math.max(1, hi);
+          var mag = Math.pow(10, Math.floor(Math.log10(span)));
+          var norm = span / mag;
+          tickStep = norm <= 2 ? mag / 2 : (norm <= 5 ? mag : mag * 2);
+          lo = 0;
+          hi = Math.ceil(hi / tickStep) * tickStep;
         } else {
           tickStep = hi - lo > 300 ? 100 : (hi - lo > 120 ? 50 : 25);
           lo = Math.floor(lo / tickStep) * tickStep;
@@ -202,7 +212,7 @@
         }
         var W = svg.clientWidth || 600, H = svg.clientHeight || 300;
         var narrow = W < 440;
-        var p = { l: narrow ? 42 : 48, r: 62, t: 16, b: 26 };
+        var p = { l: narrow ? 42 : (mode === "count" ? 50 : 48), r: mode === "count" ? 72 : 62, t: 16, b: 26 };
         lastW = W;
         var X = function (i) { return p.l + (W - p.l - p.r) * i / (N - 1); };
         var Y = function (v) { return p.t + (H - p.t - p.b) * (hi - v) / (hi - lo); };
@@ -214,7 +224,7 @@
           var lineAttrs = { x1: p.l, x2: W - p.r, y1: Y(v), y2: Y(v), stroke: isBase ? "#C9C4B8" : "#E6E2D9" };
           if (isBase) lineAttrs["stroke-dasharray"] = "3 3";
           svg.appendChild(svgEl("line", lineAttrs));
-          var lblTxt = mode === "usd" ? "$" + v : (v === 100 ? "1992" : (v > 100 ? "+" + (v - 100) + "%" : (v - 100) + "%"));
+          var lblTxt = mode === "usd" ? "$" + v : (mode === "count" ? Math.round(v).toLocaleString() : (v === 100 ? "1992" : (v > 100 ? "+" + (v - 100) + "%" : (v - 100) + "%")));
           t = svgEl("text", { x: p.l - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 10.5, "font-family": "JetBrains Mono, monospace", fill: "var(--tag-muted)" }, lblTxt);
           svg.appendChild(t);
         }
@@ -286,9 +296,10 @@
               if (vals[j] > vals[maxI]) maxI = j;
             }
             var isRetail = s.key === "retail_index";
+            var isSecond = s.key !== d.chart.series[0].key;
             var ext = [
-              { idx: maxI, above: true, tag: narrow ? "" : " high" },
-              { idx: minI, above: isRetail, tag: narrow ? "" : " low" }
+              { idx: maxI, above: mode !== "count" || !isSecond, tag: narrow ? "" : " high" },
+              { idx: minI, above: isRetail || (mode === "count" && isSecond), tag: narrow ? "" : " low" }
             ];
             var extNodes = [];
             ext.forEach(function (e) {
@@ -314,7 +325,9 @@
               if (anchor === "end") tx = Math.min(W - p.r - 2, tx);
               var txt = mode === "usd"
                 ? "$" + ev.toFixed(2) + e.tag
-                : ((Math.round(ev - 100) >= 0 ? "+" : "") + Math.round(ev - 100) + "%" + e.tag);
+                : (mode === "count"
+                  ? Math.round(ev).toLocaleString() + e.tag
+                  : ((Math.round(ev - 100) >= 0 ? "+" : "") + Math.round(ev - 100) + "%" + e.tag));
               var ed = svgEl("circle", { cx: ex, cy: ey, r: 2.8, fill: "#FFFFFF", stroke: col, "stroke-width": 1.6, opacity: op });
               var elbl = svgEl("text", {
                 x: tx, y: ty, "text-anchor": anchor, "font-size": narrow ? 9.5 : 10.5, "font-weight": 500,
@@ -384,7 +397,7 @@
             hDots[s.key].setAttribute("visibility", "visible");
             var txt = s.label + ": ";
             if (hasRaw) txt += "$" + raw[s.key][idx].toFixed(2) + "/lb  (" + fmtPct(data[s.key][idx]) + ")";
-            else txt += val.toFixed(1);
+            else txt += mode === "count" ? Math.round(val).toLocaleString() + " bikes/day" : val.toFixed(1);
             tip.appendChild(el("div", { style: "color:" + col }, txt));
           });
           if (hasRaw && visibleKeys.length === 2) {

@@ -267,18 +267,26 @@ code { overflow-wrap: anywhere; }
 html.study { scroll-snap-type: none; }
 html.study .ch { scroll-snap-align: none; }
 
-/* Cursor: a dot with a small price tag trailing it */
+/* Cursor: plain dot that morphs into an empty circle on hover, with a small label tag outside */
 @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html.cur, html.cur a, html.cur button, html.cur summary, html.cur label { cursor: none; }
   html.cur iframe { cursor: auto; }
-  .cur-dot, .cur-tag { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 99; }
-  .cur-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--accent); }
-  .cur-tag { width: 26px; height: 16px; margin: -8px 0 0 -4px; border: 1.5px solid var(--ink); border-radius: 2px 6px 6px 2px; opacity: .7; display: flex; align-items: center; justify-content: center; font: 500 11px var(--mono); color: #1A1A1A; white-space: nowrap; overflow: hidden; transition: width .25s, height .25s, opacity .25s, background-color .25s, border-color .25s; }
-  .cur-tag::before { content: ""; position: absolute; left: 4px; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: currentColor; opacity: .5; }
-  .cur-tag.on { width: 64px; height: 26px; margin-top: -13px; background: var(--sale); border-color: var(--sale); opacity: 1; }
-  .cur-tag span { opacity: 0; transition: opacity .2s; padding-left: 6px; }
-  .cur-tag.on span { opacity: 1; }
-  .cur-dot.off, .cur-tag.off { visibility: hidden; }
+  .cur-c, .cur-pill { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 99; }
+  .cur-c {
+    width: 10px; height: 10px; margin: -5px 0 0 -5px;
+    border-radius: 50%; background: var(--ink); border: 1.5px solid transparent;
+    transition: width .22s cubic-bezier(.2, .7, .3, 1), height .22s cubic-bezier(.2, .7, .3, 1), margin .22s cubic-bezier(.2, .7, .3, 1), background-color .18s ease, border-color .18s ease;
+  }
+  .cur-c.on { width: 35px; height: 35px; margin: -17.5px 0 0 -17.5px; background: transparent; border-color: var(--ink); }
+  .cur-c.down { width: 29px; height: 29px; margin: -14.5px 0 0 -14.5px; }
+  .cur-pill {
+    padding: 3px 8px; border-radius: 4px;
+    background: var(--ink); color: var(--bg);
+    font: 500 10px/1.25 var(--mono); letter-spacing: .05em; text-transform: uppercase;
+    white-space: nowrap; opacity: 0; transition: opacity .16s ease;
+  }
+  .cur-pill.on { opacity: 1; }
+  .cur-c.off, .cur-pill.off { visibility: hidden; }
 }
 
 /* Page turn between pages (Chrome and Safari; other browsers just switch) */

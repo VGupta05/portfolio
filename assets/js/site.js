@@ -102,29 +102,29 @@
     track("song_play", { song: b.getAttribute("data-title") });
   });
 
-  // Cursor: a dot, plus a small tag that trails it and opens over links
+  // Cursor: plain dot that morphs into an empty circle on hover, with a small label tag outside
   if (matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     document.documentElement.classList.add("cur");
-    var dot = document.createElement("div"), tag = document.createElement("div"), label = document.createElement("span");
-    dot.className = "cur-dot"; tag.className = "cur-tag"; tag.appendChild(label);
-    dot.setAttribute("aria-hidden", "true"); tag.setAttribute("aria-hidden", "true");
-    document.body.appendChild(dot); document.body.appendChild(tag);
-    var mx = -99, my = -99, tx = -99, ty = -99;
-    addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; dot.style.transform = "translate(" + mx + "px," + my + "px)"; });
+    var c = document.createElement("div"), pill = document.createElement("div"), label = document.createElement("span");
+    c.className = "cur-c"; pill.className = "cur-pill"; pill.appendChild(label);
+    [c, pill].forEach(function (n) { n.setAttribute("aria-hidden", "true"); document.body.appendChild(n); });
+    var mx = -99, my = -99, rx = -99, ry = -99;
+    addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; });
     (function loop() {
-      tx += (mx - tx) * 0.18; ty += (my - ty) * 0.18;
-      tag.style.transform = "translate(" + tx + "px," + ty + "px) rotate(-6deg)";
+      rx += (mx - rx) * 0.3; ry += (my - ry) * 0.3;
+      c.style.transform = "translate(" + rx + "px," + ry + "px)";
+      pill.style.transform = "translate(" + (rx + 20) + "px," + (ry + 16) + "px)";
       requestAnimationFrame(loop);
     })();
     document.addEventListener("pointerover", function (e) {
       var inFrame = e.target.tagName === "IFRAME";
-      dot.classList.toggle("off", inFrame); tag.classList.toggle("off", inFrame);
+      c.classList.toggle("off", inFrame); pill.classList.toggle("off", inFrame);
       var a = e.target.closest && e.target.closest("a,button,summary");
-      tag.classList.toggle("on", !!a);
+      c.classList.toggle("on", !!a); pill.classList.toggle("on", !!a);
       label.textContent = a ? (a.getAttribute("data-cursor") || (a.tagName === "BUTTON" ? "Click" : "Open")) : "";
-      // The open tag grows to fit its word, never narrower than 64px.
-      tag.style.width = a ? Math.max(64, label.scrollWidth + 20) + "px" : "";
     });
+    document.addEventListener("pointerdown", function () { c.classList.add("down"); });
+    document.addEventListener("pointerup", function () { c.classList.remove("down"); });
     document.documentElement.addEventListener("pointerleave", function () { mx = my = -99; });
   }
 })();

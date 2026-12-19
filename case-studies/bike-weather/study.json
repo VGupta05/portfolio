@@ -1,41 +1,201 @@
 {
   "slug": "bike-weather",
-  "status": "coming-soon",
+  "status": "live",
   "number": 2,
   "title": "Can the weather forecast predict how many people bike to work?",
   "role": "Demand forecasting",
   "question": "Seattle counts every bike that crosses the Fremont Bridge, every hour. I want to see how much of the daily swing comes from rain, temperature and the day of the week, and whether a simple model could plan for tomorrow.",
-  "headline": "",
+  "headline": "Adding weather cuts average daily prediction error by 21% on 2025-2026 data (off by 602 bikes/day instead of 761), and adding a 28-day rolling baseline cuts it further to 414.",
+  "tag": {
+    "value": "323",
+    "caption": "fewer bikes when it rains"
+  },
+  "figures": [
+    {
+      "value": "323",
+      "label": "fewer bikes on rainy days",
+      "evidence": "python/model.py"
+    },
+    {
+      "value": "-52%",
+      "label": "weekday drop in heavy rain",
+      "evidence": "sql/02_explore.sql"
+    },
+    {
+      "value": "-68%",
+      "label": "weekend drop in heavy rain",
+      "evidence": "sql/02_explore.sql"
+    }
+  ],
   "data": {
     "name": "Fremont Bridge bike counts and Sea-Tac daily weather",
     "url": "https://catalog.data.gov/dataset/fremont-bridge-bicycle-counter",
-    "license": "The City of Seattle dataset page names no licence. NOAA data is public.",
+    "license": "City of Seattle Open Data Terms of Use (public data). NOAA data is public.",
     "credit": "Sources: Seattle Department of Transportation (Fremont Bridge counter) and NOAA National Centers for Environmental Information (GHCN-Daily, Sea-Tac station).",
     "notes": [
-      "Check the Seattle licence terms before publishing results."
+      "5,161 valid daily observations from 2012-10-03 to 2026-11-30 after dropping the partial first day (2012-10-02, 11 hours) and a 5-day counter outage (Nov 13-17, 2026, all 0 bikes).",
+      "Hourly bike counts had commas like '1,071', so I loaded them as text first, stripped the commas, and turned them into integers.",
+      "NOAA leaves average daily temp blank, so I used the midpoint of the daily high and low. 6 days missing rain or high temp were dropped.",
+      "The model learns from 2013-2024 (4,362 days after the initial rolling window) and gets tested on 2025-2026 (693 days) that it never saw."
     ],
     "sources": [
       {
-        "name": "Fremont Bridge bicycle counter",
+        "name": "Fremont Bridge - Combined Bicycle and Scooter Counter",
         "id": "data.gov · Seattle Open Data",
         "url": "https://catalog.data.gov/dataset/fremont-bridge-bicycle-counter",
-        "description": "Hourly bike counts on each side of the bridge, from October 2012."
+        "description": "Hourly counts on both sidewalks of the bridge from October 2012 through November 2026."
       },
       {
-        "name": "Daily weather, Seattle-Tacoma airport",
-        "id": "NOAA · GHCN-Daily",
-        "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
-        "description": "Daily rain and temperature for the Sea-Tac station."
+        "name": "Daily Summaries, Seattle-Tacoma Airport",
+        "id": "NOAA · GHCND:USW00024233",
+        "url": "https://www.ncdc.noaa.gov/cdo-web/datasets/GHCND/stations/GHCND:USW00024233/detail",
+        "description": "Daily rain, snow, wind, and high/low temperature at Sea-Tac airport."
       }
     ]
   },
-  "sql": [],
-  "python": [],
+  "cleaning": [
+    "Some busy hours had commas in the CSV (like '1,071'), which broke DuckDB's auto-import. I loaded the file as text first, removed the commas, and converted the counts to numbers.",
+    "Rolled hourly counts up to daily totals and only kept days with at least 23 hours. That dropped the half-day on Oct 2, 2012 without throwing out Daylight Saving days.",
+    "Dropped 6 NOAA days missing rain or high temp, plus the 5 straight zero-bike days from Nov 13 to Nov 17, 2026 (looks like a sensor outage, since two of those days were dry and in the 50s).",
+    "Matched bike counts to Sea-Tac weather by date to end up with 5,161 clean days."
+  ],
+  "chart": {
+    "file": "data/bike_chart.csv",
+    "caption": "Monthly avg daily crossings vs. what the weather model predicted, 2013 to 2026.",
+    "alt": "Line chart comparing actual monthly average daily Fremont Bridge crossings against bike counts predicted by the weather model from 2013 to 2026.",
+    "series": [
+      {
+        "key": "actual",
+        "label": "Actual",
+        "color": "ink"
+      },
+      {
+        "key": "forecast",
+        "label": "Predicted",
+        "color": "accent"
+      }
+    ]
+  },
+  "story": [
+    {
+      "ask": "How has Seattle biking changed over the last 14 years?",
+      "answer": "Seattle biking spikes hard every summer, dropped off during 2020 and 2021, and finally passed pre-COVID 2019 (3,252/day) in 2026 (3,595/day).",
+      "show": [
+        "actual"
+      ],
+      "focus": "actual",
+      "evidence": "sql/02_explore.sql"
+    },
+    {
+      "ask": "How close can weather alone get to predicting daily bikes?",
+      "answer": "The red line predicts daily bike counts using day of week, month, rain, temperature, snow, and wind. Learned from 2013-2024 (4,362 days), it misses by about 602 bikes/day on average instead of 761 from a calendar-only guess. That is 20.9% closer.",
+      "show": [
+        "actual",
+        "forecast"
+      ],
+      "evidence": "python/model.py"
+    },
+    {
+      "ask": "How close was it in 2025?",
+      "answer": "Pretty close. In 2025, actual crossings averaged 2,824/day vs. 2,696 predicted (off by 389/day on average). In October and December it was within about 25 bikes/day of the real monthly average.",
+      "show": [
+        "actual",
+        "forecast"
+      ],
+      "shade": {
+        "from": 144,
+        "to": 155
+      },
+      "evidence": "python/model.py"
+    },
+    {
+      "ask": "So why did 2026 come in higher every single month?",
+      "answer": "Actual counts averaged 3,595/day vs. 2,828 predicted (off by 840/day on average), beating 2025 in every month through November. Weather explains the ups and downs between days, not a whole-year jump like this. Also, Seattle now labels this a combined bike and scooter counter.",
+      "show": [
+        "actual",
+        "forecast"
+      ],
+      "shade": {
+        "from": 156,
+        "to": 166
+      },
+      "focus": "actual",
+      "evidence": "python/model.py"
+    }
+  ],
+  "findingsTitle": "What the numbers show",
+  "sql": [
+    {
+      "title": "01 · Clean and join",
+      "file": "sql/01_clean.sql",
+      "summary": "Loads the bike CSV as text to handle commas, rolls hourly rows to daily, drops partial days, and joins to Sea-Tac weather."
+    },
+    {
+      "title": "02 · Explore rain, temp, and outages",
+      "file": "sql/02_explore.sql",
+      "summary": "Catches the 5-day Nov 2026 sensor outage and compares dry vs. rainy crossings by day type, temperature, and year."
+    },
+    {
+      "title": "03 · Export daily CSV",
+      "file": "sql/03_export.sql",
+      "summary": "Exports the 5,161 clean daily rows to data/bike_weather_daily.csv for the Python model."
+    }
+  ],
+  "python": [
+    {
+      "title": "Bike demand model",
+      "file": "python/model.py",
+      "summary": "Tests calendar-only vs. calendar + weather predictions on 2025-2026 and exports monthly averages to data/bike_chart.csv."
+    }
+  ],
   "dashboards": {
-    "tableau": null,
+    "tableau": {
+      "url": "https://public.tableau.com/views/FremontBridgeCrossings_17976562321970/FremontBridgecrossingsvs_weatherforecast20192026",
+      "mobileImage": "images/tableau-mobile.png",
+      "alt": "Interactive Tableau Public dashboard comparing monthly average daily Fremont Bridge crossings against bike counts predicted from weather (2019-2026), plus average crossings by rainfall for weekdays and weekends."
+    },
     "powerbi": null
   },
-  "findings": [],
-  "nextSteps": [],
-  "caveats": []
+  "findings": [
+    {
+      "text": "Adding weather cuts average daily prediction error by 20.9% on 2025-2026 days. Without weather, the model misses by 761 bikes/day on average; with weather, that drops to 602 bikes/day (R2 goes from 0.527 to 0.687).",
+      "evidence": "python/model.py",
+      "figure": "21%",
+      "label": "closer with weather"
+    },
+    {
+      "text": "Weekday commuters ride through rain way more than weekend riders. Heavy rain (0.50+ in) cuts weekday crossings from 3,534 to 1,691 (-52%), while weekend crossings drop from 2,206 to 702 (-68%).",
+      "evidence": "sql/02_explore.sql",
+      "figure": "-68%",
+      "label": "heavy rain, weekend"
+    },
+    {
+      "text": "Warm rain barely keeps people off bikes (3,864 dry vs. 3,686 rainy above 85F). Cold rain is a different story (1,212 dry vs. 751 rainy below 40F).",
+      "evidence": "sql/02_explore.sql",
+      "figure": "3,686",
+      "label": "rainy 85F+ avg"
+    },
+    {
+      "text": "On a typical day, any rain at all knocks about 323 bikes off the count (holding day of week and month the same), and each extra 1F warmer adds about 42 bikes.",
+      "evidence": "python/model.py",
+      "figure": "323",
+      "label": "any-rain drop"
+    },
+    {
+      "text": "Adding the average ridership from the previous 28 days (shifted by 1 day so it never peeks ahead) catches the 2026 shift automatically. Overall 2025-2026 error drops from 602 to 414 bikes/day (R2 jumps to 0.842), and 2026 error drops from 840 to 468.",
+      "evidence": "python/model.py",
+      "figure": "468",
+      "label": "2026 error w/ baseline"
+    }
+  ],
+  "nextSteps": [
+    "Split counts by hour to look at morning and evening commuters separately from midday rides.",
+    "Try a weather station closer to Fremont than Sea-Tac to see if closer rain readings tighten up the predictions."
+  ],
+  "caveats": [
+    "Sea-Tac is about 16 miles south of the Fremont Bridge, and rain in Seattle is spotty. It can be dry at the bridge while raining at the airport, or start pouring 15 minutes later after the first spot already dried up.",
+    "The model uses actual recorded weather instead of the day-before forecast, so predicting tomorrow live would miss by a bit more.",
+    "Seattle's Data.gov page now calls this a Combined Bicycle and Scooter Counter, which may explain part of the 2026 jump over 2025.",
+    "Rolling hours up to daily totals hides timing: a dry morning commute followed by an evening downpour looks the same as all-day drizzle."
+  ]
 }

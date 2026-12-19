@@ -53,7 +53,7 @@
   // The dialog sits in the top layer, above every z-index, so the custom cursor
   // from site.js moves inside it while it is open and back to the body after.
   function cursor(parent) {
-    document.querySelectorAll(".cur-dot, .cur-tag").forEach(function (n) { parent.appendChild(n); });
+    document.querySelectorAll(".cur-c, .cur-pill").forEach(function (n) { parent.appendChild(n); });
   }
 
   function open(link) {
