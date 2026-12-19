@@ -424,9 +424,27 @@
           }
         }, { threshold: 0.35 });
         reveal.observe(box);
-        var stepMargin = window.matchMedia("(min-width: 900px)").matches ? "-45% 0px -45% 0px" : "-55% 0px -15% 0px";
-        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) set(+e.target.getAttribute("data-i")); }); }, { rootMargin: stepMargin });
-        steps.querySelectorAll(".step").forEach(function (e) { io.observe(e); });
+        if (window.matchMedia("(min-width: 900px)").matches) {
+          var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) set(+e.target.getAttribute("data-i")); }); }, { rootMargin: "-45% 0px -45% 0px" });
+          steps.querySelectorAll(".step").forEach(function (e) { io.observe(e); });
+        } else {
+          var stepEls = Array.prototype.slice.call(steps.querySelectorAll(".step"));
+          var ticking = false;
+          function pickMobileStep() {
+            ticking = false;
+            var chartBottom = box.getBoundingClientRect().bottom;
+            var triggerY = chartBottom + 60;
+            var active = 0;
+            for (var k = 0; k < stepEls.length; k++) {
+              if (stepEls[k].getBoundingClientRect().top <= triggerY) active = k;
+            }
+            if (active !== step) set(active);
+          }
+          window.addEventListener("scroll", function () {
+            if (!ticking) { ticking = true; requestAnimationFrame(pickMobileStep); }
+          }, { passive: true });
+          pickMobileStep();
+        }
       }
     }).catch(function () { svg.parentNode.appendChild(el("p", { "class": "status" }, "The chart data could not be loaded.")); });
   }
