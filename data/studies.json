@@ -34,17 +34,5 @@
       "value": "+24%",
       "caption": "more CS:GO players 2 months after going free"
     }
-  },
-  {
-    "slug": "placeholder-study",
-    "status": "sample",
-    "number": 4,
-    "title": "Placeholder study",
-    "role": "Sample role",
-    "headline": "Placeholder headline: metric changed by 000%.",
-    "tag": {
-      "value": "000",
-      "caption": "placeholder"
-    }
   }
 ]

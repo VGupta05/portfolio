@@ -44,17 +44,16 @@ STUB = """<!DOCTYPE html>
 <link rel="preload" href="/assets/fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="study.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=19">
+<link rel="stylesheet" href="/assets/css/site.css?v=20">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <script src="/assets/js/ga.js?v=3" defer></script>
 <script src="/assets/js/theme.js?v=5" defer></script>
 <script src="/assets/js/site.js?v=11" defer></script>
 <script src="/assets/js/resume.js?v=3" defer></script>
-<script src="/assets/js/study.js?v=4" defer></script>
+<script src="/assets/js/study.js?v=25" defer></script>
 </head>
 <body data-page="work">
 <a class="skip" href="#main">Skip to content</a>
-<div class="wip" role="note"><span class="dot" aria-hidden="true"></span><span>Work in progress. I'm still building this, so some pages say coming soon.</span></div>
 <header class="site-header">
   <div class="wrap bar">
     <a class="site-name" href="/" data-cursor="Home">Vardaan Gupta</a>
@@ -62,6 +61,7 @@ STUB = """<!DOCTYPE html>
       <a href="/about.html" data-p="about">About</a>
       <a href="/#work" data-p="work">Work</a>
       <a href="#contact" data-p="contact">Contact</a>
+      <a href="/assets/resume-web.pdf?v=2" data-resume data-cursor="View">Résumé</a>
       <button class="theme-toggle" type="button" aria-label="Toggle colour theme" hidden></button>
     </nav>
   </div>
@@ -81,7 +81,7 @@ STUB = """<!DOCTYPE html>
     </div>
     <div class="base">
       <div class="clocks"><span>Seattle <b id="sea">--:--</b></span><span>Minneapolis <b id="msp">--:--</b></span><span id="updated"></span></div>
-      <p>© 2027 Vardaan Gupta. Public data only. <a href="https://github.com/VGupta05/portfolio" target="_blank" rel="noopener">Source on GitHub</a></p>
+      <p>© 2026 Vardaan Gupta. Public data only. <a href="https://github.com/VGupta05/portfolio" target="_blank" rel="noopener">Source on GitHub</a></p>
     </div>
   </div>
 </footer>
