@@ -433,7 +433,7 @@
           function pickMobileStep() {
             ticking = false;
             var chartBottom = box.getBoundingClientRect().bottom;
-            var triggerY = chartBottom + 40;
+            var triggerY = chartBottom + 30;
             var active = 0;
             for (var k = 0; k < stepEls.length; k++) {
               if (stepEls[k].getBoundingClientRect().top <= triggerY) active = k;
