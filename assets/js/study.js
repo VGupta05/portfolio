@@ -166,13 +166,15 @@
         toggle.appendChild(btnIdx);
         toggle.appendChild(btnUsd);
         bar.appendChild(toggle);
-        bar.appendChild(btnReplay);
-        box.insertBefore(bar, svg);
         syncButtons();
         btnIdx.addEventListener("click", function () { if (mode === "index") return; mode = "index"; syncButtons(); seen = {}; draw(); });
         btnUsd.addEventListener("click", function () { if (mode === "usd") return; mode = "usd"; syncButtons(); seen = {}; draw(); });
-        btnReplay.addEventListener("click", function () { entered = true; seen = {}; draw(); });
+      } else {
+        bar.style.justifyContent = "flex-end";
       }
+      bar.appendChild(btnReplay);
+      box.insertBefore(bar, svg);
+      btnReplay.addEventListener("click", function () { entered = true; seen = {}; draw(); });
 
       var tip = el("div", {
         style: "position:absolute;pointer-events:none;display:none;background:#FFFFFF;color:#1A1A1A;border:1px solid #DCD7CC;border-radius:6px;padding:8px 10px;font:12px/1.5 'JetBrains Mono',monospace;box-shadow:0 8px 20px -10px rgba(0,0,0,.22);z-index:3;white-space:nowrap;"
