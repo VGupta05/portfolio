@@ -202,7 +202,7 @@
         }
         var W = svg.clientWidth || 600, H = svg.clientHeight || 300;
         var narrow = W < 440;
-        var p = { l: narrow ? 42 : 48, r: narrow ? 50 : 64, t: 16, b: 26 };
+        var p = { l: narrow ? 42 : 48, r: 62, t: 16, b: 26 };
         lastW = W;
         var X = function (i) { return p.l + (W - p.l - p.r) * i / (N - 1); };
         var Y = function (v) { return p.t + (H - p.t - p.b) * (hi - v) / (hi - lo); };
