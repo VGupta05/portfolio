@@ -1,0 +1,177 @@
+match_id,event_stage,map_name,team_name,region,seed_pool,won_map,round_margin,avg_rating,avg_kast,min_kast,kast_spread,avg_adr,max_adr,adr_spread,team_fk,team_fd,team_fk_fd_diff,avg_hs_pct,team_multikills,team_clutches,avg_econ_rating
+542195,Group Stage: Opening (A),Bind,Paper Rex,Pacific,1,1,4,1.228,80.0,68.0,23.0,152.6,207.0,97.0,12,10,2,24.8,23,1,64.4
+542195,Group Stage: Opening (A),Bind,Xi Lai Gaming,China,4,0,4,0.76,58.4,50.0,14.0,113.2,139.0,54.0,10,12,-2,32.6,17,3,44.4
+542195,Group Stage: Opening (A),Sunset,Paper Rex,Pacific,1,1,8,1.1,71.0,61.0,22.0,138.6,212.0,148.0,10,8,2,27.8,17,5,53.6
+542195,Group Stage: Opening (A),Sunset,Xi Lai Gaming,China,4,0,8,0.884,68.8,61.0,17.0,130.0,184.0,107.0,8,10,-2,34.4,14,1,53.0
+542196,Group Stage: Opening (A),Corrode,GIANTX,EMEA,2,0,7,0.706,52.6,37.0,26.0,91.2,100.0,33.0,8,11,-3,31.8,12,0,37.4
+542196,Group Stage: Opening (A),Corrode,Sentinels,Americas,3,1,7,1.262,81.0,74.0,10.0,121.6,186.0,110.0,11,8,3,28.6,18,1,60.2
+542196,Group Stage: Opening (A),Haven,GIANTX,EMEA,2,1,4,1.036,79.2,64.0,31.0,135.2,184.0,84.0,11,11,0,30.6,22,1,52.6
+542196,Group Stage: Opening (A),Haven,Sentinels,Americas,3,0,4,0.86,66.4,45.0,37.0,125.2,178.0,86.0,11,11,0,30.4,14,1,47.6
+542196,Group Stage: Opening (A),Sunset,GIANTX,EMEA,2,1,9,1.294,84.6,71.0,23.0,149.8,224.0,123.0,11,6,5,33.2,21,2,67.2
+542196,Group Stage: Opening (A),Sunset,Sentinels,Americas,3,0,9,0.732,62.2,41.0,41.0,104.8,139.0,85.0,6,11,-5,23.4,9,1,42.8
+542197,Group Stage: Winner's (A),Ascent,GIANTX,EMEA,2,1,2,1.154,77.6,67.0,25.0,138.2,189.0,88.0,10,14,-4,31.6,22,1,53.2
+542197,Group Stage: Winner's (A),Ascent,Paper Rex,Pacific,1,0,2,0.902,72.6,67.0,8.0,120.6,135.0,31.0,14,10,4,32.8,18,2,46.0
+542197,Group Stage: Winner's (A),Lotus,GIANTX,EMEA,2,0,3,0.896,67.0,61.0,13.0,116.2,134.0,32.0,15,8,7,30.6,13,1,47.0
+542197,Group Stage: Winner's (A),Lotus,Paper Rex,Pacific,1,1,3,1.086,76.8,70.0,13.0,131.2,168.0,77.0,8,15,-7,27.4,20,1,51.4
+542197,Group Stage: Winner's (A),Sunset,GIANTX,EMEA,2,0,7,0.788,56.0,53.0,10.0,116.2,131.0,24.0,9,10,-1,34.6,12,2,49.2
+542197,Group Stage: Winner's (A),Sunset,Paper Rex,Pacific,1,1,7,1.194,80.0,74.0,15.0,139.2,200.0,97.0,10,9,1,28.0,23,1,53.6
+542198,Group Stage: Elimination (A),Abyss,Sentinels,Americas,3,1,3,1.028,79.2,74.0,13.0,124.6,143.0,40.0,13,10,3,30.8,19,1,50.8
+542198,Group Stage: Elimination (A),Abyss,Xi Lai Gaming,China,4,0,3,0.908,72.4,65.0,18.0,112.2,131.0,36.0,10,13,-3,37.8,15,0,46.0
+542198,Group Stage: Elimination (A),Haven,Sentinels,Americas,3,0,5,0.752,59.0,52.0,15.0,106.8,132.0,56.0,6,15,-9,25.0,12,3,43.6
+542198,Group Stage: Elimination (A),Haven,Xi Lai Gaming,China,4,1,5,1.232,81.0,71.0,15.0,144.2,207.0,130.0,15,6,9,33.4,26,0,62.4
+542198,Group Stage: Elimination (A),Lotus,Sentinels,Americas,3,0,2,0.942,71.8,67.0,12.0,121.2,190.0,105.0,10,14,-4,29.4,18,1,45.8
+542198,Group Stage: Elimination (A),Lotus,Xi Lai Gaming,China,4,1,2,1.058,80.2,67.0,21.0,127.8,172.0,68.0,14,10,4,37.6,21,2,50.0
+542199,Group Stage: Decider (A),Ascent,GIANTX,EMEA,2,1,3,1.14,75.6,65.0,18.0,131.6,190.0,112.0,11,12,-1,34.4,20,0,53.4
+542199,Group Stage: Decider (A),Ascent,Xi Lai Gaming,China,4,0,3,0.886,68.8,61.0,17.0,115.4,149.0,82.0,12,11,1,33.4,16,0,48.6
+542199,Group Stage: Decider (A),Bind,GIANTX,EMEA,2,1,2,0.964,64.8,62.0,7.0,128.6,184.0,106.0,15,11,4,33.4,20,5,45.2
+542199,Group Stage: Decider (A),Bind,Xi Lai Gaming,China,4,0,2,1.03,74.6,73.0,8.0,137.6,180.0,92.0,11,15,-4,30.4,24,1,51.6
+542200,Group Stage: Opening (B),Corrode,Guangzhou Huadu Bilibili Gaming(Bilibili Gaming),China,1,0,4,0.892,60.2,50.0,23.0,111.6,125.0,30.0,10,12,-2,22.8,15,0,47.0
+542200,Group Stage: Opening (B),Corrode,MIBR,Americas,4,1,4,1.124,76.4,73.0,9.0,134.2,177.0,96.0,12,10,2,23.6,23,0,53.0
+542200,Group Stage: Opening (B),Haven,Guangzhou Huadu Bilibili Gaming(Bilibili Gaming),China,1,0,11,0.536,59.0,47.0,20.0,92.0,173.0,130.0,5,10,-5,23.4,6,1,37.8
+542200,Group Stage: Opening (B),Haven,MIBR,Americas,4,1,11,1.37,88.0,80.0,13.0,149.6,189.0,106.0,10,5,5,30.6,15,2,64.6
+542201,Group Stage: Opening (B),Abyss,FNATIC,EMEA,3,1,6,1.168,84.0,70.0,20.0,143.0,187.0,103.0,15,4,11,39.4,24,2,68.2
+542201,Group Stage: Opening (B),Abyss,Rex Regum Qeon,Pacific,2,0,6,0.71,66.0,55.0,20.0,107.4,159.0,91.0,4,15,-11,37.0,14,2,40.8
+542201,Group Stage: Opening (B),Ascent,FNATIC,EMEA,3,1,3,1.126,69.4,65.0,13.0,128.8,205.0,121.0,10,13,-3,33.4,19,1,56.4
+542201,Group Stage: Opening (B),Ascent,Rex Regum Qeon,Pacific,2,0,3,0.878,65.6,57.0,13.0,121.4,189.0,134.0,13,10,3,29.0,14,2,47.6
+542202,Group Stage: Winner's (B),Abyss,FNATIC,EMEA,3,1,6,1.15,74.0,60.0,20.0,139.0,178.0,88.0,11,8,3,30.2,16,1,57.8
+542202,Group Stage: Winner's (B),Abyss,MIBR,Americas,4,0,6,0.778,66.0,45.0,35.0,112.4,189.0,138.0,8,11,-3,26.0,18,0,42.2
+542202,Group Stage: Winner's (B),Bind,FNATIC,EMEA,3,0,8,0.802,60.2,39.0,39.0,118.0,142.0,74.0,8,10,-2,35.4,11,0,47.4
+542202,Group Stage: Winner's (B),Bind,MIBR,Americas,4,1,8,1.178,82.2,78.0,11.0,139.6,183.0,62.0,10,8,2,24.2,19,2,53.0
+542202,Group Stage: Winner's (B),Haven,FNATIC,EMEA,3,1,3,1.04,74.2,70.0,13.0,123.2,137.0,43.0,12,11,1,29.4,20,1,50.4
+542202,Group Stage: Winner's (B),Haven,MIBR,Americas,4,0,3,0.858,70.6,65.0,9.0,111.8,153.0,76.0,11,12,-1,28.2,14,2,48.6
+542203,Group Stage: Elimination (B),Abyss,Guangzhou Huadu Bilibili Gaming(Bilibili Gaming),China,1,0,9,0.636,50.6,47.0,6.0,102.4,123.0,45.0,4,13,-9,22.4,10,0,43.2
+542203,Group Stage: Elimination (B),Abyss,Rex Regum Qeon,Pacific,2,1,9,1.426,83.2,76.0,18.0,147.2,277.0,190.0,13,4,9,31.6,19,0,66.2
+542203,Group Stage: Elimination (B),Lotus,Guangzhou Huadu Bilibili Gaming(Bilibili Gaming),China,1,0,5,0.906,68.4,62.0,9.0,122.0,144.0,40.0,10,11,-1,28.2,13,3,46.2
+542203,Group Stage: Elimination (B),Lotus,Rex Regum Qeon,Pacific,2,1,5,1.074,72.2,62.0,14.0,134.0,181.0,88.0,11,10,1,27.6,18,2,54.0
+542203,Group Stage: Elimination (B),Sunset,Guangzhou Huadu Bilibili Gaming(Bilibili Gaming),China,1,1,6,1.238,81.0,70.0,20.0,131.4,196.0,126.0,12,8,4,31.8,20,0,53.4
+542203,Group Stage: Elimination (B),Sunset,Rex Regum Qeon,Pacific,2,0,6,0.74,60.0,50.0,15.0,105.2,123.0,28.0,8,12,-4,30.2,16,1,44.4
+542204,Group Stage: Decider (B),Abyss,MIBR,Americas,4,1,8,1.198,78.8,67.0,16.0,134.4,161.0,62.0,11,7,4,29.2,15,2,53.8
+542204,Group Stage: Decider (B),Abyss,Rex Regum Qeon,Pacific,2,0,8,0.786,57.6,44.0,28.0,113.4,163.0,115.0,7,11,-4,32.8,10,1,47.0
+542204,Group Stage: Decider (B),Corrode,MIBR,Americas,4,1,8,1.292,83.4,78.0,16.0,137.4,213.0,128.0,13,5,8,33.8,20,2,56.6
+542204,Group Stage: Decider (B),Corrode,Rex Regum Qeon,Pacific,2,0,8,0.68,60.0,50.0,17.0,92.4,118.0,46.0,5,13,-8,33.6,7,1,42.2
+542205,Group Stage: Opening (C),Abyss,DRX,Pacific,4,1,5,1.06,81.0,67.0,28.0,126.6,164.0,66.0,11,10,1,38.6,19,2,50.6
+542205,Group Stage: Opening (C),Abyss,Team Liquid,EMEA,1,0,5,0.912,66.6,57.0,19.0,111.6,147.0,107.0,10,11,-1,32.8,15,1,48.0
+542205,Group Stage: Opening (C),Bind,DRX,Pacific,4,1,3,1.09,75.6,65.0,26.0,128.4,143.0,36.0,14,9,5,31.4,16,1,51.8
+542205,Group Stage: Opening (C),Bind,Team Liquid,EMEA,1,0,3,0.856,53.0,39.0,31.0,106.8,125.0,43.0,9,14,-5,31.6,14,2,43.6
+542207,Group Stage: Opening (C),Abyss,EDward Gaming,China,3,0,2,0.956,70.8,66.0,12.0,128.8,138.0,16.0,16,16,0,30.8,29,2,41.6
+542207,Group Stage: Opening (C),Abyss,NRG,Americas,2,1,2,1.046,69.0,66.0,9.0,146.6,191.0,81.0,16,16,0,29.2,29,2,46.2
+542207,Group Stage: Opening (C),Corrode,EDward Gaming,China,3,0,2,1.006,73.4,71.0,4.0,133.4,185.0,94.0,15,9,6,25.0,22,1,49.2
+542207,Group Stage: Opening (C),Corrode,NRG,Americas,2,1,2,1.056,73.2,58.0,25.0,141.4,168.0,66.0,9,15,-6,25.4,21,4,54.0
+542208,Group Stage: Winner's (C),Corrode,DRX,Pacific,4,0,2,0.98,73.4,67.0,12.0,126.8,190.0,108.0,16,8,8,39.4,21,1,50.0
+542208,Group Stage: Winner's (C),Corrode,NRG,Americas,2,1,2,1.002,71.8,67.0,8.0,124.0,152.0,80.0,8,16,-8,29.8,21,0,47.8
+542208,Group Stage: Winner's (C),Haven,DRX,Pacific,4,1,9,1.17,72.8,53.0,29.0,129.2,170.0,105.0,9,8,1,32.6,20,3,47.6
+542208,Group Stage: Winner's (C),Haven,NRG,Americas,2,0,9,0.826,64.6,47.0,29.0,112.6,153.0,72.0,8,9,-1,21.8,12,0,46.2
+542208,Group Stage: Winner's (C),Lotus,DRX,Pacific,4,0,2,0.912,67.6,54.0,29.0,127.8,190.0,114.0,9,15,-6,24.2,18,4,49.0
+542208,Group Stage: Winner's (C),Lotus,NRG,Americas,2,1,2,1.124,77.6,67.0,21.0,132.0,194.0,120.0,15,9,6,17.2,20,0,49.0
+542209,Group Stage: Elimination (C),Abyss,EDward Gaming,China,3,0,7,0.696,53.4,47.0,21.0,96.2,112.0,31.0,7,12,-5,27.6,12,4,39.0
+542209,Group Stage: Elimination (C),Abyss,Team Liquid,EMEA,1,1,7,1.168,82.0,74.0,15.0,144.0,218.0,120.0,12,7,5,30.0,19,2,62.0
+542209,Group Stage: Elimination (C),Bind,EDward Gaming,China,3,0,2,0.954,67.2,57.0,22.0,124.0,161.0,62.0,15,13,2,21.4,28,2,41.6
+542209,Group Stage: Elimination (C),Bind,Team Liquid,EMEA,1,1,2,1.032,68.4,64.0,11.0,130.4,162.0,55.0,13,15,-2,23.8,23,4,45.2
+542209,Group Stage: Elimination (C),Sunset,EDward Gaming,China,3,1,10,1.324,80.2,63.0,25.0,142.0,210.0,109.0,10,6,4,24.0,18,0,66.2
+542209,Group Stage: Elimination (C),Sunset,Team Liquid,EMEA,1,0,10,0.66,64.0,56.0,13.0,100.8,132.0,66.0,6,10,-4,25.4,7,1,42.4
+542210,Group Stage: Decider (C),Abyss,DRX,Pacific,4,1,6,1.132,71.0,65.0,10.0,136.4,222.0,140.0,11,9,2,35.6,19,2,53.4
+542210,Group Stage: Decider (C),Abyss,Team Liquid,EMEA,1,0,6,0.832,64.0,55.0,25.0,118.2,160.0,108.0,9,11,-2,36.4,16,0,47.0
+542210,Group Stage: Decider (C),Corrode,DRX,Pacific,4,1,5,1.024,76.0,71.0,10.0,130.6,188.0,104.0,14,7,7,37.8,15,3,54.8
+542210,Group Stage: Decider (C),Corrode,Team Liquid,EMEA,1,0,5,0.946,66.6,57.0,19.0,119.0,156.0,57.0,7,14,-7,27.6,19,0,50.4
+542211,Group Stage: Opening (D),Corrode,G2 Esports,Americas,1,0,3,0.832,61.6,52.0,13.0,106.0,139.0,55.0,8,15,-7,22.0,16,0,43.8
+542211,Group Stage: Opening (D),Corrode,Team Heretics,EMEA,4,1,3,1.198,82.6,74.0,17.0,133.8,202.0,150.0,15,8,7,32.4,18,1,53.4
+542211,Group Stage: Opening (D),Lotus,G2 Esports,Americas,1,0,3,0.944,67.8,52.0,22.0,127.0,179.0,90.0,9,14,-5,25.8,22,2,47.2
+542211,Group Stage: Opening (D),Lotus,Team Heretics,EMEA,4,1,3,1.138,74.0,70.0,8.0,149.6,196.0,89.0,14,9,5,29.2,24,3,57.2
+542212,Group Stage: Opening (D),Lotus,Dragon Ranger Gaming,China,2,0,2,0.994,75.6,61.0,28.0,134.2,205.0,125.0,14,14,0,29.0,27,1,44.8
+542212,Group Stage: Opening (D),Lotus,T1,Pacific,3,1,2,1.028,69.8,61.0,21.0,131.6,170.0,65.0,14,14,0,28.0,27,6,46.0
+542212,Group Stage: Opening (D),Sunset,Dragon Ranger Gaming,China,2,0,2,0.998,72.8,60.0,27.0,131.8,155.0,38.0,16,14,2,30.2,23,2,44.6
+542212,Group Stage: Opening (D),Sunset,T1,Pacific,3,1,2,0.994,73.4,67.0,13.0,130.8,172.0,77.0,14,16,-2,34.6,27,5,41.8
+542213,Group Stage: Winner's (D),Lotus,T1,Pacific,3,0,3,0.882,64.4,57.0,21.0,114.2,145.0,78.0,10,13,-3,34.6,13,1,44.8
+542213,Group Stage: Winner's (D),Lotus,Team Heretics,EMEA,4,1,3,1.122,80.8,74.0,13.0,138.4,178.0,96.0,13,10,3,29.8,22,2,54.4
+542213,Group Stage: Winner's (D),Sunset,T1,Pacific,3,0,2,1.02,71.8,54.0,34.0,130.8,190.0,94.0,14,10,4,30.8,19,1,49.2
+542213,Group Stage: Winner's (D),Sunset,Team Heretics,EMEA,4,1,2,0.958,68.4,50.0,33.0,125.6,175.0,99.0,10,14,-4,29.4,18,4,49.4
+542214,Group Stage: Elimination (D),Abyss,Dragon Ranger Gaming,China,2,0,6,0.878,74.0,60.0,25.0,125.8,148.0,39.0,11,9,2,34.6,16,2,54.6
+542214,Group Stage: Elimination (D),Abyss,G2 Esports,Americas,1,1,6,1.136,75.0,70.0,10.0,143.6,197.0,90.0,9,11,-2,27.0,20,4,57.2
+542214,Group Stage: Elimination (D),Lotus,Dragon Ranger Gaming,China,2,0,6,0.804,70.0,60.0,20.0,113.2,159.0,91.0,11,9,2,32.4,14,0,44.0
+542214,Group Stage: Elimination (D),Lotus,G2 Esports,Americas,1,1,6,1.124,78.0,75.0,10.0,134.0,193.0,100.0,9,11,-2,28.0,18,3,54.0
+542215,Group Stage: Decider (D),Corrode,G2 Esports,Americas,1,1,5,1.242,78.8,71.0,19.0,134.8,163.0,76.0,15,6,9,24.0,23,1,56.6
+542215,Group Stage: Decider (D),Corrode,T1,Pacific,3,0,5,0.74,59.0,52.0,15.0,108.2,135.0,59.0,6,15,-9,34.2,12,2,44.2
+542215,Group Stage: Decider (D),Lotus,G2 Esports,Americas,1,1,4,1.124,78.0,68.0,18.0,137.8,183.0,96.0,11,11,0,25.8,23,3,53.6
+542215,Group Stage: Decider (D),Lotus,T1,Pacific,3,0,4,0.856,69.0,59.0,27.0,119.8,160.0,81.0,11,11,0,30.6,17,1,45.2
+542264,Playoffs: Upper Quarterfinals,Ascent,DRX,Pacific,4,1,5,1.02,72.2,57.0,29.0,132.0,166.0,78.0,11,10,1,26.6,17,2,60.2
+542264,Playoffs: Upper Quarterfinals,Ascent,FNATIC,EMEA,3,0,5,0.992,65.8,62.0,9.0,122.2,162.0,82.0,10,11,-1,27.2,17,0,49.2
+542264,Playoffs: Upper Quarterfinals,Haven,DRX,Pacific,4,0,2,0.896,67.6,54.0,21.0,118.2,128.0,38.0,12,12,0,27.4,19,3,51.4
+542264,Playoffs: Upper Quarterfinals,Haven,FNATIC,EMEA,3,1,2,1.062,71.0,67.0,8.0,136.2,206.0,135.0,12,12,0,27.8,20,2,53.4
+542264,Playoffs: Upper Quarterfinals,Lotus,DRX,Pacific,4,0,8,0.778,65.4,61.0,11.0,105.6,152.0,75.0,8,10,-2,30.6,12,2,42.8
+542264,Playoffs: Upper Quarterfinals,Lotus,FNATIC,EMEA,3,1,8,1.21,80.0,72.0,17.0,134.4,223.0,137.0,10,8,2,27.8,19,1,52.4
+542265,Playoffs: Upper Quarterfinals,Ascent,G2 Esports,Americas,1,0,2,0.982,68.6,63.0,16.0,135.8,238.0,141.0,13,11,2,21.4,23,1,56.8
+542265,Playoffs: Upper Quarterfinals,Ascent,Paper Rex,Pacific,1,1,2,1.038,73.4,63.0,16.0,139.8,199.0,121.0,11,13,-2,26.8,22,2,53.4
+542265,Playoffs: Upper Quarterfinals,Corrode,G2 Esports,Americas,1,1,2,1.002,70.8,61.0,18.0,132.0,164.0,68.0,17,11,6,26.4,24,4,44.6
+542265,Playoffs: Upper Quarterfinals,Corrode,Paper Rex,Pacific,1,0,2,0.998,72.0,54.0,28.0,133.8,175.0,76.0,11,17,-6,27.4,25,1,45.0
+542265,Playoffs: Upper Quarterfinals,Lotus,G2 Esports,Americas,1,0,2,0.962,71.0,63.0,12.0,128.0,183.0,127.0,15,9,6,23.6,19,2,48.6
+542265,Playoffs: Upper Quarterfinals,Lotus,Paper Rex,Pacific,1,1,2,1.014,67.6,54.0,21.0,131.2,158.0,47.0,9,15,-6,27.6,20,1,52.0
+542266,Playoffs: Upper Quarterfinals,Corrode,MIBR,Americas,4,1,2,1.074,78.6,73.0,12.0,131.4,185.0,98.0,11,15,-4,25.8,22,2,50.8
+542266,Playoffs: Upper Quarterfinals,Corrode,Team Heretics,EMEA,4,0,2,0.864,67.6,58.0,23.0,121.0,147.0,58.0,15,11,4,32.2,16,5,43.2
+542266,Playoffs: Upper Quarterfinals,Sunset,MIBR,Americas,4,1,7,1.274,84.0,79.0,10.0,153.2,185.0,73.0,15,4,11,26.8,19,1,67.0
+542266,Playoffs: Upper Quarterfinals,Sunset,Team Heretics,EMEA,4,0,7,0.68,51.6,32.0,36.0,98.8,142.0,87.0,4,15,-11,30.2,12,2,38.8
+542267,Playoffs: Upper Quarterfinals,Haven,GIANTX,EMEA,2,0,12,0.512,61.2,43.0,28.0,85.4,116.0,70.0,7,7,0,34.2,2,0,36.8
+542267,Playoffs: Upper Quarterfinals,Haven,NRG,Americas,2,1,12,1.432,87.4,79.0,14.0,146.2,223.0,162.0,7,7,0,21.4,15,0,70.8
+542267,Playoffs: Upper Quarterfinals,Lotus,GIANTX,EMEA,2,0,7,0.734,66.2,53.0,36.0,106.0,142.0,104.0,7,12,-5,25.6,10,2,44.0
+542267,Playoffs: Upper Quarterfinals,Lotus,NRG,Americas,2,1,7,1.246,83.2,74.0,21.0,137.6,177.0,80.0,12,7,5,22.0,21,1,58.6
+542268,Playoffs: Upper Semifinals,Bind,FNATIC,EMEA,3,0,3,0.968,69.6,52.0,31.0,130.2,228.0,132.0,13,10,3,28.8,18,1,52.0
+542268,Playoffs: Upper Semifinals,Bind,Paper Rex,Pacific,1,1,3,1.034,71.4,61.0,17.0,133.4,152.0,33.0,10,13,-3,28.0,19,1,51.4
+542268,Playoffs: Upper Semifinals,Haven,FNATIC,EMEA,3,1,9,1.248,76.4,59.0,29.0,141.2,206.0,138.0,11,6,5,32.6,21,3,58.6
+542268,Playoffs: Upper Semifinals,Haven,Paper Rex,Pacific,1,0,9,0.658,53.0,47.0,12.0,96.6,127.0,44.0,6,11,-5,26.4,12,1,40.0
+542268,Playoffs: Upper Semifinals,Lotus,FNATIC,EMEA,3,1,4,1.142,79.0,64.0,27.0,146.8,246.0,167.0,10,12,-2,26.4,25,3,55.0
+542268,Playoffs: Upper Semifinals,Lotus,Paper Rex,Pacific,1,0,4,0.896,76.4,59.0,32.0,134.2,164.0,59.0,12,10,2,24.8,14,2,49.8
+542269,Playoffs: Upper Semifinals,Abyss,MIBR,Americas,4,0,2,1.052,75.4,70.0,10.0,125.4,175.0,85.0,16,13,3,25.6,33,0,42.8
+542269,Playoffs: Upper Semifinals,Abyss,NRG,Americas,2,1,2,0.886,63.8,60.0,10.0,104.4,114.0,18.0,13,16,-3,20.8,22,3,34.0
+542269,Playoffs: Upper Semifinals,Corrode,MIBR,Americas,4,0,2,0.91,68.6,60.0,17.0,109.8,140.0,51.0,18,12,6,28.8,25,1,36.2
+542269,Playoffs: Upper Semifinals,Corrode,NRG,Americas,2,1,2,1.062,74.6,70.0,13.0,133.4,157.0,43.0,12,18,-6,26.6,19,3,47.2
+542269,Playoffs: Upper Semifinals,Haven,MIBR,Americas,4,1,9,1.394,84.4,76.0,18.0,140.2,172.0,114.0,15,2,13,21.4,19,0,58.0
+542269,Playoffs: Upper Semifinals,Haven,NRG,Americas,2,0,9,0.61,50.6,41.0,24.0,101.8,147.0,83.0,2,15,-13,22.4,7,1,44.6
+542270,Playoffs: Upper Final,Abyss,FNATIC,EMEA,3,0,8,0.708,60.0,44.0,34.0,99.2,125.0,67.0,11,7,4,25.8,8,0,40.0
+542270,Playoffs: Upper Final,Abyss,NRG,Americas,2,1,8,1.194,77.8,67.0,16.0,138.6,158.0,44.0,7,11,-4,34.8,16,1,60.8
+542270,Playoffs: Upper Final,Ascent,FNATIC,EMEA,3,0,2,1.004,67.0,62.0,11.0,125.4,160.0,50.0,16,10,6,28.8,22,0,47.4
+542270,Playoffs: Upper Final,Ascent,NRG,Americas,2,1,2,1.026,73.2,46.0,39.0,133.8,163.0,58.0,10,16,-6,24.8,21,5,51.8
+542272,Playoffs: Grand Final,Abyss,FNATIC,EMEA,3,1,2,1.024,63.6,61.0,10.0,118.0,160.0,73.0,16,12,4,26.4,20,0,43.2
+542272,Playoffs: Grand Final,Abyss,NRG,Americas,2,0,2,0.946,69.0,64.0,11.0,120.0,151.0,64.0,12,16,-4,30.4,17,0,47.0
+542272,Playoffs: Grand Final,Ascent,FNATIC,EMEA,3,1,5,1.06,74.0,71.0,5.0,137.6,200.0,124.0,12,9,3,29.4,20,2,53.8
+542272,Playoffs: Grand Final,Ascent,NRG,Americas,2,0,5,0.948,71.2,62.0,14.0,119.0,146.0,52.0,9,12,-3,22.0,14,1,46.6
+542272,Playoffs: Grand Final,Corrode,FNATIC,EMEA,3,0,10,0.634,52.6,38.0,25.0,98.2,128.0,55.0,6,10,-4,33.6,8,1,37.6
+542272,Playoffs: Grand Final,Corrode,NRG,Americas,2,1,10,1.33,86.4,75.0,19.0,146.8,212.0,96.0,10,6,4,23.6,19,1,61.0
+542272,Playoffs: Grand Final,Lotus,FNATIC,EMEA,3,0,7,0.916,66.4,58.0,21.0,126.8,198.0,120.0,10,9,1,27.0,13,1,52.8
+542272,Playoffs: Grand Final,Lotus,NRG,Americas,2,1,7,1.056,75.8,68.0,16.0,116.8,170.0,77.0,9,10,-1,24.2,18,2,48.0
+542272,Playoffs: Grand Final,Sunset,FNATIC,EMEA,3,0,8,0.844,70.0,61.0,17.0,121.2,160.0,95.0,7,11,-4,24.0,11,1,47.0
+542272,Playoffs: Grand Final,Sunset,NRG,Americas,2,1,8,1.152,83.2,67.0,33.0,147.4,223.0,120.0,11,7,4,23.8,18,4,61.2
+542273,Playoffs: Lower Round 1,Abyss,DRX,Pacific,4,1,3,1.052,73.2,61.0,26.0,127.2,224.0,189.0,14,9,5,30.8,25,1,47.2
+542273,Playoffs: Lower Round 1,Abyss,G2 Esports,Americas,1,0,3,0.918,70.6,61.0,17.0,125.0,156.0,53.0,9,14,-5,28.2,16,2,46.8
+542273,Playoffs: Lower Round 1,Bind,DRX,Pacific,4,1,6,1.192,77.0,70.0,15.0,128.4,160.0,61.0,13,7,6,24.8,20,1,58.6
+542273,Playoffs: Lower Round 1,Bind,G2 Esports,Americas,1,0,6,0.768,64.0,50.0,25.0,100.8,142.0,98.0,7,13,-6,23.2,13,2,40.4
+542273,Playoffs: Lower Round 1,Lotus,DRX,Pacific,4,0,6,0.802,58.0,50.0,15.0,103.2,141.0,88.0,6,14,-8,26.6,13,2,41.6
+542273,Playoffs: Lower Round 1,Lotus,G2 Esports,Americas,1,1,6,1.21,75.0,65.0,15.0,139.4,230.0,150.0,14,6,8,27.8,22,1,59.8
+542274,Playoffs: Lower Round 1,Ascent,GIANTX,EMEA,2,0,9,0.75,66.0,47.0,41.0,102.0,137.0,93.0,6,11,-5,34.6,7,1,43.6
+542274,Playoffs: Lower Round 1,Ascent,Team Heretics,EMEA,4,1,9,1.26,85.6,76.0,18.0,143.4,224.0,128.0,11,6,5,26.8,22,2,65.2
+542274,Playoffs: Lower Round 1,Bind,GIANTX,EMEA,2,0,4,1.018,70.0,59.0,18.0,133.2,153.0,47.0,13,9,4,26.2,23,0,52.0
+542274,Playoffs: Lower Round 1,Bind,Team Heretics,EMEA,4,1,4,0.988,70.0,64.0,13.0,125.2,140.0,29.0,9,13,-4,34.8,17,5,49.6
+542274,Playoffs: Lower Round 1,Lotus,GIANTX,EMEA,2,1,10,1.344,78.8,69.0,25.0,146.6,183.0,64.0,11,5,6,29.0,18,2,67.2
+542274,Playoffs: Lower Round 1,Lotus,Team Heretics,EMEA,4,0,10,0.612,50.0,31.0,32.0,89.6,121.0,86.0,5,11,-6,29.4,8,0,37.4
+542276,Playoffs: Lower Round 2,Ascent,DRX,Pacific,4,1,2,0.988,67.8,61.0,10.0,132.4,162.0,73.0,13,15,-2,31.2,20,3,48.0
+542276,Playoffs: Lower Round 2,Ascent,MIBR,Americas,4,0,2,0.99,68.6,54.0,25.0,126.6,170.0,94.0,15,13,2,23.8,20,1,42.8
+542276,Playoffs: Lower Round 2,Bind,DRX,Pacific,4,1,3,0.988,68.0,57.0,26.0,121.0,159.0,62.0,10,12,-2,23.4,18,2,46.6
+542276,Playoffs: Lower Round 2,Bind,MIBR,Americas,4,0,3,0.982,77.2,74.0,4.0,120.0,181.0,93.0,12,10,2,26.2,15,0,48.8
+542276,Playoffs: Lower Round 2,Sunset,DRX,Pacific,4,0,3,0.818,55.4,43.0,22.0,109.4,116.0,12.0,7,16,-9,29.4,13,1,42.8
+542276,Playoffs: Lower Round 2,Sunset,MIBR,Americas,4,1,3,1.14,76.6,70.0,13.0,140.2,198.0,113.0,16,7,9,30.8,24,0,61.2
+542277,Playoffs: Lower Round 2,Ascent,Paper Rex,Pacific,1,1,2,1.054,75.2,67.0,21.0,129.6,168.0,74.0,13,11,2,23.8,22,2,52.0
+542277,Playoffs: Lower Round 2,Ascent,Team Heretics,EMEA,4,0,2,0.978,69.4,67.0,8.0,126.4,181.0,111.0,11,13,-2,32.0,18,1,50.8
+542277,Playoffs: Lower Round 2,Bind,Paper Rex,Pacific,1,0,4,0.944,70.2,59.0,23.0,132.0,181.0,90.0,10,12,-2,27.6,21,0,50.4
+542277,Playoffs: Lower Round 2,Bind,Team Heretics,EMEA,4,1,4,1.038,71.8,55.0,31.0,123.0,169.0,72.0,12,10,2,33.6,20,5,48.8
+542277,Playoffs: Lower Round 2,Lotus,Paper Rex,Pacific,1,1,9,1.294,77.6,65.0,23.0,152.8,186.0,72.0,6,11,-5,29.0,20,2,64.2
+542277,Playoffs: Lower Round 2,Lotus,Team Heretics,EMEA,4,0,9,0.798,65.8,47.0,41.0,127.6,150.0,52.0,11,6,5,31.6,14,1,51.0
+542278,Playoffs: Lower Round 3,Ascent,DRX,Pacific,4,1,2,1.056,70.6,64.0,11.0,135.2,220.0,114.0,15,13,2,34.2,26,0,46.6
+542278,Playoffs: Lower Round 3,Ascent,Paper Rex,Pacific,1,0,2,0.938,66.4,57.0,22.0,127.4,175.0,78.0,13,15,-2,29.6,23,1,44.6
+542278,Playoffs: Lower Round 3,Lotus,DRX,Pacific,4,1,5,1.244,72.2,57.0,24.0,136.4,173.0,59.0,12,9,3,30.6,19,0,58.2
+542278,Playoffs: Lower Round 3,Lotus,Paper Rex,Pacific,1,0,5,0.734,60.0,33.0,38.0,106.2,181.0,139.0,9,12,-3,28.6,10,1,42.0
+542279,Playoffs: Lower Final,Bind,DRX,Pacific,4,0,9,0.728,54.2,47.0,24.0,95.8,109.0,22.0,7,10,-3,25.0,9,0,39.4
+542279,Playoffs: Lower Final,Bind,FNATIC,EMEA,3,1,9,1.214,75.0,59.0,23.0,135.8,186.0,116.0,10,7,3,28.8,15,1,62.4
+542279,Playoffs: Lower Final,Corrode,DRX,Pacific,4,0,10,0.562,53.8,50.0,13.0,91.2,128.0,76.0,5,11,-6,34.8,7,1,37.0
+542279,Playoffs: Lower Final,Corrode,FNATIC,EMEA,3,1,10,1.384,79.8,75.0,6.0,152.6,189.0,83.0,11,5,6,34.8,18,1,66.6
+542279,Playoffs: Lower Final,Haven,DRX,Pacific,4,0,2,0.934,68.4,54.0,21.0,117.2,156.0,72.0,13,11,2,33.2,17,0,48.6
+542279,Playoffs: Lower Final,Haven,FNATIC,EMEA,3,1,2,1.056,70.0,54.0,29.0,125.2,146.0,68.0,11,13,-2,34.8,20,1,50.6
+542279,Playoffs: Lower Final,Sunset,DRX,Pacific,4,1,5,1.064,71.6,62.0,24.0,131.2,185.0,120.0,12,9,3,31.8,21,2,54.6
+542279,Playoffs: Lower Final,Sunset,FNATIC,EMEA,3,0,5,0.882,63.0,52.0,15.0,111.6,169.0,103.0,9,12,-3,37.2,18,0,45.8

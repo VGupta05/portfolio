@@ -1,0 +1,194 @@
+{
+  "slug": "vct-2025",
+  "status": "live",
+  "number": 4,
+  "title": "What actually wins maps at Valorant Champions 2025?",
+  "role": "Sports analytics",
+  "question": "Tier 1 Valorant coaches obsess over map vetoes, pistol rounds, opening duels, and team trading. Across all 88 maps at Champions 2025 Paris, I tested which levers actually separate winners from losers once you control for pre-tournament seeding and close maps.",
+  "headline": "Picking your own map was a coin flip (47.2%), pistols doubled overall win rate but vanished in close maps (50/50), and mid-round conversion plus your weakest player's KAST floor beat opening duels and pre-tournament seeding.",
+  "tag": {
+    "value": "47.2%",
+    "caption": "win rate on teams' own map picks"
+  },
+  "figures": [
+    {
+      "value": "47.2%",
+      "label": "own map-pick win rate (34 of 72)",
+      "evidence": "sql/02_explore.sql"
+    },
+    {
+      "value": "2×",
+      "label": "map win rate with 2 pistols vs 0 (66.7% vs 33.3%)",
+      "evidence": "python/deep_check.py"
+    },
+    {
+      "value": "-0.16",
+      "label": "winner FK-FD on close maps (<=4 rounds)",
+      "evidence": "python/model.py"
+    }
+  ],
+  "data": {
+    "name": "Valorant Champions 2025 Paris match, economy, and performance logs + Liquipedia seeding",
+    "url": "https://www.vlr.gg/event/2283/valorant-champions-2025",
+    "license": "CC BY 4.0 (match CSVs scraped from vlr.gg) and Liquipedia public seeding pools.",
+    "credit": "Sources: VCT Champions 2025 Paris dataset (vlr.gg, Sep 12 to Oct 6, 2025) and official Champions 2025 seeding pools (Liquipedia).",
+    "notes": [
+      "Covers all 34 matches, 88 maps, 16 teams, and 81 players from Valorant Champions 2025 in Paris.",
+      "Filtered detailed_matches_player_stats.csv to stat_type = 'map' to isolate 880 per-map player rows and drop 340 match-level summary rows.",
+      "Joined official Liquipedia Champions 2025 seeding pools (Pools 1 to 4 across Americas, EMEA, Pacific, and China) as a pre-tournament skill control.",
+      "Economy analysis uses 146 verified exact (match_id, map_name, team) rows after dropping mislabeled match-total rows in economy_data.csv."
+    ],
+    "sources": [
+      {
+        "name": "Valorant Champions 2025 Paris (VLR.gg dataset)",
+        "id": "CC BY 4.0 · 34 matches · 88 maps",
+        "url": "https://www.vlr.gg/event/2283/valorant-champions-2025",
+        "description": "Map outcomes, pick/ban logs, player stats (KAST, ADR, FK/FD, HS%), multi-kills, clutches, and buy-tier economy tables."
+      },
+      {
+        "name": "Champions 2025 Group Stage Seeding Pools",
+        "id": "Liquipedia · 16 teams · Pools 1-4",
+        "url": "https://liquipedia.net/valorant/VCT/2025/Champions",
+        "description": "Official pre-tournament regional seeding (Stage 2 1st/2nd seeds and Championship Points qualifiers)."
+      }
+    ]
+  },
+  "cleaning": [
+    "Isolated stat_type = 'map' in detailed_matches_player_stats.csv (880 rows = 88 maps x 10 players) and stripped '%' signs from KAST and HS% before casting to numeric.",
+    "Caught a hidden scraper bug in economy_data.csv: lowercase 'ascent' and 'corrode' rows held 3-map match totals (e.g. 5 pistols and 42 full buys) rather than single-map stats. Filtering case-sensitively to the 7 official map names removed all mislabeled totals.",
+    "Parsed combined '4 (2)' economy strings into separate rounds-played and rounds-won integers with regex, handling the missing space in the 'Full buy(won)' header.",
+    "Aggregated 880 player-map rows into 176 team-map rows with both team averages and within-team spread (min KAST floor, max ADR ceiling, KAST/ADR spread) plus cleaned embedded newlines in event_stage."
+  ],
+  "chart": {
+    "file": "data/vct_chart.csv",
+    "caption": "Champions 2025 map pool: Attack vs. Defense round win % and own map-pick win % across all 7 maps.",
+    "alt": "Chart comparing Attack win percentage, Defense win percentage, and map-pick win percentage across Abyss, Haven, Corrode, Lotus, Ascent, Bind, and Sunset at Valorant Champions 2025.",
+    "series": [
+      {
+        "key": "attack_pct",
+        "label": "Attack win %",
+        "color": "ink"
+      },
+      {
+        "key": "defense_pct",
+        "label": "Defense win %",
+        "color": "muted"
+      },
+      {
+        "key": "pick_win_pct",
+        "label": "Own pick win %",
+        "color": "accent"
+      }
+    ]
+  },
+  "story": [
+    {
+      "ask": "Which maps leaned Attack vs. Defense across the tournament?",
+      "answer": "Abyss and Haven leaned hardest toward Attack (58% Attack vs. 42% Defense), while Sunset was the lone heavy Defense fortress (61% Defense vs. 39% Attack). Ascent sat dead even at 50/50.",
+      "show": ["attack_pct", "defense_pct"],
+      "focus": "attack_pct",
+      "evidence": "sql/02_explore.sql"
+    },
+    {
+      "ask": "Did picking your own map actually give teams an edge?",
+      "answer": "No. Across all 72 non-decider picks, picking teams won only 34 times (47.2%, 95% Wilson CI 36.1% to 58.6%, p = 0.724). Even higher-seeded teams went just 13 for 32 (40.6%) on their own map picks.",
+      "show": ["attack_pct", "defense_pct", "pick_win_pct"],
+      "focus": "pick_win_pct",
+      "evidence": "python/deep_check.py"
+    },
+    {
+      "ask": "Where did map picks pay off — and where did they backfire?",
+      "answer": "Corrode, the newest map in the pool with the thinnest anti-strat VOD library, was the safest pick at 66.7% (8 of 12). On Bind, teams picking the map went just 1 for 7 (14.3%).",
+      "show": ["attack_pct", "defense_pct", "pick_win_pct"],
+      "focus": "pick_win_pct",
+      "shade": { "from": 2, "to": 5 },
+      "evidence": "sql/02_explore.sql"
+    },
+    {
+      "ask": "Once a map starts, what actually separates winners from losers?",
+      "answer": "In a 5-fold match-grouped logistic regression controlling for pre-tournament seed and other-map rating, mid-round conversion (clutches +1.47 SD, team ADR +1.34 SD, multi-kills +1.27 SD) and raising your weakest player's KAST floor (+0.89 SD) dominated opening duels (-0.27 SD) and pre-tournament seeding (+0.27 SD).",
+      "show": ["attack_pct", "defense_pct", "pick_win_pct"],
+      "evidence": "python/model.py"
+    }
+  ],
+  "sql": [
+    {
+      "title": "01 · Load and clean raw VCT tables",
+      "file": "sql/01_clean.sql",
+      "summary": "Filters 880 per-map player rows, strips '%' strings, sums multi-kills and clutches, parses '4 (2)' economy strings, and drops mislabeled match-total rows."
+    },
+    {
+      "title": "02 · Explore the 3 coaching pillars",
+      "file": "sql/02_explore.sql",
+      "summary": "Computes own map-pick win rates, pistol and buy-tier round conversions, and builds the 176-row team_maps table with Liquipedia seeding and within-team spread."
+    },
+    {
+      "title": "03 · Export clean CSVs for Python, site, and Tableau",
+      "file": "sql/03_export.sql",
+      "summary": "Exports team_maps.csv, economy_clean.csv, map_summary.csv, and vct_chart.csv."
+    }
+  ],
+  "python": [
+    {
+      "title": "Structure vs. Heroics controlled model",
+      "file": "python/model.py",
+      "summary": "Runs 5-fold GroupKFold (by match_id) standardized logistic regression across 5 feature sets, plus Close Maps (<=4 rounds) and Playoffs slices."
+    },
+    {
+      "title": "Small-sample significance & permutation checks",
+      "file": "python/deep_check.py",
+      "summary": "Runs exact binomial + 95% Wilson CI on map picks, chi-square on pistol wins (all vs. close maps), and a 1,000-shuffle within-map permutation test."
+    }
+  ],
+  "dashboards": {
+    "tableau": {
+      "url": "https://public.tableau.com/views/VCTChampsParisAnalysis/Dashboard1",
+      "mobileImage": "img/tableau-mobile.png",
+      "alt": "Interactive Tableau Public dashboard showing Valorant Champions 2025 map win rate by pistol rounds won (33.3%, 50.0%, 66.7%) and standardized logistic regression weights comparing clutches, ADR, multi-kills, and weakest-link KAST floor against opening duels and pre-tournament seeding."
+    },
+    "powerbi": null
+  },
+  "findingsTitle": "What the coaching memo actually shows",
+  "findings": [
+    {
+      "text": "Picking your own map did not beat a coin flip at Champions Paris: teams won 34 of 72 picked maps (47.2%, 95% Wilson CI 36.1% to 58.6%, p = 0.724). Higher-seeded teams picking their own map went just 13 of 32 (40.6%), while picks held best on the newest map, Corrode (8 of 12, 66.7%).",
+      "evidence": "python/deep_check.py",
+      "figure": "47.2%",
+      "label": "own map-pick win rate"
+    },
+    {
+      "text": "Winning both pistols doubled overall map win rate from 33.3% (0 pistols) to 50.0% (1 pistol) to 66.7% (2 pistols, chi-square = 8.00, p = 0.018). But on close maps decided by 4 rounds or fewer (n = 72 team-maps), pistol advantage vanished completely: 50.0% / 50.0% / 50.0%. Pistols create snowballs, not close-map wins.",
+      "evidence": "python/deep_check.py",
+      "figure": "66.7%",
+      "label": "map win rate with 2 pistols"
+    },
+    {
+      "text": "Pre-tournament seeding and leave-one-map-out team rating could not predict map winners on their own (44.3% CV accuracy, 0.394 AUC). Opening duels alone reached 67.0% accuracy (0.698 AUC), whereas team trading structure (KAST + floor) jumped to 88.6% (0.934 AUC) and mid-round firepower reached 94.3% (0.971 AUC).",
+      "evidence": "python/model.py",
+      "figure": "0.934",
+      "label": "GroupKFold AUC, KAST structure"
+    },
+    {
+      "text": "On close maps (<=4 round margin, n = 44 maps), winners actually averaged -0.16 opening-duel differential (losers got slightly more first bloods). What decided close maps was mid-round conversion: clutches (2.14 vs. 1.25), team ADR (132.0 vs. 123.1), and weakest-link KAST floor (64.3% vs. 59.0%).",
+      "evidence": "python/model.py",
+      "figure": "-0.16",
+      "label": "winner FK-FD on close maps"
+    },
+    {
+      "text": "In a 1,000-shuffle within-map permutation test on the full controlled model, only four levers cleared p < 0.05: clutches (+1.39 SD, p = 0.001), team ADR (+1.36 SD, p = 0.002), multi-kills (+1.34 SD, p = 0.001), and weakest-link min KAST (+0.89 SD, p = 0.038). Opening duels (p = 0.382) and pre-tournament seed (p = 0.143) did not.",
+      "evidence": "python/deep_check.py",
+      "figure": "p = 0.038",
+      "label": "weakest-link KAST floor"
+    }
+  ],
+  "nextSteps": [
+    "Incorporate round-by-round event logs (e.g., RIB.gg) to separate round-2 bonus conversions, 5v4 man-advantage conversion, and post-plant win rates.",
+    "Add pre-tournament ELO / VLR rating points and expand across Masters Toronto and Masters Bangkok to test whether the map-pick and close-map findings hold across multiple LAN patches."
+  ],
+  "caveats": [
+    "Champions Paris is a single 88-map tournament on one patch, so individual map sample sizes (7 to 14 picks per map) have wide confidence intervals.",
+    "In-map stats like KAST, ADR, clutches, and multi-kills are measured during the map itself rather than before it, so the logistic regression explains what happened during winning maps rather than predicting a match pre-game.",
+    "VLR's 'Eco' bucket includes pistol rounds (0 to 5k team loadout), which lifts Eco win rate (37.7%) above Semi-eco save rounds (17.3%).",
+    "15 maps had missing or mismatched map labels in economy_data.csv relative to detailed_matches_maps.csv, so economy findings cover the 146 verified exact team-map rows."
+  ]
+}

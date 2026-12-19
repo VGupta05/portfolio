@@ -108,11 +108,11 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* Shelf of tags */
 .rail { height: 22px; border-radius: 3px; background: linear-gradient(180deg, color-mix(in srgb, var(--rail) 70%, #fff) 0, var(--rail) 55%, color-mix(in srgb, var(--rail) 80%, #000) 100%); box-shadow: 0 6px 14px var(--shadow); }
-.tags { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.tags { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px 24px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .tags li { position: relative; padding-top: 26px; display: flex; flex-direction: column; }
 .tags li::before { content: ""; position: absolute; top: -4px; left: 50%; width: 34px; height: 34px; margin-left: -17px; border-radius: 4px; background: linear-gradient(180deg, #e9e6df, #bdb8ad); }
-@media (min-width: 601px) and (max-width: 920px) {
-  .tags { gap: 40px 24px; }
+@media (min-width: 601px) and (max-width: 1119px) {
+  .tags { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
   .tags li:nth-child(n+3)::after { content: ""; position: absolute; z-index: -1; top: -10px; left: -16px; right: -16px; height: 16px; border-radius: 2px; background: linear-gradient(180deg, color-mix(in srgb, var(--rail) 70%, #fff) 0, var(--rail) 55%, color-mix(in srgb, var(--rail) 80%, #000) 100%); box-shadow: 0 6px 14px var(--shadow); }
 }
 @media (max-width: 600px) {
@@ -316,6 +316,39 @@ html.study .ch { scroll-snap-align: none; }
   html.cur-csgo .cur-c.on { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
   html.cur-csgo .cur-c.on::before, html.cur-csgo .cur-c.on::after { color: var(--accent); }
   html.cur-csgo .cur-c.down { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+  /* Page-specific easter egg: Demon1 Champions crosshair (white 1px inner lines + 1px dark outline) */
+  html.cur-valorant .cur-c {
+    width: 14px; height: 14px; margin: -7px 0 0 -7px;
+    border-radius: 0; background: transparent; border: 0;
+    filter: drop-shadow(0 0 0.6px #000) drop-shadow(0 0 0.6px #000);
+    transition: width .12s ease, height .12s ease, margin .12s ease;
+  }
+  html.cur-valorant .cur-c::before, html.cur-valorant .cur-c::after {
+    content: ""; position: absolute;
+  }
+  html.cur-valorant .cur-c::before {
+    left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px;
+    background: linear-gradient(#fff 0 4px, transparent 4px calc(100% - 4px), #fff calc(100% - 4px));
+  }
+  html.cur-valorant .cur-c::after {
+    top: 50%; left: 0; right: 0; height: 2px; margin-top: -1px;
+    background: linear-gradient(90deg, #fff 0 4px, transparent 4px calc(100% - 4px), #fff calc(100% - 4px));
+  }
+  html.cur-valorant .cur-c.on { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
+  html.cur-valorant .cur-c.down { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
+}
+
+/* Subtle tactical frame on vct-2025 chart card */
+#study[data-slug="vct-2025"] .chartbox {
+  border: 1px solid color-mix(in srgb, #FF4655 24%, var(--rule));
+  background-image:
+    linear-gradient(#FF4655, #FF4655), linear-gradient(#FF4655, #FF4655),
+    linear-gradient(#FF4655, #FF4655), linear-gradient(#FF4655, #FF4655),
+    linear-gradient(#FF4655, #FF4655), linear-gradient(#FF4655, #FF4655),
+    linear-gradient(#FF4655, #FF4655), linear-gradient(#FF4655, #FF4655);
+  background-repeat: no-repeat;
+  background-size: 14px 2px, 2px 14px, 14px 2px, 2px 14px, 14px 2px, 2px 14px, 14px 2px, 2px 14px;
+  background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
 }
 
 /* Page turn between pages (Chrome and Safari; other browsers just switch) */

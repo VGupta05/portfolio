@@ -1,0 +1,12 @@
+check,estimate,ci_or_detail,p_value,significant_05
+Map-pick win rate vs 50%,34/72 (47.2%),"95% Wilson CI [36.1%, 58.6%]",0.7239,False
+Pistol wins (0/1/2) -> map win,33.3% / 50.0% / 66.7%,"chi2 = 8.00, n = 146 team-maps",0.0183,True
+Permutation: kast_diff,+0.827 log-odds/SD,"1,000 map-level shuffles",0.0699,False
+Permutation: adr_diff,+1.358 log-odds/SD,"1,000 map-level shuffles",0.002,True
+Permutation: fk_fd_diff,-0.265 log-odds/SD,"1,000 map-level shuffles",0.3816,False
+Permutation: clutches_diff,+1.394 log-odds/SD,"1,000 map-level shuffles",0.001,True
+Permutation: min_kast_diff,+0.888 log-odds/SD,"1,000 map-level shuffles",0.038,True
+Permutation: multikills_diff,+1.338 log-odds/SD,"1,000 map-level shuffles",0.001,True
+Permutation: prior_rating_diff,-0.036 log-odds/SD,"1,000 map-level shuffles",0.8561,False
+Permutation: seed_diff,+0.345 log-odds/SD,"1,000 map-level shuffles",0.1429,False
+Permutation gap: KAST vs FK-FD,+1.092 log-odds/SD,Does KAST beat FK-FD beyond chance?,0.0609,False

@@ -1,0 +1,147 @@
+match_id,map_name,team_abbr,pistols_won,eco_played,eco_won,semi_eco_played,semi_eco_won,semi_buy_played,semi_buy_won,full_buy_played,full_buy_won,team_name,won_map
+542195,Bind,PRX,1,4,2,0,0,3,2,15,9,Paper Rex,1
+542195,Bind,XLG,1,3,1,1,0,8,3,10,5,Xi Lai Gaming,0
+542195,Sunset,PRX,2,2,2,1,0,5,4,10,7,Paper Rex,1
+542195,Sunset,XLG,0,4,0,2,0,3,0,9,5,Xi Lai Gaming,0
+542196,Corrode,GX,1,3,1,2,0,4,1,10,4,GIANTX,0
+542196,Corrode,SEN,1,3,1,0,0,2,2,14,10,Sentinels,1
+542196,Sunset,GX,1,4,2,0,0,1,0,12,11,GIANTX,1
+542196,Sunset,SEN,1,3,2,0,0,11,1,3,1,Sentinels,0
+542197,Ascent,GX,0,4,1,0,0,2,2,18,10,GIANTX,1
+542197,Ascent,PRX,2,3,2,2,0,6,3,13,6,Paper Rex,0
+542197,Lotus,GX,1,3,1,3,1,4,2,13,6,GIANTX,0
+542197,Lotus,PRX,1,3,1,0,0,5,2,15,10,Paper Rex,1
+542198,Abyss,SEN,2,3,2,0,0,5,3,15,8,Sentinels,1
+542198,Abyss,XLG,0,4,1,0,0,4,2,15,7,Xi Lai Gaming,0
+542198,Lotus,SEN,2,2,2,1,0,10,4,11,5,Sentinels,0
+542198,Lotus,XLG,0,4,0,1,0,3,1,16,12,Xi Lai Gaming,1
+542199,Ascent,GX,2,2,2,1,1,7,3,13,7,GIANTX,1
+542199,Ascent,XLG,0,4,0,0,0,6,1,13,9,Xi Lai Gaming,0
+542199,Bind,GX,1,3,1,3,1,6,3,14,9,GIANTX,1
+542199,Bind,XLG,1,3,1,0,0,6,5,17,6,Xi Lai Gaming,0
+542200,Corrode,BLG,0,4,1,0,0,5,3,13,5,Guangzhou Huadu Bilibili Gaming(Bilibili Gaming),0
+542200,Corrode,MIBR,2,2,2,1,1,4,3,15,7,MIBR,1
+542200,Haven,BLG,0,3,0,1,0,5,0,6,2,Guangzhou Huadu Bilibili Gaming(Bilibili Gaming),0
+542200,Haven,MIBR,2,2,2,0,0,5,4,8,7,MIBR,1
+542201,Abyss,FNC,1,3,1,1,0,6,5,10,7,FNATIC,1
+542201,Abyss,RRQ,1,3,1,3,0,4,2,10,4,Rex Regum Qeon,0
+542201,Ascent,FNC,2,2,2,1,0,9,5,11,6,FNATIC,1
+542201,Ascent,RRQ,0,4,0,1,0,0,0,18,10,Rex Regum Qeon,0
+542202,Abyss,FNC,1,3,1,2,1,3,2,12,9,FNATIC,1
+542202,Abyss,MIBR,1,4,1,0,0,5,1,11,5,MIBR,0
+542202,Bind,FNC,1,3,1,1,0,7,2,7,2,FNATIC,0
+542202,Bind,MIBR,1,3,1,0,0,2,2,13,10,MIBR,1
+542203,Lotus,BLG,1,3,1,1,0,10,3,7,4,Guangzhou Huadu Bilibili Gaming(Bilibili Gaming),0
+542203,Lotus,RRQ,1,3,1,2,1,2,1,14,10,Rex Regum Qeon,1
+542203,Sunset,BLG,2,2,2,0,0,9,5,9,6,Guangzhou Huadu Bilibili Gaming(Bilibili Gaming),1
+542203,Sunset,RRQ,0,4,0,1,0,1,0,14,7,Rex Regum Qeon,0
+542204,Abyss,MIBR,2,2,2,0,0,4,4,12,7,MIBR,1
+542204,Abyss,RRQ,0,4,0,1,0,5,2,8,3,Rex Regum Qeon,0
+542204,Corrode,MIBR,2,2,2,0,0,5,4,11,7,MIBR,1
+542204,Corrode,RRQ,0,4,0,1,0,2,1,11,4,Rex Regum Qeon,0
+542205,Abyss,DRX,2,2,2,0,0,4,3,15,8,DRX,1
+542205,Abyss,TL,0,4,0,1,1,6,0,10,7,Team Liquid,0
+542205,Bind,DRX,1,3,1,2,1,2,1,16,10,DRX,1
+542205,Bind,TL,1,3,2,1,0,5,2,14,6,Team Liquid,0
+542207,Abyss,EDG,2,3,2,1,0,5,2,23,11,EDward Gaming,0
+542207,Abyss,NRG,0,4,0,1,0,7,3,20,14,NRG,1
+542207,Corrode,EDG,1,3,1,1,0,5,2,15,8,EDward Gaming,0
+542207,Corrode,NRG,1,3,1,1,0,5,2,15,10,NRG,1
+542208,Corrode,DRX,1,3,2,0,0,5,3,16,6,DRX,0
+542208,Corrode,NRG,1,3,1,1,0,6,3,14,9,NRG,1
+542208,Haven,DRX,2,2,2,0,0,5,5,10,6,DRX,1
+542208,Haven,NRG,0,4,0,1,0,4,0,8,4,NRG,0
+542209,Abyss,EDG,1,3,1,2,0,6,2,8,3,EDward Gaming,0
+542209,Abyss,TL,1,3,1,0,0,1,1,15,11,Team Liquid,1
+542209,Sunset,EDG,2,2,2,1,0,2,2,11,9,EDward Gaming,1
+542209,Sunset,TL,0,3,0,1,0,6,3,6,0,Team Liquid,0
+542210,Abyss,DRX,2,2,2,2,0,4,2,12,9,DRX,1
+542210,Abyss,TL,0,4,0,0,0,5,1,11,6,Team Liquid,0
+542210,Corrode,DRX,1,3,1,0,0,6,4,12,8,DRX,1
+542210,Corrode,TL,1,3,1,1,0,7,5,10,2,Team Liquid,0
+542211,Corrode,G2,0,4,1,3,0,1,0,15,9,G2 Esports,0
+542211,Corrode,TH,2,2,2,2,0,5,2,14,9,Team Heretics,1
+542211,Lotus,G2,1,2,1,2,1,9,3,10,5,G2 Esports,0
+542211,Lotus,TH,1,3,1,1,0,4,3,15,9,Team Heretics,1
+542212,Lotus,DRG,2,2,2,2,0,4,2,21,9,Dragon Ranger Gaming,0
+542212,Lotus,T1,0,4,0,1,0,4,1,20,15,T1,1
+542212,Sunset,DRG,0,4,0,1,1,4,3,21,10,Dragon Ranger Gaming,0
+542212,Sunset,T1,2,3,3,4,1,4,3,19,9,T1,1
+542213,Lotus,T1,1,3,1,3,0,3,1,14,8,T1,0
+542213,Lotus,TH,1,3,2,1,0,2,1,17,10,Team Heretics,1
+542213,Sunset,T1,2,2,2,1,0,7,3,14,6,T1,0
+542213,Sunset,TH,0,4,0,0,0,3,1,17,12,Team Heretics,1
+542214,Abyss,DRG,0,4,0,3,0,3,1,10,6,Dragon Ranger Gaming,0
+542214,Abyss,G2,2,2,2,1,0,5,2,12,9,G2 Esports,1
+542214,Lotus,DRG,1,4,1,1,0,3,0,12,6,Dragon Ranger Gaming,0
+542214,Lotus,G2,1,3,2,0,0,4,2,13,9,G2 Esports,1
+542215,Corrode,G2,2,2,2,0,0,6,3,13,8,G2 Esports,1
+542215,Corrode,T1,0,4,0,4,2,1,0,12,6,T1,0
+542215,Lotus,G2,1,3,1,0,0,6,4,13,8,G2 Esports,1
+542215,Lotus,T1,1,3,1,0,0,6,2,13,6,T1,0
+542264,Ascent,DRX,0,4,0,1,0,1,1,15,12,DRX,1
+542264,Ascent,FNC,2,2,2,1,0,8,2,10,4,FNATIC,0
+542264,Haven,DRX,0,4,1,3,0,2,0,15,10,DRX,0
+542264,Haven,FNC,2,2,2,2,0,6,2,14,9,FNATIC,1
+542265,Ascent,G2,0,4,0,3,0,0,0,17,11,G2 Esports,0
+542265,Ascent,PRX,2,2,2,0,0,9,5,13,6,Paper Rex,1
+542265,Corrode,G2,0,4,1,1,0,2,2,21,12,G2 Esports,1
+542265,Corrode,PRX,2,2,2,1,1,9,6,16,4,Paper Rex,0
+542265,Lotus,G2,2,2,2,3,1,4,2,15,6,G2 Esports,0
+542265,Lotus,PRX,0,4,1,0,0,4,2,16,10,Paper Rex,1
+542266,Corrode,MIBR,1,3,1,1,0,1,1,21,12,MIBR,1
+542266,Corrode,TH,1,3,1,2,0,5,5,16,6,Team Heretics,0
+542266,Sunset,MIBR,1,2,1,1,0,2,2,14,10,MIBR,1
+542266,Sunset,TH,1,3,1,1,0,8,4,7,1,Team Heretics,0
+542267,Haven,GX,0,3,0,3,0,2,0,6,1,GIANTX,0
+542267,Haven,NRG,2,2,2,0,0,2,2,10,9,NRG,1
+542267,Lotus,GX,2,2,2,3,0,7,2,7,2,GIANTX,0
+542267,Lotus,NRG,0,4,1,0,0,0,0,15,12,NRG,1
+542268,Bind,FNC,0,4,0,1,0,3,2,15,8,FNATIC,0
+542268,Bind,PRX,2,2,2,1,0,8,5,12,6,Paper Rex,1
+542268,Haven,FNC,1,3,2,0,0,2,2,12,9,FNATIC,1
+542268,Haven,PRX,1,4,1,1,0,6,1,6,2,Paper Rex,0
+542269,Abyss,MIBR,1,3,1,0,0,3,2,24,11,MIBR,0
+542269,Abyss,NRG,1,4,1,0,0,4,3,22,12,NRG,1
+542269,Haven,MIBR,2,2,2,0,0,4,2,11,9,MIBR,1
+542269,Haven,NRG,0,4,0,2,0,4,1,7,3,NRG,0
+542270,Abyss,FNC,1,3,1,2,0,5,1,8,3,FNATIC,0
+542270,Abyss,NRG,1,4,2,0,0,3,1,11,10,NRG,1
+542270,Ascent,FNC,1,3,1,1,1,8,5,14,5,FNATIC,0
+542270,Ascent,NRG,1,4,1,0,0,5,4,17,9,NRG,1
+542272,Abyss,FNC,1,3,1,0,0,8,3,17,11,FNATIC,1
+542272,Abyss,NRG,1,4,1,1,0,4,3,19,9,NRG,0
+542272,Ascent,FNC,1,3,1,2,1,3,1,13,10,FNATIC,1
+542272,Ascent,NRG,1,4,1,0,0,4,3,13,4,NRG,0
+542272,Corrode,FNC,1,3,1,1,0,8,2,4,0,FNATIC,0
+542272,Corrode,NRG,1,3,1,0,0,1,1,12,11,NRG,1
+542272,Lotus,FNC,1,3,1,2,1,5,3,9,1,FNATIC,0
+542272,Lotus,NRG,1,3,1,0,0,3,3,13,9,NRG,1
+542273,Abyss,DRX,1,3,1,1,0,3,1,16,11,DRX,1
+542273,Abyss,G2,1,4,1,0,0,7,2,12,7,G2 Esports,0
+542273,Lotus,DRX,2,3,2,2,0,5,2,10,3,DRX,0
+542273,Lotus,G2,0,3,0,0,0,3,2,14,11,G2 Esports,1
+542274,Ascent,GX,1,3,1,3,1,6,1,5,1,GIANTX,0
+542274,Ascent,TH,1,3,2,0,0,2,2,12,9,Team Heretics,1
+542274,Lotus,GX,2,2,2,1,0,4,3,9,8,GIANTX,1
+542274,Lotus,TH,0,4,1,0,0,4,0,8,2,Team Heretics,0
+542276,Ascent,DRX,0,5,1,1,1,1,0,21,13,DRX,1
+542276,Ascent,MIBR,2,2,2,3,2,6,3,17,6,MIBR,0
+542276,Sunset,DRX,1,3,1,1,0,5,2,14,7,DRX,0
+542276,Sunset,MIBR,1,3,1,2,0,6,4,12,8,MIBR,1
+542277,Ascent,PRX,1,3,1,1,0,5,4,15,8,Paper Rex,1
+542277,Ascent,TH,1,3,1,3,1,7,5,11,4,Team Heretics,0
+542277,Bind,PRX,1,3,1,2,0,4,2,13,6,Paper Rex,0
+542277,Bind,TH,1,3,1,2,2,6,4,11,6,Team Heretics,1
+542278,Ascent,DRX,1,3,1,1,0,4,1,20,13,DRX,1
+542278,Ascent,PRX,1,3,1,2,0,5,2,18,10,Paper Rex,0
+542278,Lotus,DRX,2,2,2,1,0,6,4,12,7,DRX,1
+542278,Lotus,PRX,0,4,0,1,0,2,0,14,8,Paper Rex,0
+542279,Bind,DRX,1,3,1,2,0,5,2,7,1,DRX,0
+542279,Bind,FNC,1,3,1,0,0,3,3,11,9,FNATIC,1
+542279,Corrode,DRX,1,3,1,3,0,3,1,7,1,DRX,0
+542279,Corrode,FNC,1,3,1,0,0,2,2,11,10,FNATIC,1
+542279,Haven,DRX,2,2,2,1,0,6,3,15,6,DRX,0
+542279,Haven,FNC,0,4,1,0,0,2,1,18,11,FNATIC,1
+542279,Sunset,DRX,1,3,1,0,0,3,2,15,10,DRX,1
+542279,Sunset,FNC,1,3,1,1,0,10,5,7,2,FNATIC,0

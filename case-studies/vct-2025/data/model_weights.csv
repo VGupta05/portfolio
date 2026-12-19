@@ -1,0 +1,11 @@
+feature,label,std_coef_all,std_coef_close_maps
+clutches_diff,Clutches won (1vX),1.465,1.534
+adr_diff,Team ADR (avg damage),1.335,1.004
+multikills_diff,Multi-kills (2K-5K),1.273,0.912
+min_kast_diff,Weakest-link floor (min KAST),0.894,0.601
+kast_diff,Team KAST (trading & survival),0.858,0.355
+seed_diff,Pre-tournament seed pool,0.265,0.287
+max_adr_diff,Star ceiling (max ADR),0.156,-0.066
+prior_rating_diff,Team strength (other-map rating),-0.083,-0.118
+fk_fd_diff,Opening duels (FK-FD),-0.274,-0.315
+hs_diff,Headshot %,-0.288,-0.262
