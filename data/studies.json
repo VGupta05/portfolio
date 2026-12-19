@@ -1,11 +1,15 @@
 [
   {
     "slug": "coffee-pass-through",
-    "status": "coming-soon",
+    "status": "live",
     "number": 1,
-    "title": "When coffee beans spike, how fast does your bag of coffee follow?",
+    "title": "When coffee bean prices jump, how fast do shelf prices follow?",
     "role": "Pricing",
-    "headline": ""
+    "headline": "Retail coffee prices move most closely with arabica beans two months earlier (r = 0.331, n = 363), and rise faster after bean hikes than they fall after drops.",
+    "tag": {
+      "value": "2 mo",
+      "caption": "peak lag"
+    }
   },
   {
     "slug": "bike-weather",

@@ -185,7 +185,7 @@ a.tag:hover { transform: rotate(calc(var(--r, 0deg) * -2)); }
 .clocks b { font-weight: 500; color: var(--ink); }
 
 /* Case study pages */
-.ch { min-height: calc(100svh - 56px); display: grid; align-content: center; padding-block: clamp(40px, 6vw, 80px); border-top: 1px solid var(--rule); }
+.ch { min-height: calc(100svh - 56px); display: grid; align-content: center; padding-block: clamp(32px, 4.5vw, 60px); border-top: 1px solid var(--rule); }
 .ch:first-of-type { border-top: 0; }
 .ch .label { font: 13px var(--mono); color: var(--accent); margin: 0 0 14px; }
 .ch.short { min-height: 0; }
@@ -222,11 +222,15 @@ a.tag:hover { transform: rotate(calc(var(--r, 0deg) * -2)); }
 .ask { font: 14px/1.45 var(--mono); color: var(--muted); margin: 0 0 10px; padding-left: 12px; border-left: 2px solid var(--sale); }
 .step p { margin: 0 0 8px; }
 .step .ev { margin: 0; }
-.find { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 22px; max-width: 46em; }
-.find li { display: grid; grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr); gap: 14px; align-items: baseline; font-size: 18px; }
+.find { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 0; }
+.find li { display: grid; grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr); gap: 8px 24px; align-items: start; padding-block: 18px; border-top: 1px solid var(--rule); font-size: 17px; }
+.find li:last-child { border-bottom: 1px solid var(--rule); }
 .find li.nofig { grid-template-columns: minmax(0, 1fr); }
-.find b { font: 400 40px / 1 var(--serif); color: var(--accent); }
-.find .ev { display: block; margin-top: 4px; }
+.find .fig-col { display: flex; flex-direction: column; gap: 4px; }
+.find b { font: 400 40px / 1 var(--serif); color: var(--accent); white-space: nowrap; }
+.find .fig-lbl { font: 12px/1.3 var(--mono); color: var(--muted); }
+.find .ev { display: block; margin-top: 6px; }
+#limits h3 { font-size: 28px; margin-bottom: 10px; }
 .frame { background: #fff; border: 1px solid var(--rule); padding: 16px; border-radius: 8px; }
 .frame iframe { display: block; width: 100%; height: 720px; border: 0; }
 .dashboard-mobile { display: none; }
@@ -248,9 +252,8 @@ code { overflow-wrap: anywhere; }
 .rail-nav a::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--muted); transition: background .3s, border-color .3s; }
 .rail-nav a.on { color: var(--ink); }
 .rail-nav a.on::before { background: var(--accent); border-color: var(--accent); }
-html.study { scroll-snap-type: y proximity; }
-@media (min-width: 900px) { html.study { scroll-snap-type: y mandatory; } }
-html.study .ch { scroll-snap-align: start; }
+html.study { scroll-snap-type: none; }
+html.study .ch { scroll-snap-align: none; }
 
 /* Cursor: a dot with a small price tag trailing it */
 @media (pointer: fine) and (prefers-reduced-motion: no-preference) {

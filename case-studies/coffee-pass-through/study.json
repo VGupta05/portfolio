@@ -1,17 +1,43 @@
 {
   "slug": "coffee-pass-through",
-  "status": "coming-soon",
+  "status": "live",
   "number": 1,
-  "title": "When coffee beans spike, how fast does your bag of coffee follow?",
+  "title": "When coffee bean prices jump, how fast do shelf prices follow?",
   "role": "Pricing",
   "question": "Arabica prices jumped hard in the last few years. I drink a lot of coffee, so I want to know how long it takes a jump in the bean price to reach the grocery shelf, and whether the shelf price comes back down when the beans do.",
-  "headline": "",
+  "headline": "Retail coffee prices move most closely with arabica beans two months earlier (r = 0.331, n = 363), and rise faster after bean hikes than they fall after drops.",
+  "tag": {
+    "value": "2 mo",
+    "caption": "peak lag"
+  },
+  "figures": [
+    {
+      "value": "2 mo",
+      "label": "peak lag (r = 0.331, n = 363)",
+      "evidence": "sql/03_lag.sql"
+    },
+    {
+      "value": "+1.14%",
+      "label": "avg retail move after bean hikes",
+      "evidence": "sql/04_asymmetry.sql"
+    },
+    {
+      "value": "-0.33%",
+      "label": "avg retail move after bean drops",
+      "evidence": "sql/04_asymmetry.sql"
+    }
+  ],
   "data": {
     "name": "Global arabica price and US retail ground coffee price",
     "url": "https://fred.stlouisfed.org/series/APU0000717311",
     "license": "Public data. Cite the sources.",
     "credit": "Sources: International Monetary Fund (global price of arabica) and U.S. Bureau of Labor Statistics (retail price), both through FRED, Federal Reserve Bank of St. Louis.",
-    "notes": [],
+    "notes": [
+      "378 overlapping monthly observations from 1992-01 to 2026-11.",
+      "41 months are missing from the retail series across 5 gaps (Sep-Oct 2007, Jan 2008-Nov 2009, Jun-Aug 2018, Oct 2018-Sep 2019, Oct 2025); arabica has no gaps.",
+      "Arabica ranged from $0.51/lb to $4.10/lb; US retail ground coffee ranged from $2.35/lb to $9.72/lb.",
+      "Monthly percent changes exclude the first month and the 5 post-gap months so LAG() never compares across missing months (372 valid month-over-month pairs)."
+    ],
     "sources": [
       {
         "name": "Global price of coffee, other mild arabica",
@@ -27,13 +53,148 @@
       }
     ]
   },
-  "sql": [],
-  "python": [],
+  "cleaning": [
+    "Loaded both FRED CSVs in DuckDB with TRY_CAST() to drop blank or non-numeric observations safely.",
+    "Converted arabica bean prices from US cents per pound to US dollars per pound (divided by 100.0) so both series share units.",
+    "Inner-joined on month to keep only the 378 months where both prices exist, from 1992-01 to 2026-11.",
+    "Guarded month-over-month percent changes with DATE_DIFF('month', prev_month, month) = 1 so missing retail months never create fake multi-month jumps.",
+    "Used a calendar-month self-join for lags 0 to 12 instead of row-based LAG() so correlations always compare exact calendar months.",
+    "Correlated month-over-month percent changes rather than raw price levels, because two series that both trend upward over decades look correlated at every lag even without a real short-term link."
+  ],
+  "chart": {
+    "file": "data/coffee_chart.csv",
+    "caption": "Monthly coffee prices, 1992–2026. Toggle between growth since 1992 and $/lb.",
+    "alt": "Line chart comparing global arabica bean prices and US retail ground coffee prices from January 1992 to November 2026.",
+    "series": [
+      {
+        "key": "bean_index",
+        "label": "Arabica",
+        "color": "accent"
+      },
+      {
+        "key": "retail_index",
+        "label": "Retail",
+        "color": "ink"
+      }
+    ]
+  },
+  "story": [
+    {
+      "ask": "Start with raw arabica beans. Notice those sharp spikes?",
+      "answer": "That's the global commodity price before roasting or packaging. From 1992 to 2026, it swung from $0.51/lb all the way to $4.10/lb—wild jumps happen fast.",
+      "show": [
+        "bean_index"
+      ],
+      "focus": "bean_index",
+      "evidence": "sql/01_clean.sql"
+    },
+    {
+      "ask": "Now add the bag of coffee you actually buy.",
+      "answer": "The black line is the US grocery average ($2.35/lb to $9.72/lb). Notice how much smoother it climbs—roasting, shipping, packaging, and store contracts absorb a lot of the noise.",
+      "show": [
+        "bean_index",
+        "retail_index"
+      ],
+      "evidence": "sql/01_clean.sql"
+    },
+    {
+      "ask": "Look at the 2024–2026 surge. How long does the lag take?",
+      "answer": "Across all 363 valid months, retail moves most closely with arabica two months earlier (r = 0.331). Same-month movement is weaker (0.182), and by 7–10 months the link fades near zero.",
+      "show": [
+        "bean_index",
+        "retail_index"
+      ],
+      "shade": {
+        "from": 344,
+        "to": 377
+      },
+      "evidence": "sql/03_lag.sql"
+    },
+    {
+      "ask": "When beans drop back down, do shelf prices follow?",
+      "answer": "Barely. Two months after beans rose (+6.26% on average across 180 months), retail rose +1.14%. Two months after beans fell (-5.02% across 183 months), retail only edged down -0.33%.",
+      "show": [
+        "bean_index",
+        "retail_index"
+      ],
+      "focus": "retail_index",
+      "evidence": "sql/04_asymmetry.sql"
+    }
+  ],
+  "findingsTitle": "What the numbers show",
+  "sql": [
+    {
+      "title": "01 · Clean and join",
+      "file": "sql/01_clean.sql",
+      "summary": "Loads both FRED CSVs, standardizes units to USD/lb, inner-joins on month, and runs min/max and gap checks."
+    },
+    {
+      "title": "02 · Month-over-month changes",
+      "file": "sql/02_changes.sql",
+      "summary": "Computes monthly percent changes guarded with DATE_DIFF = 1 so missing months do not distort jumps."
+    },
+    {
+      "title": "03 · Lag correlation (0 to 12 months)",
+      "file": "sql/03_lag.sql",
+      "summary": "Self-joins on exact calendar-month offsets to find which lag aligns bean and retail percent changes best."
+    },
+    {
+      "title": "04 · Up vs. down asymmetry",
+      "file": "sql/04_asymmetry.sql",
+      "summary": "Compares average retail percent changes 2 months after bean increases versus bean decreases."
+    },
+    {
+      "title": "05 · Export chart CSV",
+      "file": "sql/05_chart.sql",
+      "summary": "Exports monthly USD/lb and indexed (1992-01 = 100) series to data/coffee_chart.csv."
+    }
+  ],
+  "python": [
+    {
+      "title": "Pandas cross-check",
+      "file": "python/passthrough.py",
+      "summary": "Recomputes the lag-2 correlation from data/coffee_chart.csv on a continuous monthly index (r = 0.330, n = 363 vs. SQL r = 0.331)."
+    }
+  ],
   "dashboards": {
     "tableau": null,
     "powerbi": null
   },
-  "findings": [],
-  "nextSteps": [],
-  "caveats": []
+  "findings": [
+    {
+      "text": "Bean and retail percent changes correlate most strongly at a 2-month lag (r = 0.331 across 363 months), peaking after 0.182 at lag 0 and 0.280 at lag 1, then fading to 0.236 at lag 3 and near zero by 7 to 10 months.",
+      "evidence": "sql/03_lag.sql",
+      "figure": "2 mo",
+      "label": "peak lag"
+    },
+    {
+      "text": "After months when arabica beans rose (+6.26% on average, 180 months), retail ground coffee rose +1.14% two months later.",
+      "evidence": "sql/04_asymmetry.sql",
+      "figure": "+1.14%",
+      "label": "after bean hikes"
+    },
+    {
+      "text": "After months when arabica beans fell (-5.02% on average, 183 months), retail ground coffee fell just -0.33% two months later—a smaller response per percentage point than on the way up.",
+      "evidence": "sql/04_asymmetry.sql",
+      "figure": "-0.33%",
+      "label": "after bean drops"
+    },
+    {
+      "text": "Independent pandas verification on data/coffee_chart.csv reproduces the exact sample size (n = 363) and correlation (r = 0.330 vs. SQL r = 0.331, the 0.001 difference coming from 2-decimal rounding in the chart export).",
+      "evidence": "python/passthrough.py",
+      "figure": "0.330",
+      "label": "pandas check"
+    }
+  ],
+  "nextSteps": [
+    "Control for general US inflation (CPI) so the up-vs-down asymmetry separates commodity stickiness from background price drift.",
+    "Test whether the pass-through lag shortened after 2021 compared to the 1990s and 2000s.",
+    "Build a simple distributed-lag regression to estimate cumulative pass-through across months 0 to 6 simultaneously."
+  ],
+  "caveats": [
+    "Correlation at a lag shows the two series move together after a delay; it does not prove arabica prices alone cause retail changes.",
+    "Retail prices are US city averages for ground coffee (monthly), which hide brand, roast, private-label, and regional differences.",
+    "Overall inflation drifts retail prices slightly upward over time, which contributes to the asymmetry between average up-months and down-months.",
+    "41 months are missing from the retail series across 5 gaps between 1992-01 and 2026-11; all change and lag calculations skip those gaps rather than interpolating."
+  ]
 }

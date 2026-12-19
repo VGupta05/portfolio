@@ -257,6 +257,10 @@
           "figure": {
             "type": "string",
             "description": "Optional big number shown beside the finding."
+          },
+          "label": {
+            "type": "string",
+            "description": "Optional short caption shown directly under figure."
           }
         }
       }

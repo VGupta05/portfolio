@@ -127,36 +127,279 @@
 
     fetch(base + d.chart.file).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (txt) {
       var csv = parseCsv(txt), xs = csv.rows.map(function (r) { return r[0]; });
-      var data = {}; d.chart.series.forEach(function (s) {
+      var data = {}, raw = {};
+      d.chart.series.forEach(function (s) {
         var ix = csv.cols.indexOf(s.key);
         data[s.key] = csv.rows.map(function (r) { return parseFloat(r[ix]); });
+        var rKey = s.key.replace(/_index$/, "_usd_lb");
+        var rix = csv.cols.indexOf(rKey);
+        if (rix >= 0) raw[s.key] = csv.rows.map(function (r) { return parseFloat(r[rix]); });
       });
-      var all = []; for (var k in data) all = all.concat(data[k]);
-      var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), step = 0, N = xs.length;
-      lo = Math.floor(lo / 10) * 10; hi = Math.ceil(hi / 10) * 10;
+      var hasRaw = d.chart.series.every(function (s) { return !!raw[s.key]; });
+      var mode = "index";
+      var step = 0, N = xs.length;
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var entered = !("IntersectionObserver" in window);
+      var seen = {}, lastW = 0, lastShade = null, shadeRaf = 0;
+
+      var bar = el("div", {
+        style: "display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 6px;font:11.5px/1 'JetBrains Mono',monospace;"
+      });
+      var toggle = el("div", { style: "display:inline-flex;border:1px solid #DCD7CC;border-radius:999px;overflow:hidden;" });
+      var btnBase = "border:0;padding:5px 10px;cursor:pointer;font:inherit;transition:background .15s,color .15s;";
+      var btnIdx = el("button", { type: "button", style: btnBase }, "vs 1992 (%)");
+      var btnUsd = el("button", { type: "button", style: btnBase }, "$ / lb");
+      var btnReplay = el("button", {
+        type: "button",
+        style: "border:1px solid #DCD7CC;background:transparent;color:#5C5A55;border-radius:999px;padding:5px 10px;cursor:pointer;font:inherit;"
+      }, "↻ Replay");
+      function syncButtons() {
+        btnIdx.style.background = mode === "index" ? "#1A1A1A" : "transparent";
+        btnIdx.style.color = mode === "index" ? "#FFFFFF" : "#5C5A55";
+        btnUsd.style.background = mode === "usd" ? "#1A1A1A" : "transparent";
+        btnUsd.style.color = mode === "usd" ? "#FFFFFF" : "#5C5A55";
+      }
+      if (hasRaw) {
+        toggle.appendChild(btnIdx);
+        toggle.appendChild(btnUsd);
+        bar.appendChild(toggle);
+        bar.appendChild(btnReplay);
+        box.insertBefore(bar, svg);
+        syncButtons();
+        btnIdx.addEventListener("click", function () { if (mode === "index") return; mode = "index"; syncButtons(); seen = {}; draw(); });
+        btnUsd.addEventListener("click", function () { if (mode === "usd") return; mode = "usd"; syncButtons(); seen = {}; draw(); });
+        btnReplay.addEventListener("click", function () { entered = true; seen = {}; draw(); });
+      }
+
+      var tip = el("div", {
+        style: "position:absolute;pointer-events:none;display:none;background:#FFFFFF;color:#1A1A1A;border:1px solid #DCD7CC;border-radius:6px;padding:8px 10px;font:12px/1.5 'JetBrains Mono',monospace;box-shadow:0 8px 20px -10px rgba(0,0,0,.22);z-index:3;white-space:nowrap;"
+      });
+      box.style.position = "sticky";
+      box.appendChild(tip);
+
+      function fmtMonth(ym) {
+        var m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+        var parts = ym.split("-");
+        return parts.length === 2 ? m[+parts[1] - 1] + " " + parts[0] : ym;
+      }
+      function fmtPct(idxVal) {
+        var pct = Math.round(idxVal - 100);
+        return (pct >= 0 ? "+" : "") + pct + "% vs '92";
+      }
       function draw() {
-        var W = svg.clientWidth || 600, H = svg.clientHeight || 300, p = { l: 40, r: 12, t: 12, b: 26 };
+        var seriesData = mode === "usd" ? raw : data;
+        var all = []; for (var k in seriesData) all = all.concat(seriesData[k]);
+        var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+        var tickStep;
+        if (mode === "usd") {
+          tickStep = hi - lo > 6 ? 2 : 1;
+          lo = 0;
+          hi = Math.ceil(hi / tickStep) * tickStep;
+        } else {
+          tickStep = hi - lo > 300 ? 100 : (hi - lo > 120 ? 50 : 25);
+          lo = Math.floor(lo / tickStep) * tickStep;
+          hi = Math.ceil(hi / tickStep) * tickStep;
+        }
+        var W = svg.clientWidth || 600, H = svg.clientHeight || 300, p = { l: 48, r: 64, t: 16, b: 26 };
+        lastW = W;
         var X = function (i) { return p.l + (W - p.l - p.r) * i / (N - 1); };
         var Y = function (v) { return p.t + (H - p.t - p.b) * (hi - v) / (hi - lo); };
+        var palette = { accent: "#8B2E2E", ink: "#1A1A1A", muted: "#5C5A55" };
         svg.textContent = "";
         var t, i;
-        for (i = 0; i <= 4; i++) {
-          var v = lo + (hi - lo) * i / 4;
-          svg.appendChild(svgEl("line", { x1: p.l, x2: W - p.r, y1: Y(v), y2: Y(v), stroke: "var(--rule)" }));
-          t = svgEl("text", { x: p.l - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 11, "font-family": "JetBrains Mono, monospace", fill: "var(--muted)" }, String(Math.round(v)));
+        for (var v = lo; v <= hi; v += tickStep) {
+          var isBase = mode === "index" && v === 100;
+          var lineAttrs = { x1: p.l, x2: W - p.r, y1: Y(v), y2: Y(v), stroke: isBase ? "#C9C4B8" : "#E6E2D9" };
+          if (isBase) lineAttrs["stroke-dasharray"] = "3 3";
+          svg.appendChild(svgEl("line", lineAttrs));
+          var lblTxt = mode === "usd" ? "$" + v : (v === 100 ? "1992" : (v > 100 ? "+" + (v - 100) + "%" : (v - 100) + "%"));
+          t = svgEl("text", { x: p.l - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 10.5, "font-family": "JetBrains Mono, monospace", fill: "var(--tag-muted)" }, lblTxt);
           svg.appendChild(t);
         }
         for (i = 0; i < N; i += Math.max(1, Math.round(N / 5))) {
-          svg.appendChild(svgEl("text", { x: X(i), y: H - 6, "font-size": 11, "font-family": "JetBrains Mono, monospace", fill: "var(--muted)" }, xs[i]));
+          svg.appendChild(svgEl("text", { x: X(i), y: H - 6, "font-size": 11, "font-family": "JetBrains Mono, monospace", fill: "var(--tag-muted)" }, xs[i].slice(0, 4)));
         }
         var cur = d.story[step];
-        if (cur.shade) svg.appendChild(svgEl("rect", { x: X(cur.shade.from), y: p.t, width: X(cur.shade.to) - X(cur.shade.from), height: H - p.t - p.b, fill: "var(--sale)", opacity: .3 }));
+        var activeShade = cur.shade || null;
+        var prevShade = lastShade;
+        lastShade = activeShade;
+        if (shadeRaf) { cancelAnimationFrame(shadeRaf); shadeRaf = 0; }
+        var shadeSpec = activeShade || (prevShade && !reduce ? prevShade : null);
+        if (shadeSpec) {
+          var plotH = H - p.t - p.b;
+          var sRect = svgEl("rect", {
+            x: X(shadeSpec.from), y: p.t,
+            width: Math.max(0, X(shadeSpec.to) - X(shadeSpec.from)),
+            height: plotH, fill: "var(--sale)", opacity: .3
+          });
+          svg.appendChild(sRect);
+          if (!reduce && activeShade && !prevShade) {
+            // Entering shaded step: rise from bottom to top
+            sRect.setAttribute("y", H - p.b);
+            sRect.setAttribute("height", 0);
+            var sStart = null, sDur = 520;
+            function sUp(ts) {
+              if (!sStart) sStart = ts;
+              var t = Math.min(1, (ts - sStart) / sDur);
+              var e = 1 - Math.pow(1 - t, 3);
+              var h = plotH * e;
+              sRect.setAttribute("y", (H - p.b - h).toFixed(1));
+              sRect.setAttribute("height", h.toFixed(1));
+              if (t < 1) shadeRaf = requestAnimationFrame(sUp);
+              else shadeRaf = 0;
+            }
+            shadeRaf = requestAnimationFrame(sUp);
+          } else if (!reduce && !activeShade && prevShade) {
+            // Leaving shaded step (up or down): retract from top to bottom
+            var dStart = null, dDur = 420;
+            function sDown(ts) {
+              if (!dStart) dStart = ts;
+              var t = Math.min(1, (ts - dStart) / dDur);
+              var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+              var h = plotH * (1 - e);
+              sRect.setAttribute("y", (H - p.b - h).toFixed(1));
+              sRect.setAttribute("height", h.toFixed(1));
+              if (t < 1) shadeRaf = requestAnimationFrame(sDown);
+              else { if (sRect.parentNode) sRect.parentNode.removeChild(sRect); shadeRaf = 0; }
+            }
+            shadeRaf = requestAnimationFrame(sDown);
+          }
+        }
+        if (entered) {
+          d.chart.series.forEach(function (s) {
+            if ((cur.show || []).indexOf(s.key) < 0) return;
+            var col = palette[s.color] || palette.ink;
+            var op = cur.focus && cur.focus !== s.key ? .25 : 1;
+            var pts = seriesData[s.key].map(function (val, j) { return (j ? "L" : "M") + X(j).toFixed(1) + "," + Y(val).toFixed(1); }).join("");
+            var path = svgEl("path", { d: pts, fill: "none", stroke: col, "stroke-width": 2.1, opacity: op });
+            var dot = svgEl("circle", { cx: X(N - 1), cy: Y(seriesData[s.key][N - 1]), r: 3, fill: col, opacity: op });
+            var lbl = svgEl("text", { x: X(N - 1) + 8, y: Y(seriesData[s.key][N - 1]) + 4, "text-anchor": "start", "font-size": 12, "font-weight": 500, "font-family": "Inter, sans-serif", fill: col, opacity: op }, s.label);
+            svg.appendChild(path); svg.appendChild(dot); svg.appendChild(lbl);
+
+            // Min & max callouts with white halo and collision offsets
+            var vals = seriesData[s.key];
+            var minI = 0, maxI = 0;
+            for (var j = 1; j < vals.length; j++) {
+              if (vals[j] < vals[minI]) minI = j;
+              if (vals[j] > vals[maxI]) maxI = j;
+            }
+            var isRetail = s.key === "retail_index";
+            var ext = [
+              { idx: maxI, above: true, tag: " high" },
+              { idx: minI, above: isRetail, tag: " low" }
+            ];
+            var extNodes = [];
+            ext.forEach(function (e) {
+              var ev = vals[e.idx];
+              var ex = X(e.idx), ey = Y(ev);
+              var anchor = e.idx < N * 0.14 ? "start" : (e.idx > N * 0.86 ? "end" : "middle");
+              var tx = anchor === "start" ? ex + (isRetail && !e.above ? 8 : 4) : (anchor === "end" ? ex - 6 : ex);
+              var ty;
+              if (isRetail && e.above) {
+                // Keep Retail high clearly below/beside its dot away from Arabica spike
+                ty = Math.min(H - p.b - 6, ey + 19);
+                anchor = "end";
+                tx = ex - 6;
+              } else if (isRetail && e.tag === " low") {
+                // Place Retail low cleanly above the baseline so it never overlaps Arabica low
+                ty = Math.max(p.t + 12, ey - 12);
+                anchor = "start";
+                tx = ex + 6;
+              } else {
+                ty = e.above ? Math.max(p.t + 10, ey - 10) : Math.min(H - p.b - 4, ey + 16);
+              }
+              var txt = mode === "usd"
+                ? "$" + ev.toFixed(2) + e.tag
+                : ((Math.round(ev - 100) >= 0 ? "+" : "") + Math.round(ev - 100) + "%" + e.tag);
+              var ed = svgEl("circle", { cx: ex, cy: ey, r: 2.8, fill: "#FFFFFF", stroke: col, "stroke-width": 1.6, opacity: op });
+              var elbl = svgEl("text", {
+                x: tx, y: ty, "text-anchor": anchor, "font-size": 10.5, "font-weight": 500,
+                "font-family": "JetBrains Mono, monospace", fill: col, opacity: op,
+                style: "paint-order:stroke;stroke:#FFFFFF;stroke-width:4.5px;stroke-linejoin:round;"
+              }, txt);
+              svg.appendChild(ed); svg.appendChild(elbl);
+              extNodes.push(ed, elbl);
+            });
+
+            if (!reduce && !seen[s.key] && path.getTotalLength) {
+              seen[s.key] = true;
+              var len = path.getTotalLength();
+              path.style.strokeDasharray = len;
+              path.style.strokeDashoffset = len;
+              dot.style.opacity = 0;
+              lbl.style.opacity = 0;
+              extNodes.forEach(function (n) { n.style.opacity = 0; });
+              path.getBoundingClientRect();
+              path.style.transition = "stroke-dashoffset 3.2s cubic-bezier(.25, .1, .25, 1)";
+              dot.style.transition = "opacity .4s ease 2.8s";
+              lbl.style.transition = "opacity .4s ease 2.8s";
+              extNodes.forEach(function (n) { n.style.transition = "opacity .4s ease 2.8s"; });
+              requestAnimationFrame(function () {
+                path.style.strokeDashoffset = 0;
+                dot.style.opacity = op;
+                lbl.style.opacity = op;
+                extNodes.forEach(function (n) { n.style.opacity = op; });
+              });
+            }
+          });
+        }
+        var guide = svgEl("line", { x1: 0, x2: 0, y1: p.t, y2: H - p.b, stroke: "#8C8982", "stroke-dasharray": "3 3", visibility: "hidden" });
+        svg.appendChild(guide);
+        var hDots = {};
         d.chart.series.forEach(function (s) {
-          if ((cur.show || []).indexOf(s.key) < 0) return;
-          var pts = data[s.key].map(function (v, j) { return (j ? "L" : "M") + X(j).toFixed(1) + "," + Y(v).toFixed(1); }).join("");
-          svg.appendChild(svgEl("path", { d: pts, fill: "none", stroke: "var(--" + s.color + ")", "stroke-width": 2.2, opacity: cur.focus && cur.focus !== s.key ? .3 : 1 }));
-          svg.appendChild(svgEl("text", { x: X(N - 1) - 4, y: Y(data[s.key][N - 1]) - 8, "text-anchor": "end", "font-size": 12, "font-family": "Inter, sans-serif", fill: "var(--" + s.color + ")" }, s.label));
+          var col = palette[s.color] || palette.ink;
+          var hd = svgEl("circle", { r: 4, fill: col, stroke: "#FFFFFF", "stroke-width": 1.5, visibility: "hidden" });
+          hDots[s.key] = hd;
+          svg.appendChild(hd);
         });
+        var hit = svgEl("rect", { x: p.l, y: p.t, width: Math.max(0, W - p.l - p.r), height: H - p.t - p.b, fill: "transparent", style: "cursor:crosshair" });
+        function hideTip() {
+          guide.setAttribute("visibility", "hidden");
+          Object.keys(hDots).forEach(function (k) { hDots[k].setAttribute("visibility", "hidden"); });
+          tip.style.display = "none";
+        }
+        function moveTip(ev) {
+          if (!entered) return;
+          var rect = svg.getBoundingClientRect();
+          var cx = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+          var idx = Math.round((cx - p.l) / (W - p.l - p.r) * (N - 1));
+          idx = Math.max(0, Math.min(N - 1, idx));
+          var gx = X(idx);
+          guide.setAttribute("x1", gx); guide.setAttribute("x2", gx);
+          guide.setAttribute("visibility", "visible");
+          tip.textContent = "";
+          tip.appendChild(el("div", { style: "font-weight:500;color:#1A1A1A;margin-bottom:3px" }, fmtMonth(xs[idx])));
+          var visibleKeys = [];
+          d.chart.series.forEach(function (s) {
+            if ((cur.show || []).indexOf(s.key) < 0) { hDots[s.key].setAttribute("visibility", "hidden"); return; }
+            visibleKeys.push(s.key);
+            var val = seriesData[s.key][idx];
+            var col = palette[s.color] || palette.ink;
+            hDots[s.key].setAttribute("cx", gx);
+            hDots[s.key].setAttribute("cy", Y(val));
+            hDots[s.key].setAttribute("visibility", "visible");
+            var txt = s.label + ": ";
+            if (hasRaw) txt += "$" + raw[s.key][idx].toFixed(2) + "/lb  (" + fmtPct(data[s.key][idx]) + ")";
+            else txt += val.toFixed(1);
+            tip.appendChild(el("div", { style: "color:" + col }, txt));
+          });
+          if (hasRaw && visibleKeys.length === 2) {
+            var spread = raw[visibleKeys[1]][idx] - raw[visibleKeys[0]][idx];
+            tip.appendChild(el("div", { style: "margin-top:3px;padding-top:3px;border-top:1px solid #ECE8DF;color:#5C5A55;font-size:11px" }, "Gap: $" + Math.abs(spread).toFixed(2) + "/lb above beans"));
+          }
+          tip.style.display = "block";
+          var bRect = box.getBoundingClientRect();
+          var tipW = tip.offsetWidth || 200;
+          var leftPos = (rect.left - bRect.left) + gx + 12;
+          if (leftPos + tipW > bRect.width - 8) leftPos = (rect.left - bRect.left) + gx - tipW - 12;
+          tip.style.left = Math.max(8, leftPos) + "px";
+          tip.style.top = (rect.top - bRect.top + p.t + 8) + "px";
+        }
+        hit.addEventListener("mousemove", moveTip);
+        hit.addEventListener("touchmove", moveTip, { passive: true });
+        hit.addEventListener("mouseleave", hideTip);
+        hit.addEventListener("touchend", hideTip);
+        svg.appendChild(hit);
       }
       function set(i) {
         step = i;
@@ -164,8 +407,19 @@
         draw();
       }
       set(0);
-      if ("ResizeObserver" in window) new ResizeObserver(draw).observe(svg);
+      if ("ResizeObserver" in window) new ResizeObserver(function () {
+        var w = svg.clientWidth || 0;
+        if (w && Math.abs(w - lastW) > 1) draw();
+      }).observe(svg);
       if ("IntersectionObserver" in window) {
+        var reveal = new IntersectionObserver(function (es) {
+          if (es.some(function (e) { return e.isIntersecting; })) {
+            entered = true;
+            reveal.disconnect();
+            draw();
+          }
+        }, { threshold: 0.35 });
+        reveal.observe(box);
         var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) set(+e.target.getAttribute("data-i")); }); }, { rootMargin: "-45% 0px -45% 0px" });
         steps.querySelectorAll(".step").forEach(function (e) { io.observe(e); });
       }
@@ -215,12 +469,195 @@
     var ol = el("ol", { "class": "find" });
     d.findings.forEach(function (x) {
       var li = el("li", x.figure ? null : { "class": "nofig" });
-      if (x.figure) li.appendChild(el("b", null, x.figure));
+      if (x.figure) {
+        var fc = el("div", { "class": "fig-col" });
+        fc.appendChild(el("b", null, x.figure));
+        if (x.label) fc.appendChild(el("span", { "class": "fig-lbl" }, x.label));
+        li.appendChild(fc);
+      }
       var span = el("span", null, x.text);
       span.appendChild(evLink(x.evidence));
       li.appendChild(span); ol.appendChild(li);
     });
     c.wrap.appendChild(ol);
+
+    // Optional 13-bar lag correlation chart if data/lag_results.csv exists
+    fetch(base + "data/lag_results.csv").then(function (r) {
+      if (!r.ok) return null;
+      return r.text();
+    }).then(function (txt) {
+      if (!txt) return;
+      var csv = parseCsv(txt);
+      var liLag = csv.cols.indexOf("lag_months");
+      var liCorr = csv.cols.indexOf("corr");
+      var liN = csv.cols.indexOf("n_months");
+      if (liLag < 0 || liCorr < 0) return;
+      var rows = csv.rows.map(function (r) {
+        return { lag: parseInt(r[liLag], 10), r: parseFloat(r[liCorr]), n: liN >= 0 ? parseInt(r[liN], 10) : null };
+      }).filter(function (row) { return !isNaN(row.lag) && !isNaN(row.r); });
+      if (!rows.length) return;
+
+      var peak = rows[0];
+      rows.forEach(function (row) { if (row.r > peak.r) peak = row; });
+
+      var card = el("div", {
+        style: "position:relative;background:#FFFFFF;color:#1A1A1A;border:1px solid #ECE8DF;border-radius:12px;padding:20px 22px 14px;margin:24px 0 36px;width:100%;"
+      });
+      var cap = el("p", {
+        "class": "mono",
+        style: "margin:0 0 10px;font-size:11.5px;line-height:1.45;color:#5C5A55;"
+      }, "Correlation (r) between monthly % change in arabica and US retail coffee, 0 to 12 months later. Peak at lag " + peak.lag + " mo (r = " + peak.r.toFixed(3) + ").");
+      card.appendChild(cap);
+
+      var svg = svgEl("svg", {
+        role: "img",
+        "aria-label": "Bar chart of lag correlations from 0 to 12 months, peaking at lag " + peak.lag + " months with r = " + peak.r.toFixed(3),
+        style: "display:block;width:100%;height:260px;"
+      });
+      card.appendChild(svg);
+
+      var tip = el("div", {
+        style: "position:absolute;pointer-events:none;display:none;background:#FFFFFF;color:#1A1A1A;border:1px solid #DCD7CC;border-radius:6px;padding:7px 10px;font:11.5px/1.45 'JetBrains Mono',monospace;box-shadow:0 8px 20px -10px rgba(0,0,0,.22);z-index:3;white-space:nowrap;"
+      });
+      card.appendChild(tip);
+
+      var ev = evLink("sql/03_lag.sql");
+      ev.style.cssText = "display:block;margin-top:8px;font-size:11.5px;color:#5C5A55;";
+      card.appendChild(ev);
+
+      c.wrap.insertBefore(card, ol);
+
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var entered = !("IntersectionObserver" in window);
+      var animated = false, lastW = 0;
+
+      function drawBars(prog) {
+        var W = svg.clientWidth || 900, H = 260;
+        lastW = W;
+        var p = { l: 42, r: 16, t: 22, b: 42 };
+        var plotW = Math.max(10, W - p.l - p.r);
+        var plotH = Math.max(10, H - p.t - p.b);
+        var minR = Math.min.apply(null, rows.map(function (row) { return row.r; }));
+        var maxR = Math.max.apply(null, rows.map(function (row) { return row.r; }));
+        var lo = Math.min(-0.1, Math.floor(minR * 10) / 10);
+        var hi = Math.max(0.4, Math.ceil(maxR * 10) / 10);
+        var Y = function (v) { return p.t + plotH * (hi - v) / (hi - lo); };
+        var y0 = Y(0);
+
+        svg.textContent = "";
+        for (var v = lo; v <= hi + 0.001; v += 0.1) {
+          var rv = Math.round(v * 10) / 10;
+          var isZero = Math.abs(rv) < 0.001;
+          var attrs = { x1: p.l, x2: W - p.r, y1: Y(rv), y2: Y(rv), stroke: isZero ? "#8C8982" : "#E6E2D9" };
+          if (isZero) attrs["stroke-dasharray"] = "3 3";
+          svg.appendChild(svgEl("line", attrs));
+          svg.appendChild(svgEl("text", {
+            x: p.l - 8, y: Y(rv) + 3.5, "text-anchor": "end",
+            "font-size": 10.5, "font-family": "JetBrains Mono, monospace", fill: "#5C5A55"
+          }, rv.toFixed(1)));
+        }
+
+        var slotW = plotW / rows.length;
+        var barW = Math.min(34, Math.max(8, slotW * 0.66));
+        var k = prog == null ? 1 : prog;
+
+        rows.forEach(function (row, i) {
+          var cx = p.l + slotW * (i + 0.5);
+          var bx = cx - barW / 2;
+          var targetY = Y(row.r);
+          var barTop = row.r >= 0 ? y0 - (y0 - targetY) * k : y0;
+          var barH = Math.abs(targetY - y0) * k;
+          var isPeak = row.lag === peak.lag;
+          var col = isPeak ? "#8B2E2E" : (row.r >= 0 ? "#C9C4B8" : "#DCD7CC");
+
+          var rect = svgEl("rect", {
+            x: bx.toFixed(1), y: barTop.toFixed(1), width: barW.toFixed(1), height: Math.max(0, barH).toFixed(1),
+            rx: 2, fill: col
+          });
+          svg.appendChild(rect);
+
+          if (isPeak && k > 0.92) {
+            svg.appendChild(svgEl("text", {
+              x: cx.toFixed(1), y: (targetY - 6).toFixed(1), "text-anchor": "middle",
+              "font-size": 10.5, "font-weight": 500, "font-family": "JetBrains Mono, monospace", fill: "#8B2E2E"
+            }, row.r.toFixed(3)));
+          }
+
+          svg.appendChild(svgEl("text", {
+            x: cx.toFixed(1), y: H - 22, "text-anchor": "middle",
+            "font-size": 10.5, "font-family": "JetBrains Mono, monospace",
+            fill: isPeak ? "#8B2E2E" : "#5C5A55", "font-weight": isPeak ? 600 : 400
+          }, String(row.lag)));
+
+          var hit = svgEl("rect", {
+            x: (p.l + slotW * i).toFixed(1), y: p.t, width: slotW.toFixed(1), height: plotH,
+            fill: "transparent", style: "cursor:pointer"
+          });
+          function showTip() {
+            rect.setAttribute("opacity", "0.82");
+            tip.textContent = "";
+            tip.appendChild(el("div", { style: "font-weight:500;color:#1A1A1A" }, "Lag " + row.lag + (row.lag === 1 ? " month" : " months")));
+            var detail = "r = " + row.r.toFixed(3) + (row.n != null ? " (n = " + row.n + ")" : "");
+            tip.appendChild(el("div", { style: "color:" + (isPeak ? "#8B2E2E" : "#5C5A55") }, detail));
+            if (isPeak) tip.appendChild(el("div", { style: "color:#8B2E2E;font-size:10.5px;margin-top:2px" }, "Peak correlation"));
+            tip.style.display = "block";
+            var svgTop = svg.offsetTop || 0;
+            var tipW = tip.offsetWidth || 140;
+            var left = cx - tipW / 2 + (svg.offsetLeft || 20);
+            left = Math.max(8, Math.min(card.clientWidth - tipW - 8, left));
+            tip.style.left = left + "px";
+            tip.style.top = Math.max(8, svgTop + (row.r >= 0 ? targetY - 58 : y0 + 12)) + "px";
+          }
+          function hideTip() {
+            rect.removeAttribute("opacity");
+            tip.style.display = "none";
+          }
+          hit.addEventListener("mouseenter", showTip);
+          hit.addEventListener("mouseleave", hideTip);
+          hit.addEventListener("touchstart", showTip, { passive: true });
+          hit.addEventListener("touchend", hideTip);
+          svg.appendChild(hit);
+        });
+
+        svg.appendChild(svgEl("text", {
+          x: (p.l + plotW / 2).toFixed(1), y: H - 5, "text-anchor": "middle",
+          "font-size": 9.5, "font-family": "JetBrains Mono, monospace", fill: "#8C8982"
+        }, "months after bean price move"));
+      }
+
+      function reveal() {
+        if (animated) { drawBars(1); return; }
+        animated = true;
+        if (reduce) { drawBars(1); return; }
+        var start = null, dur = 520;
+        function step(ts) {
+          if (!start) start = ts;
+          var t = Math.min(1, (ts - start) / dur);
+          var eased = 1 - Math.pow(1 - t, 3);
+          drawBars(eased);
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      drawBars(entered ? 1 : 0);
+      if ("ResizeObserver" in window) new ResizeObserver(function () {
+        var w = svg.clientWidth || 0;
+        if (w && Math.abs(w - lastW) > 1 && animated) drawBars(1);
+      }).observe(svg);
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (es) {
+          if (es.some(function (e) { return e.isIntersecting; })) {
+            entered = true;
+            io.disconnect();
+            reveal();
+          }
+        }, { threshold: 0.25 });
+        io.observe(card);
+      } else {
+        reveal();
+      }
+    }).catch(function () {});
   }
 
   function codeBlock(parent, item) {
