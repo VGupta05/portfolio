@@ -120,9 +120,9 @@ a.tag:hover { transform: rotate(calc(var(--r, 0deg) * -2)); }
 .tag:focus-visible { outline-offset: 4px; }
 .sku { display: flex; justify-content: space-between; font: 12.5px var(--mono); color: var(--tag-muted); border-bottom: 1px solid #E6E2D9; padding: 10px 0 8px; margin-bottom: 14px; }
 .tag h3 { font-size: 26px; margin-bottom: 10px; }
-.price { display: flex; align-items: baseline; gap: 10px; margin: 4px 0 6px; }
-.price b { font: 400 48px/1 var(--serif); color: #8B2E2E; }
-.price span { font-size: 14px; color: var(--tag-muted); line-height: 1.35; }
+.price { display: flex; align-items: baseline; gap: 8px 12px; margin: 4px 0 6px; flex-wrap: wrap; }
+.price b { font: 400 48px/1 var(--serif); color: #8B2E2E; flex-shrink: 0; white-space: nowrap; }
+.price span { font-size: 14px; color: var(--tag-muted); line-height: 1.35; min-width: 0; flex: 1 1 120px; }
 .foot { display: flex; justify-content: space-between; align-items: end; margin-top: 14px; font: 13px var(--mono); }
 .bar-code { display: block; height: 30px; width: 96px; }
 .soon .tag { background: #FBFAF7; }
