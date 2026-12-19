@@ -157,7 +157,11 @@
     }
   ],
   "dashboards": {
-    "tableau": null,
+    "tableau": {
+      "url": "https://public.tableau.com/views/CoffeePass-Through/Globalarabicavs_USretailgroundcoffee19922026",
+      "mobileImage": "images/tableau-mobile.png",
+      "alt": "Interactive Tableau Public dashboard comparing global arabica bean prices and US retail ground coffee prices (1992-2026) with a 0 to 12 month lag correlation chart."
+    },
     "powerbi": null
   },
   "findings": [
