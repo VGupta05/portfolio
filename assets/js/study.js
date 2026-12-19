@@ -739,7 +739,7 @@
     head(d);
     dataChapter(d);
     if (d.status === "coming-soon") soonChapter(d);
-    else { cleanChapter(d); storyChapter(d); dashChapter(d); foundChapter(d); limitsChapter(d); }
+    else { cleanChapter(d); storyChapter(d); foundChapter(d); dashChapter(d); limitsChapter(d); }
     railNav(); pager();
     if (typeof window.watchSections === "function") window.watchSections(root);
     if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
