@@ -200,7 +200,9 @@
           lo = Math.floor(lo / tickStep) * tickStep;
           hi = Math.ceil(hi / tickStep) * tickStep;
         }
-        var W = svg.clientWidth || 600, H = svg.clientHeight || 300, p = { l: 48, r: 64, t: 16, b: 26 };
+        var W = svg.clientWidth || 600, H = svg.clientHeight || 300;
+        var narrow = W < 440;
+        var p = { l: narrow ? 42 : 48, r: narrow ? 50 : 64, t: 16, b: 26 };
         lastW = W;
         var X = function (i) { return p.l + (W - p.l - p.r) * i / (N - 1); };
         var Y = function (v) { return p.t + (H - p.t - p.b) * (hi - v) / (hi - lo); };
@@ -285,8 +287,8 @@
             }
             var isRetail = s.key === "retail_index";
             var ext = [
-              { idx: maxI, above: true, tag: " high" },
-              { idx: minI, above: isRetail, tag: " low" }
+              { idx: maxI, above: true, tag: narrow ? "" : " high" },
+              { idx: minI, above: isRetail, tag: narrow ? "" : " low" }
             ];
             var extNodes = [];
             ext.forEach(function (e) {
@@ -300,7 +302,7 @@
                 ty = Math.min(H - p.b - 6, ey + 19);
                 anchor = "end";
                 tx = ex - 6;
-              } else if (isRetail && e.tag === " low") {
+              } else if (isRetail && e.idx === minI) {
                 // Place Retail low cleanly above the baseline so it never overlaps Arabica low
                 ty = Math.max(p.t + 12, ey - 12);
                 anchor = "start";
@@ -308,12 +310,14 @@
               } else {
                 ty = e.above ? Math.max(p.t + 10, ey - 10) : Math.min(H - p.b - 4, ey + 16);
               }
+              if (anchor === "start") tx = Math.max(p.l + 2, tx);
+              if (anchor === "end") tx = Math.min(W - p.r - 2, tx);
               var txt = mode === "usd"
                 ? "$" + ev.toFixed(2) + e.tag
                 : ((Math.round(ev - 100) >= 0 ? "+" : "") + Math.round(ev - 100) + "%" + e.tag);
               var ed = svgEl("circle", { cx: ex, cy: ey, r: 2.8, fill: "#FFFFFF", stroke: col, "stroke-width": 1.6, opacity: op });
               var elbl = svgEl("text", {
-                x: tx, y: ty, "text-anchor": anchor, "font-size": 10.5, "font-weight": 500,
+                x: tx, y: ty, "text-anchor": anchor, "font-size": narrow ? 9.5 : 10.5, "font-weight": 500,
                 "font-family": "JetBrains Mono, monospace", fill: col, opacity: op,
                 style: "paint-order:stroke;stroke:#FFFFFF;stroke-width:4.5px;stroke-linejoin:round;"
               }, txt);
