@@ -146,8 +146,12 @@ a.tag:hover { transform: rotate(calc(var(--r, 0deg) * -2)); }
 .picks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .picks li { font-size: 16px; }
 .picks small { display: block; color: var(--muted); font-size: 13.5px; }
-.game { display: flex; align-items: center; gap: 10px; }
+.game { display: flex; align-items: center; gap: 10px; cursor: default; }
 .game img { width: 28px; height: 28px; border-radius: 6px; flex: none; }
+.game-link { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; padding: 4px 8px; margin: -4px -8px; border-radius: 6px; transition: background .2s; }
+.game-link:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.game-link .game-cta { color: var(--accent); font: 12px/1.3 var(--mono); margin-top: 1px; }
+.facts li, .receipt, .src div { cursor: default; }
 .repeat { margin-top: 36px; border-top: 1px solid var(--ink); padding-top: 12px; }
 .repeat h3 { font-size: 28px; margin-bottom: 8px; }
 .repeat .picks { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 24px; align-items: start; grid-auto-flow: row dense; }
