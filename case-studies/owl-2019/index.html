@@ -10,11 +10,11 @@
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=23">
+<link rel="stylesheet" href="/assets/css/site.css?v=24">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <script src="/assets/js/ga.js?v=3" defer></script>
 <script src="/assets/js/theme.js?v=5" defer></script>
-<script src="/assets/js/site.js?v=12" defer></script>
+<script src="/assets/js/site.js?v=13" defer></script>
 <script src="/assets/js/resume.js?v=3" defer></script>
 </head>
 <body data-page="work">
@@ -35,25 +35,46 @@
 <article id="study" data-slug="owl-2019">
   <section class="ch" id="q" data-section="question">
     <div class="wrap study-head">
-      <p class="mono">BONUS · Hidden easter egg · Coming soon</p>
+      <p class="mono">BONUS · Hidden page · Coming soon</p>
       <h1 id="study-title">How San Francisco Shock broke the 2019 Overwatch League</h1>
-      <p class="q">I'm analyzing all 3,567 rounds (1,369 maps) from Blizzard's 2019 OWL Stats Lab to trace the San Francisco Shock vs. Vancouver Titans rivalry from GOATS through 2-2-2 Role Lock and the 4–0 Grand Finals sweep.</p>
+      <p class="q">I'm analyzing all 3,567 rounds (1,369 maps) from Blizzard's 2019 OWL Stats Lab to trace the San Francisco Shock vs. Vancouver Titans rivalry from GOATS through 2-2-2 Role Lock and the 4-0 Grand Finals sweep.</p>
       <p class="note">In progress · Check back soon for the full SQL, Python time-bank model, and Tableau dashboard.</p>
       <div class="hero-links"><a class="more" href="/about.html">← Back to About</a><a class="more" href="/case-studies/vct-2025/">Read Valorant Champions 2025 →</a></div>
     </div>
   </section>
 </article>
 </main>
-<dialog class="egg" id="egg-dialog" aria-labelledby="egg-h">
+<dialog class="egg ow-egg" id="egg-dialog" aria-labelledby="egg-h">
+  <div class="ow-stage" aria-hidden="true">
+    <div class="ow-blink ow-blink-1"></div>
+    <div class="ow-blink ow-blink-2"></div>
+    <svg class="ow-tracer" viewBox="0 0 16 16" shape-rendering="crispEdges" width="44" height="44">
+      <rect x="5" y="1" width="6" height="2" fill="#5C3A21"/>
+      <rect x="4" y="2" width="2" height="2" fill="#5C3A21"/>
+      <rect x="10" y="2" width="3" height="1" fill="#5C3A21"/>
+      <rect x="6" y="3" width="5" height="2" fill="#F99E1A"/>
+      <rect x="5" y="5" width="6" height="2" fill="#F3C6A5"/>
+      <rect x="4" y="7" width="8" height="4" fill="#9E6334"/>
+      <rect x="7" y="7" width="3" height="3" fill="#00D4FF"/>
+      <rect x="8" y="8" width="1" height="1" fill="#FFFFFF"/>
+      <rect x="3" y="8" width="2" height="2" fill="#F99E1A"/>
+      <rect x="12" y="8" width="2" height="2" fill="#00D4FF"/>
+      <rect x="5" y="11" width="3" height="3" fill="#F99E1A"/>
+      <rect x="9" y="11" width="3" height="2" fill="#F99E1A"/>
+      <rect x="4" y="14" width="3" height="2" fill="#2A313D"/>
+      <rect x="10" y="13" width="3" height="2" fill="#2A313D"/>
+    </svg>
+    <div class="ow-wordmark"><span>OVERWATCH LEAGUE</span><b>2019</b></div>
+  </div>
   <div class="egg-panel">
     <div class="egg-head">
-      <span class="mono">HIDDEN PAGE</span>
+      <span class="mono ow-tag">PLAY OF THE PORTFOLIO</span>
       <button type="button" class="resume-x" id="egg-close" aria-label="Close popup" data-cursor="Close">×</button>
     </div>
     <h2 id="egg-h">Nice, you found the hidden one.</h2>
     <p>I kept this 2019 Overwatch League study off the main page so my portfolio isn't all esports, but I still wanted to build it.</p>
     <div class="egg-actions">
-      <button type="button" class="fill" id="egg-go" data-cursor="Enter">Check it out</button>
+      <button type="button" class="ow-btn" id="egg-go" data-cursor="Enter"><span>Check it out</span></button>
     </div>
   </div>
 </dialog>
@@ -80,7 +101,6 @@ window.addEventListener("DOMContentLoaded", function () {
     moveCursor(document.body);
     document.documentElement.classList.remove("resume-open");
   });
-  // Wait a frame so site.js has mounted .cur-c / .cur-pill before moving them into the top layer
   requestAnimationFrame(function () {
     document.documentElement.classList.add("resume-open");
     moveCursor(dlg);

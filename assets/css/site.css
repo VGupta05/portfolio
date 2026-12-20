@@ -340,6 +340,16 @@ html.study .ch { scroll-snap-align: none; }
   }
   html.cur-valorant .cur-c.on { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
   html.cur-valorant .cur-c.down { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
+  /* Page-specific easter egg: Overwatch orange circle + cyan dot reticle on owl-2019 */
+  html.cur-owl .cur-c {
+    width: 18px; height: 18px; margin: -9px 0 0 -9px;
+    border-radius: 50%; border: 1.8px solid #F99E1A;
+    background: radial-gradient(circle, #00D4FF 0 2px, transparent 2.3px);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .35);
+    transition: width .14s ease, height .14s ease, margin .14s ease, border-color .14s ease;
+  }
+  html.cur-owl .cur-c.on { width: 26px; height: 26px; margin: -13px 0 0 -13px; border-color: #00D4FF; }
+  html.cur-owl .cur-c.down { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-color: #F99E1A; }
 }
 
 /* Subtle tactical frame on vct-2025 chart card */
@@ -409,14 +419,46 @@ dialog.resume[open]::backdrop { animation: resume-fade .22s ease; }
   dialog.egg[open], dialog.egg[open]::backdrop { animation: none; }
 }
 
-/* Hidden case-study easter-egg popup (owl-2019) */
-dialog.egg { width: min(460px, 92vw); padding: 0; border: 1px solid var(--rule); border-radius: 10px; background: var(--bg); color: var(--ink); box-shadow: 0 24px 60px var(--shadow); overflow: hidden; }
-dialog.egg::backdrop { background: rgba(20, 16, 10, .5); backdrop-filter: blur(2px); }
+/* Hidden case-study easter-egg popup (owl-2019 Overwatch HUD + Tracer Blink intro) */
+dialog.egg { width: min(490px, 92vw); padding: 0; border: 1px solid #2F3746; border-top: 3px solid #F99E1A; border-radius: 4px; background: #191E26; color: #F4F6FA; box-shadow: 0 28px 70px rgba(0, 0, 0, .65); overflow: hidden; }
+dialog.egg::backdrop { background: rgba(12, 15, 22, .62); backdrop-filter: blur(3px); }
 dialog.egg[open] { animation: resume-in .22s cubic-bezier(.2, .7, .3, 1); }
 dialog.egg[open]::backdrop { animation: resume-fade .22s ease; }
-.egg-panel { padding: 18px 22px 24px; }
+.ow-stage { position: relative; height: 74px; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 12px; background: linear-gradient(115deg, #11161F 0%, #1E2736 60%, #2B231A 100%); border-bottom: 1px solid #2F3746; }
+.ow-tracer { position: relative; z-index: 2; image-rendering: pixelated; animation: ow-dash .85s cubic-bezier(.16, 1, .3, 1) both; filter: drop-shadow(0 0 8px rgba(0, 212, 255, .45)); }
+.ow-blink { position: absolute; left: 0; height: 4px; border-radius: 99px; background: linear-gradient(90deg, transparent, #00D4FF 70%, #FFFFFF); opacity: 0; }
+.ow-blink-1 { top: 28px; width: 120px; animation: ow-trail .75s ease-out .05s both; }
+.ow-blink-2 { top: 42px; width: 90px; animation: ow-trail .75s ease-out .14s both; }
+.ow-wordmark { position: relative; z-index: 2; display: flex; align-items: baseline; gap: 8px; font: 700 18px/1 var(--sans); letter-spacing: .08em; font-style: italic; transform: skewX(-6deg); animation: ow-word .6s cubic-bezier(.16, 1, .3, 1) .35s both; }
+.ow-wordmark span { color: #FFFFFF; }
+.ow-wordmark b { color: #F99E1A; font-weight: 800; }
+@keyframes ow-dash {
+  0% { transform: translateX(-240px) skewX(-18deg); opacity: 0; }
+  35% { opacity: 1; }
+  70% { transform: translateX(12px) skewX(-10deg); }
+  100% { transform: translateX(0) skewX(0); opacity: 1; }
+}
+@keyframes ow-trail {
+  0% { transform: translateX(-140px); opacity: 0; }
+  30% { opacity: .95; }
+  100% { transform: translateX(300px); opacity: 0; }
+}
+@keyframes ow-word {
+  0% { transform: translateX(28px) skewX(-6deg); opacity: 0; }
+  100% { transform: translateX(0) skewX(-6deg); opacity: 1; }
+}
+.egg-panel { padding: 18px 24px 24px; }
 .egg-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-.egg-head .mono { color: var(--accent); letter-spacing: .04em; }
-.egg-panel h2 { font-size: clamp(28px, 4vw, 36px); margin-bottom: 10px; }
-.egg-panel p { color: var(--muted); font-size: 15.5px; margin-bottom: 20px; }
+.ow-tag { color: #F99E1A; letter-spacing: .08em; font-weight: 500; }
+.ow-egg .resume-x { color: #D4DAE4; }
+.ow-egg .resume-x:hover, .ow-egg .resume-x:focus-visible { background: rgba(255, 255, 255, .1); }
+.egg-panel h2 { font-size: clamp(28px, 4vw, 36px); margin-bottom: 10px; color: #FFFFFF; }
+.egg-panel p { color: #B8C0CE; font-size: 15.5px; margin-bottom: 22px; }
 .egg-actions { display: flex; justify-content: flex-end; }
+.ow-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 26px; border: 0; border-radius: 3px; background: #F99E1A; color: #14171E; font: 700 14px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transform: skewX(-10deg); transition: background .18s ease, transform .18s ease; }
+.ow-btn span { display: inline-block; transform: skewX(10deg); }
+.ow-btn:hover, .ow-btn:focus-visible { background: #FFAE38; transform: skewX(-10deg) translateY(-1px); }
+@media (prefers-reduced-motion: reduce) {
+  .ow-tracer, .ow-blink, .ow-wordmark { animation: none; }
+  .ow-blink { display: none; }
+}
