@@ -73,6 +73,15 @@
     }, { threshold: 0.35 }).observe(ft);
   }
 
+  // Work link smooth-scrolls to #work on Home even when #work is already in the URL hash
+  var wnav = document.querySelector('.site-nav a[data-p="work"]'), wk = $("work");
+  if (wnav && wk) wnav.addEventListener("click", function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault();
+    wk.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    if (location.hash !== "#work") history.replaceState(null, "", "#work");
+  });
+
   // Songs: each link goes to Spotify, but a click opens Spotify's own player in the row.
   // Full tracks play for visitors signed in to Spotify. Everyone else hears a 30 second preview.
   var songs = $("songs");

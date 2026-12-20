@@ -178,7 +178,9 @@ a.tag:hover { transform: rotate(calc(var(--r, 0deg) * -2)); }
 .receipt ol { list-style: none; margin: 0; padding: 12px 0; border-block: 1px dashed #BDB8AD; }
 .receipt li { display: flex; justify-content: space-between; gap: 12px; }
 .receipt li span:last-child { color: #5C5A55; }
-.receipt .tot { display: flex; justify-content: space-between; font-weight: 500; padding-top: 10px; }
+.receipt .tot { display: flex; justify-content: space-between; font-weight: 500; padding-top: 10px; color: var(--tag-ink); text-decoration: none; }
+.receipt a.tot { margin: 4px -8px -6px; padding: 6px 8px; border-radius: 4px; transition: background .2s, color .2s; }
+.receipt a.tot:hover, .receipt a.tot:focus-visible { background: rgba(26, 26, 26, .06); color: #8B2E2E; }
 
 /* Footer: contact on every page */
 .site-footer { border-top: 1px solid var(--rule); padding-block: clamp(40px, 6vw, 72px) 24px; scroll-snap-align: end; }
