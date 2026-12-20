@@ -11,7 +11,7 @@
 <link rel="preload" href="/assets/fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="study.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=25">
+<link rel="stylesheet" href="/assets/css/site.css?v=26">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <script src="/assets/js/ga.js?v=3" defer></script>
 <script src="/assets/js/theme.js?v=5" defer></script>
@@ -22,8 +22,17 @@
 <body data-page="work">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap bar">
+  <div class="wrap bar ow-bar">
     <a class="site-name" href="/" data-cursor="Home">Vardaan Gupta</a>
+    <button type="button" class="ow-hdr-badge" id="ow-hdr-badge" aria-label="Replay Overwatch League animation" data-cursor="Blink">
+      <span class="ow-hdr-track" aria-hidden="true">
+        <span class="ow-hdr-trail ow-hdr-t1"></span>
+        <span class="ow-hdr-trail ow-hdr-t2"></span>
+        <img class="ow-hdr-tracer" src="/assets/img/tracer-pixel.png" alt="" width="34" height="38">
+      </span>
+      <span class="ow-hdr-flash" aria-hidden="true"></span>
+      <span class="ow-hdr-mark"><span>OVERWATCH</span><b>LEAGUE</b></span>
+    </button>
     <nav class="site-nav" aria-label="Main">
       <a href="/about.html" data-p="about">About</a>
       <a href="/#work" data-p="work">Work</a>
@@ -64,20 +73,26 @@ window.addEventListener("DOMContentLoaded", function () {
   if (!dlg || typeof HTMLDialogElement !== "function") return;
   var closeBtn = document.getElementById("egg-close");
   var goBtn = document.getElementById("egg-go");
+  var hdrBadge = document.getElementById("ow-hdr-badge");
   var reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var exiting = false;
 
   function moveCursor(parent) {
     document.querySelectorAll(".cur-c, .cur-pill").forEach(function (n) { parent.appendChild(n); });
   }
-  function spawnPageBlink() {
-    if (reduceMotion) return;
-    var runner = document.createElement("div");
-    runner.className = "ow-page-dash";
-    runner.setAttribute("aria-hidden", "true");
-    runner.innerHTML = '<div class="ow-p-trail ow-p-t1"></div><div class="ow-p-trail ow-p-t2"></div><img src="/assets/img/tracer-pixel.png" alt="" width="58" height="64">';
-    document.body.appendChild(runner);
-    setTimeout(function () { runner.remove(); }, 900);
+  function playHeaderSting(animate) {
+    if (!hdrBadge) return;
+    hdrBadge.classList.add("is-shown");
+    if (!animate || reduceMotion) {
+      hdrBadge.classList.add("is-settled");
+      return;
+    }
+    hdrBadge.classList.remove("is-settled", "is-playing");
+    void hdrBadge.offsetWidth;
+    hdrBadge.classList.add("is-playing");
+  }
+  if (hdrBadge) {
+    hdrBadge.addEventListener("click", function () { playHeaderSting(true); });
   }
   function dismiss(withBlink) {
     if (!dlg.open || exiting) return;
@@ -88,10 +103,11 @@ window.addEventListener("DOMContentLoaded", function () {
         if (dlg.open) dlg.close();
         dlg.classList.remove("leaving");
         exiting = false;
-        spawnPageBlink();
-      }, 300);
+        playHeaderSting(true);
+      }, 280);
     } else {
       dlg.close();
+      playHeaderSting(false);
     }
   }
   closeBtn.addEventListener("click", function () { dismiss(false); });
