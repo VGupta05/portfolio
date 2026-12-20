@@ -10,7 +10,7 @@
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=22">
+<link rel="stylesheet" href="/assets/css/site.css?v=23">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <script src="/assets/js/ga.js?v=3" defer></script>
 <script src="/assets/js/theme.js?v=5" defer></script>
@@ -37,13 +37,59 @@
     <div class="wrap study-head">
       <p class="mono">BONUS · Hidden easter egg · Coming soon</p>
       <h1 id="study-title">How San Francisco Shock broke the 2019 Overwatch League</h1>
-      <p class="q">You found the hidden Overwatch study! I'm analyzing all 3,567 rounds (1,369 maps) from Blizzard's 2019 OWL Stats Lab to trace the San Francisco Shock vs. Vancouver Titans rivalry from GOATS through 2-2-2 Role Lock and the 4–0 Grand Finals sweep.</p>
+      <p class="q">I'm analyzing all 3,567 rounds (1,369 maps) from Blizzard's 2019 OWL Stats Lab to trace the San Francisco Shock vs. Vancouver Titans rivalry from GOATS through 2-2-2 Role Lock and the 4–0 Grand Finals sweep.</p>
       <p class="note">In progress · Check back soon for the full SQL, Python time-bank model, and Tableau dashboard.</p>
       <div class="hero-links"><a class="more" href="/about.html">← Back to About</a><a class="more" href="/case-studies/vct-2025/">Read Valorant Champions 2025 →</a></div>
     </div>
   </section>
 </article>
 </main>
+<dialog class="egg" id="egg-dialog" aria-labelledby="egg-h">
+  <div class="egg-panel">
+    <div class="egg-head">
+      <span class="mono">SECRET UNLOCKED</span>
+      <button type="button" class="resume-x" id="egg-close" aria-label="Close popup" data-cursor="Close">×</button>
+    </div>
+    <h2 id="egg-h">Congrats! You found the hidden case study.</h2>
+    <p>This bonus 2019 Overwatch League study isn't on the main shelf — only curious visitors who click Overwatch on the About page find it.</p>
+    <div class="egg-actions">
+      <button type="button" class="fill" id="egg-go" data-cursor="Enter">Take a look</button>
+    </div>
+  </div>
+</dialog>
+<script>
+window.addEventListener("DOMContentLoaded", function () {
+  var dlg = document.getElementById("egg-dialog");
+  if (!dlg || typeof HTMLDialogElement !== "function") return;
+  var closeBtn = document.getElementById("egg-close");
+  var goBtn = document.getElementById("egg-go");
+  function moveCursor(parent) {
+    document.querySelectorAll(".cur-c, .cur-pill").forEach(function (n) { parent.appendChild(n); });
+  }
+  function dismiss() { if (dlg.open) dlg.close(); }
+  closeBtn.addEventListener("click", dismiss);
+  goBtn.addEventListener("click", dismiss);
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dismiss(); });
+  // Tabbing past either edge of the popup also closes it cleanly
+  dlg.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab") return;
+    if (!e.shiftKey && document.activeElement === goBtn) { dismiss(); }
+    else if (e.shiftKey && document.activeElement === closeBtn) { dismiss(); }
+  });
+  dlg.addEventListener("close", function () {
+    moveCursor(document.body);
+    document.documentElement.classList.remove("resume-open");
+  });
+  // Wait a frame so site.js has mounted .cur-c / .cur-pill before moving them into the top layer
+  requestAnimationFrame(function () {
+    document.documentElement.classList.add("resume-open");
+    moveCursor(dlg);
+    dlg.showModal();
+    goBtn.focus();
+    try { if (typeof window.track === "function") window.track("easter_egg_found", { slug: "owl-2019" }); } catch (e) {}
+  });
+});
+</script>
 <footer class="site-footer" id="contact" data-section="contact">
   <div class="wrap">
     <div class="say">

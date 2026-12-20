@@ -405,5 +405,18 @@ dialog.resume[open]::backdrop { animation: resume-fade .22s ease; }
 .resume-frame { flex: 1; background: var(--tag); }
 .resume-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 @media (prefers-reduced-motion: reduce) {
-  dialog.resume[open], dialog.resume[open]::backdrop { animation: none; }
+  dialog.resume[open], dialog.resume[open]::backdrop,
+  dialog.egg[open], dialog.egg[open]::backdrop { animation: none; }
 }
+
+/* Hidden case-study easter-egg popup (owl-2019) */
+dialog.egg { width: min(460px, 92vw); padding: 0; border: 1px solid var(--rule); border-radius: 10px; background: var(--bg); color: var(--ink); box-shadow: 0 24px 60px var(--shadow); overflow: hidden; }
+dialog.egg::backdrop { background: rgba(20, 16, 10, .5); backdrop-filter: blur(2px); }
+dialog.egg[open] { animation: resume-in .22s cubic-bezier(.2, .7, .3, 1); }
+dialog.egg[open]::backdrop { animation: resume-fade .22s ease; }
+.egg-panel { padding: 18px 22px 24px; }
+.egg-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.egg-head .mono { color: var(--accent); letter-spacing: .04em; }
+.egg-panel h2 { font-size: clamp(28px, 4vw, 36px); margin-bottom: 10px; }
+.egg-panel p { color: var(--muted); font-size: 15.5px; margin-bottom: 20px; }
+.egg-actions { display: flex; justify-content: flex-end; }
