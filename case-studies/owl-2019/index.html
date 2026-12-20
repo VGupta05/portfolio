@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2019 OWL Grand Finals · Vardaan Gupta</title>
-<meta name="description" content="Hidden bonus case study on San Francisco Shock vs. Vancouver Titans in the 2019 Overwatch League season and 4-0 Grand Finals sweep. Coming soon.">
+<meta name="description" content="Hidden bonus case study on San Francisco Shock vs. Vancouver Titans in the 2019 Overwatch League season, 2-2-2 Role Lock, time bank dominance, and the 4-0 Grand Finals sweep.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://vardaangupta.com/case-studies/owl-2019/">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
@@ -35,11 +35,130 @@
 <article id="study" data-slug="owl-2019">
   <section class="ch" id="q" data-section="question">
     <div class="wrap study-head">
-      <p class="mono">BONUS · Hidden page · Coming soon</p>
+      <p class="mono">BONUS · Hidden study · Sports analytics</p>
       <h1 id="study-title">How San Francisco Shock broke the 2019 Overwatch League</h1>
-      <p class="q">I'm analyzing all 3,567 rounds (1,369 maps) from Blizzard's 2019 OWL Stats Lab to trace the San Francisco Shock vs. Vancouver Titans rivalry from GOATS through 2-2-2 Role Lock and the 4-0 Grand Finals sweep.</p>
-      <p class="note">In progress · Check back soon for the full SQL, Python time-bank model, and Tableau dashboard.</p>
-      <div class="hero-links"><a class="more" href="/about.html">← Back to About</a><a class="more" href="/case-studies/vct-2025/">Read Valorant Champions 2025 →</a></div>
+      <p class="q">San Francisco Shock and Vancouver Titans traded blows all through 2019, then Shock closed the playoffs on a 20-map win streak and swept the Grand Finals 4-0. Using all 3,567 rounds (1,369 maps) from Blizzard's 2019 OWL Stats Lab, I looked at how 2-2-2 Role Lock and Attack time bank split the two teams apart.</p>
+      <div class="figs">
+        <div>
+          <b class="hi">20-0</b>
+          <span>Shock playoff closing map streak</span>
+          <a href="https://github.com/VGupta05/portfolio/blob/main/case-studies/owl-2019/python/analyze.py" target="_blank" rel="noopener">python/analyze.py</a>
+        </div>
+        <div>
+          <b>89.2%</b>
+          <span>win rate with higher Attack time bank</span>
+          <a href="https://github.com/VGupta05/portfolio/blob/main/case-studies/owl-2019/sql/02_explore.sql" target="_blank" rel="noopener">sql/02_explore.sql</a>
+        </div>
+        <div>
+          <b>85.2%</b>
+          <span>Shock Post-Season win rate (vs 52.2% Titans)</span>
+          <a href="https://github.com/VGupta05/portfolio/blob/main/case-studies/owl-2019/sql/02_explore.sql" target="_blank" rel="noopener">sql/02_explore.sql</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="data" aria-labelledby="data-h" data-section="data">
+    <div class="wrap">
+      <p class="label">The data</p>
+      <h2 class="big" id="data-h">Blizzard Overwatch League Stats Lab (2019 season)</h2>
+      <div class="src">
+        <div>
+          <p class="mono">OWL Stats Lab · 3,567 rounds · 1,369 maps</p>
+          <h3><a href="https://www.kaggle.com/datasets/sherrytp/overwatch-league-stats-lab" target="_blank" rel="noopener">match_map_stats.csv (2019 slice)</a></h3>
+          <p>Round-by-round map outcomes, stage labels, Attack/Defense time banked, payload distance, and final scores across Stages 1 to 4, Stage Title Matches, and the 2019 Post-Season.</p>
+        </div>
+      </div>
+      <p class="fine">Public data released via Blizzard's official Overwatch League Stats Lab (archived on Kaggle).</p>
+      <ul class="list">
+        <li>Filtered 2018-2021 combined logs down to the 3,567 round rows from 2019 (dropping 1 NULL timestamp row).</li>
+        <li>Rolled round rows up to 1,369 distinct maps by (match_id, game_number) so map win rates are never weighted by round count.</li>
+        <li>Flagged 121 draw round rows (2CP and Hybrid ties) cleanly with is_draw so decisive win rates exclude ties.</li>
+        <li>Tagged Stages 1 to 3 as GOATS and Stage 4 plus Post-Season as 2-2-2 Role Lock.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ch" id="dash" aria-labelledby="dash-h" data-section="dashboard">
+    <div class="wrap">
+      <p class="label">Interactive dashboard</p>
+      <h2 class="big" id="dash-h">Shock vs. Titans and Time Bank Dominance</h2>
+      <div class="dashboard-desktop">
+        <div class="frame">
+          <iframe src="https://public.tableau.com/views/2019OWLShockvs_TitansTimeBank/2019OWLShockvs_TitansTimeBank?:showVizHome=no&:embed=y" title="Interactive Tableau Public dashboard comparing SF Shock and Vancouver Titans map win rates across 2019 stages and Attack time-bank win rates." loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="dashboard-mobile">
+        <div class="frame">
+          <img src="img/tableau-mobile.png" alt="Tableau dashboard showing San Francisco Shock vs. Vancouver Titans decisive map win rates across 2019 stages and map win rate by Attack time-bank margin." width="799" height="626" loading="lazy">
+        </div>
+        <p style="margin-top:12px"><a href="https://public.tableau.com/views/2019OWLShockvs_TitansTimeBank/2019OWLShockvs_TitansTimeBank" target="_blank" rel="noopener">Open full interactive dashboard on Tableau Public →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="findings" aria-labelledby="findings-h" data-section="findings">
+    <div class="wrap">
+      <p class="label">Findings</p>
+      <h2 class="big" id="findings-h">What separated Shock from the rest of 2019</h2>
+      <ul class="find">
+        <li>
+          <div class="fig-col"><b>20-0</b><span class="fig-lbl">closing playoff streak</span></div>
+          <div>After dropping Round 1 to Atlanta Reign, Shock went 23-4 (85.2%) across the 2019 Post-Season and closed on 20 straight map wins, ending in a 4-0 Grand Finals sweep over Vancouver (Lijiang 2-0, Eichenwalde 4-3, Anubis 4-3, Gibraltar 3-2).<span class="ev">Evidence: <a href="https://github.com/VGupta05/portfolio/blob/main/case-studies/owl-2019/python/analyze.py" target="_blank" rel="noopener">python/analyze.py</a></span></div>
+        </li>
+        <li>
+          <div class="fig-col"><b>89.2%</b><span class="fig-lbl">higher time bank won</span></div>
+          <div>Across 780 decisive 2019 maps where one team banked more Attack time than their opponent, the team with the time-bank edge won 696 times (89.2%, 95% Wilson CI 86.9% to 91.2%, p &lt; 0.0001). In a logistic model, a +60s edge translates to a 76.4% predicted win rate, and +120s reaches 91.3%.<span class="ev">Evidence: <a href="https://github.com/VGupta05/portfolio/blob/main/case-studies/owl-2019/python/analyze.py" target="_blank" rel="noopener">python/analyze.py</a></span></div>
+        </li>
+        <li>
+          <div class="fig-col"><b>94.9%</b><span class="fig-lbl">win rate ahead &gt;2m</span></div>
+          <div>Win rates climb cleanly by time-bank margin: Behind &gt;2m (5.1%), Behind 1-2m (12.3%), Behind &lt;1m (21.1%), Ahead &lt;1m (77.2%), Ahead 1-2m (89.7%), and Ahead &gt;2m (94.9%). Shock out-banked Vancouver on all three time-bank maps in the Grand Finals (169.6s vs 167.9s on Eichenwalde, 132.6s vs 94.1s on Anubis, and 112.3s vs 0.0s on Gibraltar).<span class="ev">Evidence: <a href="https://github.com/VGupta05/portfolio/blob/main/case-studies/owl-2019/python/analyze.py" target="_blank" rel="noopener">python/analyze.py</a></span></div>
+        </li>
+        <li>
+          <div class="fig-col"><b>p = 0.012</b><span class="fig-lbl">Role Lock time drop</span></div>
+          <div>When 2-2-2 Role Lock replaced GOATS in Stage 4, league-wide winner time bank dropped from 94.2s to 79.7s (Welch t = 2.51, p = 0.012), while draw rates stayed flat (2.4% vs 2.3%). Maps got tighter across the league, and Vancouver's win rate fell from 80.0% in Stage 1 to 61.3% in Stage 4 and 52.2% in Playoffs (55.9-63.2s avg time bank), while Shock held 80.0% and 85.2% (85.2-93.0s avg time bank).<span class="ev">Evidence: <a href="https://github.com/VGupta05/portfolio/blob/main/case-studies/owl-2019/python/analyze.py" target="_blank" rel="noopener">python/analyze.py</a></span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ch short" id="code" aria-labelledby="code-h" data-section="code">
+    <div class="wrap">
+      <p class="label">Code &amp; queries</p>
+      <h2 class="big" id="code-h">Check the work</h2>
+      <ul class="list">
+        <li><a href="https://github.com/VGupta05/portfolio/blob/main/case-studies/owl-2019/sql/01_clean.sql" target="_blank" rel="noopener">sql/01_clean.sql</a> · Filters 3,567 rounds from 2019, tags GOATS vs. 2-2-2 Role Lock, flags draws, and rolls up to 1,369 maps.</li>
+        <li><a href="https://github.com/VGupta05/portfolio/blob/main/case-studies/owl-2019/sql/02_explore.sql" target="_blank" rel="noopener">sql/02_explore.sql</a> · Computes Shock vs. Titans stage win rates, all 5 head-to-head series, time-bank win rate, and Role Lock shift.</li>
+        <li><a href="https://github.com/VGupta05/portfolio/blob/main/case-studies/owl-2019/sql/03_export.sql" target="_blank" rel="noopener">sql/03_export.sql</a> · Exports clean map-level and stage-level CSVs for Python and Tableau.</li>
+        <li><a href="https://github.com/VGupta05/portfolio/blob/main/case-studies/owl-2019/python/analyze.py" target="_blank" rel="noopener">python/analyze.py</a> · Runs exact binomial + 95% Wilson CI, time-bank logistic regression, Welch t-test on Role Lock, and verifies Shock's 20-0 streak.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ch short" id="limits" aria-labelledby="limits-h" data-section="limits">
+    <div class="wrap two">
+      <div>
+        <h3 id="limits-h">Caveats</h3>
+        <ul class="list">
+          <li>Control maps (like Lijiang Tower) have no Attack time bank, so the 780-map time-bank analysis covers Escort, Hybrid, and Assault maps only.</li>
+          <li>Time bank is partly an outcome of team strength (faster attacks happen when a team is already winning fights), so the 89.2% rate measures in-map tempo dominance rather than a pre-match forecast.</li>
+          <li>This dataset covers map and round outcomes rather than hero-level ultimate economy (e.g., Sigma/Orisa Double Shield fight win rates in the 2019 Playoffs).</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Next steps</h3>
+        <ul class="list">
+          <li>Join Blizzard's 2019 player-hero stat files (phs_2019_playoffs) to quantify how fast Shock's tank and DPS rotations adapted to Sigma/Doomfist compared to Vancouver.</li>
+          <li>Compare Shock's 2019 lower-bracket run against their 2020 back-to-back championship run using the 2020 rows already in match_map_stats.csv.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch short">
+    <div class="wrap pager">
+      <a href="/about.html">← Back to About</a>
+      <a href="/case-studies/vct-2025/">Valorant Champions 2025 →</a>
     </div>
   </section>
 </article>
@@ -76,7 +195,6 @@ window.addEventListener("DOMContentLoaded", function () {
   closeBtn.addEventListener("click", dismiss);
   goBtn.addEventListener("click", dismiss);
   dlg.addEventListener("click", function (e) { if (e.target === dlg) dismiss(); });
-  // Tabbing past either edge of the popup also closes it cleanly
   dlg.addEventListener("keydown", function (e) {
     if (e.key !== "Tab") return;
     if (!e.shiftKey && document.activeElement === goBtn) { dismiss(); }

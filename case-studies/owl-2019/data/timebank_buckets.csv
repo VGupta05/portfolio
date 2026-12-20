@@ -1,0 +1,7 @@
+bucket,team_maps,wins,win_rate_pct,bucket_order
+Behind >2m,394,20,5.1,1
+Behind 1-2m,212,26,12.3,2
+Behind <1m,171,36,21.1,3
+Ahead <1m,180,139,77.2,4
+Ahead 1-2m,203,182,89.7,5
+Ahead >2m,394,374,94.9,6
