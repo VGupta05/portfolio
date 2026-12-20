@@ -1,0 +1,173 @@
+{
+  "slug": "owl-2019",
+  "status": "live",
+  "number": 99,
+  "title": "How San Francisco Shock broke the 2019 Overwatch League",
+  "role": "Sports analytics",
+  "question": "San Francisco Shock and Vancouver Titans traded blows all through 2019, then Shock closed the playoffs on a 20-map win streak and swept the Grand Finals 4-0. Using all 3,567 rounds (1,369 maps) from Blizzard's 2019 OWL Stats Lab, I looked at how 2-2-2 Role Lock and Attack time bank split the two teams apart.",
+  "headline": "After 2-2-2 Role Lock arrived in Stage 4, league-wide time banks tightened (p = 0.012), Vancouver fell to 52.2% in playoffs, and Shock closed on a 20-0 map streak backed by an 89.2% league-wide time-bank win rate.",
+  "tag": {
+    "value": "20-0",
+    "caption": "Shock playoff closing map streak"
+  },
+  "figures": [
+    {
+      "value": "20-0",
+      "label": "Shock closing playoff map streak",
+      "evidence": "python/analyze.py"
+    },
+    {
+      "value": "89.2%",
+      "label": "win rate with higher Attack time bank",
+      "evidence": "sql/02_explore.sql"
+    },
+    {
+      "value": "85.2%",
+      "label": "Shock Post-Season win rate (vs 52.2% Titans)",
+      "evidence": "sql/02_explore.sql"
+    }
+  ],
+  "data": {
+    "name": "Blizzard Overwatch League Stats Lab (2019 season)",
+    "url": "https://www.kaggle.com/datasets/sherrytp/overwatch-league-stats-lab",
+    "license": "Public data released via Blizzard's official Overwatch League Stats Lab (archived on Kaggle).",
+    "credit": "Source: Blizzard Entertainment Overwatch League Stats Lab (match_map_stats.csv, 2019 season slice: 3,567 rounds across 1,369 maps).",
+    "notes": [
+      "Filtered the 2018-2021 combined dataset down to the 3,567 round rows from 2019 (dropping 1 NULL timestamp row).",
+      "Rolled round-level rows up to 1,369 distinct maps by (match_id, game_number) so map win rates are never weighted by round count.",
+      "Flagged 121 draw round rows (2CP and Hybrid ties) cleanly with is_draw so decisive win rates exclude ties.",
+      "Tagged Stages 1 to 3 as GOATS and Stage 4 plus Post-Season as 2-2-2 Role Lock."
+    ],
+    "sources": [
+      {
+        "name": "Overwatch League Stats Lab (match_map_stats.csv)",
+        "id": "Blizzard OWL Stats Lab · 3,567 rounds · 1,369 maps",
+        "url": "https://www.kaggle.com/datasets/sherrytp/overwatch-league-stats-lab",
+        "description": "Round-by-round map outcomes, stage labels, Attack/Defense time banked, payload distance, and final map scores across all 2019 stages and playoffs."
+      }
+    ]
+  },
+  "cleaning": [
+    "Filtered match_map_stats.csv strictly to 2019 (3,567 rounds) and dropped 1 row with a NULL round_start_time.",
+    "Rolled round-grain records up to 1,369 map-grain rows by (match_id, game_number) and extracted each team's maximum Attack time banked on that map.",
+    "Flagged tied 2CP and Hybrid maps (map_winner = 'draw') with is_draw = 1 so decisive map win percentages exclude draws.",
+    "Labeled Stages 1 to 3 as GOATS and Stage 4 plus Post-Season as 2-2-2 Role Lock so pre- and post-patch shifts could be tested directly."
+  ],
+  "chart": {
+    "file": "data/rivalry_stages.csv",
+    "caption": "2019 Overwatch League decisive map win % by stage: San Francisco Shock vs. Vancouver Titans.",
+    "alt": "Line chart comparing San Francisco Shock and Vancouver Titans decisive map win percentages from Stage 1 through the 2019 Post-Season.",
+    "series": [
+      {
+        "key": "shock_win_pct",
+        "label": "SF Shock",
+        "color": "accent"
+      },
+      {
+        "key": "titans_win_pct",
+        "label": "Vancouver Titans",
+        "color": "ink"
+      }
+    ]
+  },
+  "story": [
+    {
+      "ask": "Who started 2019 on top during the GOATS era?",
+      "answer": "Vancouver Titans came out swinging in Stage 1 at 80.0% map win rate vs. Shock's 58.6%, beating Shock 3-1 in the regular season and 4-3 in the Stage 1 Title Match.",
+      "show": ["shock_win_pct", "titans_win_pct"],
+      "focus": "titans_win_pct",
+      "shade": { "from": 0, "to": 1 },
+      "evidence": "sql/02_explore.sql"
+    },
+    {
+      "ask": "When did Shock flip the rivalry?",
+      "answer": "Stage 2. Shock posted a 100.0% regular-season map win rate (the Golden Stage) while banking 141.1 seconds of Attack time per map, then beat Vancouver 4-2 in the Stage 2 Finals.",
+      "show": ["shock_win_pct", "titans_win_pct"],
+      "focus": "shock_win_pct",
+      "shade": { "from": 2, "to": 3 },
+      "evidence": "sql/02_explore.sql"
+    },
+    {
+      "ask": "What happened when 2-2-2 Role Lock killed GOATS in Stage 4?",
+      "answer": "League-wide winner time bank dropped from 94.2s to 79.7s (Welch t = 2.51, p = 0.012). Vancouver slid to 61.3% in Stage 4 and 52.2% in Playoffs (55.9-63.2s avg time bank), while Shock stayed at 80.0% and 85.2% (85.2-93.0s).",
+      "show": ["shock_win_pct", "titans_win_pct"],
+      "focus": "shock_win_pct",
+      "shade": { "from": 6, "to": 7 },
+      "evidence": "python/analyze.py"
+    },
+    {
+      "ask": "How decisive was the 2019 Post-Season finish?",
+      "answer": "After dropping Round 1 to Atlanta Reign, Shock went 23-4 (85.2%) overall and closed on 20 straight map wins, sweeping Vancouver 4-0 in the Grand Finals while out-banking them on all three time-bank maps.",
+      "show": ["shock_win_pct", "titans_win_pct"],
+      "evidence": "python/analyze.py"
+    }
+  ],
+  "sql": [
+    {
+      "title": "01 · Load and roll rounds up to 2019 maps",
+      "file": "sql/01_clean.sql",
+      "summary": "Filters 3,567 rounds from 2019, tags GOATS vs. 2-2-2 Role Lock, flags draws, and rolls up to 1,369 maps with winner/loser Attack time banks."
+    },
+    {
+      "title": "02 · Explore rivalry, time bank, and Role Lock",
+      "file": "sql/02_explore.sql",
+      "summary": "Computes Shock vs. Titans stage win rates, all 5 head-to-head series, the 89.2% time-bank win rate, and the Role Lock shift."
+    },
+    {
+      "title": "03 · Export clean CSVs for Python, site, and Tableau",
+      "file": "sql/03_export.sql",
+      "summary": "Exports maps_2019.csv and rivalry_stages.csv in chronological stage order."
+    }
+  ],
+  "python": [
+    {
+      "title": "Time-bank model, Role Lock t-test, and playoff streak",
+      "file": "python/analyze.py",
+      "summary": "Runs exact binomial + 95% Wilson CI, time-bank logistic regression, Welch t-test on Role Lock, exports timebank_buckets.csv, and verifies Shock's 20-0 streak."
+    }
+  ],
+  "dashboards": {
+    "tableau": {
+      "url": "https://public.tableau.com/views/2019OWLShockvs_TitansTimeBank/2019OWLShockvs_TitansTimeBank",
+      "mobileImage": "img/tableau-mobile.png",
+      "alt": "Interactive Tableau Public dashboard comparing San Francisco Shock vs. Vancouver Titans decisive map win rates across 2019 stages and map win rate by Attack time-bank margin."
+    },
+    "powerbi": null
+  },
+  "findingsTitle": "What separated Shock from the rest of 2019",
+  "findings": [
+    {
+      "text": "After dropping Round 1 to Atlanta Reign, Shock went 23-4 (85.2%) across the 2019 Post-Season and closed on 20 straight map wins, ending in a 4-0 Grand Finals sweep over Vancouver (Lijiang 2-0, Eichenwalde 4-3, Anubis 4-3, Gibraltar 3-2).",
+      "evidence": "python/analyze.py",
+      "figure": "20-0",
+      "label": "closing playoff streak"
+    },
+    {
+      "text": "Across 780 decisive 2019 maps where one team banked more Attack time than their opponent, the team with the time-bank edge won 696 times (89.2%, 95% Wilson CI 86.9% to 91.2%, p < 0.0001). In a logistic model, a +60s edge translates to a 76.4% predicted win rate, and +120s reaches 91.3%.",
+      "evidence": "python/analyze.py",
+      "figure": "89.2%",
+      "label": "higher time bank won"
+    },
+    {
+      "text": "Win rates climb cleanly by time-bank margin: Behind >2m (5.1%), Behind 1-2m (12.3%), Behind <1m (21.1%), Ahead <1m (77.2%), Ahead 1-2m (89.7%), and Ahead >2m (94.9%). Shock out-banked Vancouver on all three time-bank maps in the Grand Finals (169.6s vs 167.9s on Eichenwalde, 132.6s vs 94.1s on Anubis, and 112.3s vs 0.0s on Gibraltar).",
+      "evidence": "python/analyze.py",
+      "figure": "94.9%",
+      "label": "win rate ahead >2m"
+    },
+    {
+      "text": "When 2-2-2 Role Lock replaced GOATS in Stage 4, league-wide winner time bank dropped from 94.2s to 79.7s (Welch t = 2.51, p = 0.012), while draw rates stayed flat (2.4% vs 2.3%). Vancouver's win rate fell from 80.0% in Stage 1 to 61.3% in Stage 4 and 52.2% in Playoffs (55.9-63.2s avg time bank), while Shock held 80.0% and 85.2% (85.2-93.0s).",
+      "evidence": "python/analyze.py",
+      "figure": "p = 0.012",
+      "label": "Role Lock time drop"
+    }
+  ],
+  "nextSteps": [
+    "Join Blizzard's 2019 player-hero stat files (phs_2019_playoffs) to quantify how fast Shock's tank and DPS rotations adapted to Sigma/Doomfist compared to Vancouver.",
+    "Compare Shock's 2019 lower-bracket run against their 2020 back-to-back championship run using the 2020 rows already in match_map_stats.csv."
+  ],
+  "caveats": [
+    "Control maps (like Lijiang Tower) have no Attack time bank, so the 780-map time-bank analysis covers Escort, Hybrid, and Assault maps only.",
+    "Time bank is partly an outcome of team strength (faster attacks happen when a team is already winning fights), so the 89.2% rate measures in-map tempo dominance rather than a pre-match forecast.",
+    "This dataset covers map and round outcomes rather than hero-level ultimate economy (such as Sigma/Orisa Double Shield fight win rates in the 2019 Playoffs)."
+  ]
+}

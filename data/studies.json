@@ -46,5 +46,13 @@
       "value": "47.2%",
       "caption": "win rate on teams' own map picks"
     }
+  },
+  {
+    "slug": "online-retail-ii",
+    "status": "coming-soon",
+    "number": 5,
+    "title": "Do repeat buyers or one-off orders drive e-commerce revenue?",
+    "role": "Retail & Power BI",
+    "headline": ""
   }
 ]

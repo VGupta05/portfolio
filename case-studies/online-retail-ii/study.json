@@ -1,0 +1,36 @@
+{
+  "slug": "online-retail-ii",
+  "status": "coming-soon",
+  "number": 5,
+  "title": "Do repeat buyers or one-off orders drive e-commerce revenue?",
+  "role": "Retail & Power BI",
+  "question": "Using ~1M real UK e-commerce transactions from the UCI Online Retail II dataset (2009-2011), I'm measuring how much revenue comes from repeat buyers vs. one-off shoppers, how badly order cancellations cut into gross sales, and building a Power BI executive report.",
+  "headline": "",
+  "data": {
+    "name": "UCI Online Retail II (UK e-commerce transactions, 2009-2011)",
+    "url": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+    "license": "CC BY 4.0",
+    "credit": "Chen, D. (2019). Online Retail II [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D.",
+    "notes": [
+      "~1.06M invoice line items across two years of UK-based non-store online retail transactions (Dec 2009 to Dec 2011).",
+      "Includes invoice numbers, SKU codes, quantities, unit prices, customer IDs, countries, and 'C'-prefixed cancellation records."
+    ],
+    "sources": [
+      {
+        "name": "Online Retail II",
+        "id": "UCI Machine Learning Repository · CC BY 4.0",
+        "url": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+        "description": "Two years of real UK online retail transactions including wholesale and retail orders, timestamps, and cancellations."
+      }
+    ]
+  },
+  "sql": [],
+  "python": [],
+  "dashboards": {
+    "tableau": null,
+    "powerbi": null
+  },
+  "findings": [],
+  "nextSteps": [],
+  "caveats": []
+}

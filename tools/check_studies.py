@@ -61,9 +61,10 @@ def main():
                 errors.append(f"{rel}/index.html: <title> must end with \" · Vardaan Gupta\" and be 60 characters or fewer")
 
         card = cards.get(folder.name)
-        if not card:
+        is_hidden_noindex = stub.exists() and 'name="robots" content="noindex"' in stub.read_text(encoding="utf-8")
+        if not card and not is_hidden_noindex:
             errors.append(f"data/studies.json: no entry for {folder.name}")
-        else:
+        elif card:
             for k in CARD_FIELDS:
                 if card.get(k) != d.get(k):
                     errors.append(f"data/studies.json {folder.name}.{k}: {card.get(k)!r} != study.json {d.get(k)!r}")
