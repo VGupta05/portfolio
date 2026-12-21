@@ -79,7 +79,15 @@ def main():
             paths.append(dash["tableau"]["mobileImage"])
             external.add(dash["tableau"]["url"])
         if dash.get("powerbi"):
-            paths += dash["powerbi"]["screenshots"] + [dash["powerbi"]["file"]]
+            pb = dash["powerbi"]
+            if pb.get("url"):
+                external.add(pb["url"])
+            if pb.get("mobileImage"):
+                paths.append(pb["mobileImage"])
+            if pb.get("screenshots"):
+                paths += pb["screenshots"]
+            if pb.get("file"):
+                paths.append(pb["file"])
         if d.get("data", {}).get("url"):
             external.add(d["data"]["url"])
         for p in paths:

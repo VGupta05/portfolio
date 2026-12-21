@@ -493,6 +493,28 @@
     var p = el("p", { "class": "fine" }); p.appendChild(link(t.url, "Open the full dashboard on Tableau Public", true)); s.appendChild(p);
   }
   function powerbi(s, pb) {
+    if (pb.url) {
+      var desktop = el("div", { "class": "dashboard-desktop" }), frame = el("div", { "class": "frame" });
+      desktop.appendChild(frame);
+      function embed() {
+        if (!wide.matches || frame.firstChild) return;
+        frame.appendChild(el("iframe", { src: pb.url, title: pb.alt, loading: "lazy", allowfullscreen: "true" }));
+      }
+      embed();
+      if (wide.addEventListener) wide.addEventListener("change", embed);
+      s.appendChild(desktop);
+      var mobile = el("div", { "class": "dashboard-mobile" }), mf = el("div", { "class": "frame" });
+      mf.appendChild(el("img", { src: base + pb.mobileImage, alt: pb.alt, loading: "lazy" }));
+      mobile.appendChild(mf); s.appendChild(mobile);
+      var p = el("p", { "class": "fine" });
+      p.appendChild(link(pb.url, "Open the full dashboard in Power BI", true));
+      if (pb.file) {
+        p.appendChild(document.createTextNode(" · "));
+        p.appendChild(link(repo + pb.file, "Download .pbix on GitHub", true));
+      }
+      s.appendChild(p);
+      return;
+    }
     s.appendChild(el("h3", null, "Power BI"));
     var shots = el("div", { "class": "shots" });
     pb.screenshots.forEach(function (src, i) {

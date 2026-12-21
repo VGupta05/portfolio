@@ -212,6 +212,33 @@
             {
               "type": "object",
               "required": [
+                "url",
+                "mobileImage",
+                "alt"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "Public Power BI Publish-to-web URL."
+                },
+                "mobileImage": {
+                  "type": "string",
+                  "description": "Static image shown under 768 px, path inside the study folder."
+                },
+                "file": {
+                  "type": "string",
+                  "description": "Optional path to the .pbix file."
+                },
+                "alt": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
                 "screenshots",
                 "file",
                 "alt"

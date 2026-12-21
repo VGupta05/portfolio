@@ -95,7 +95,13 @@ def main():
         if dash.get("tableau"):
             paths.append(dash["tableau"]["mobileImage"])
         if dash.get("powerbi"):
-            paths += dash["powerbi"]["screenshots"] + [dash["powerbi"]["file"]]
+            pb = dash["powerbi"]
+            if pb.get("mobileImage"):
+                paths.append(pb["mobileImage"])
+            if pb.get("screenshots"):
+                paths += pb["screenshots"]
+            if pb.get("file"):
+                paths.append(pb["file"])
         for p in paths:
             if not (folder / p).exists():
                 errors.append(f"{rel}: {p} does not exist")

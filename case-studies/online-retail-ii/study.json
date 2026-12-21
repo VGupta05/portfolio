@@ -1,36 +1,190 @@
 {
   "slug": "online-retail-ii",
-  "status": "coming-soon",
-  "number": 5,
+  "status": "live",
+  "number": 3,
   "title": "Do repeat buyers or one-off orders drive e-commerce revenue?",
   "role": "Retail & Power BI",
-  "question": "Using ~1M real UK e-commerce transactions from the UCI Online Retail II dataset (2009-2011), I'm measuring how much revenue comes from repeat buyers vs. one-off shoppers, how badly order cancellations cut into gross sales, and building a Power BI executive report.",
-  "headline": "",
+  "question": "Using ~1.06M real UK e-commerce transactions from the UCI Online Retail II dataset (2009 to 2011), I measured how much net revenue comes from repeat buyers vs. one-off shoppers, how concentrated the customer base is, and how badly cancellations cut into gross sales.",
+  "headline": "Power buyers (5+ orders, 36.6% of identified customers) generated 84.8% of net revenue (£13.92M), returning buyers averaged 90.5% of Year-2 monthly sales, and just two reversed wholesale orders caused 34.1% of all cancellation dollars.",
+  "tag": {
+    "value": "84.8%",
+    "caption": "revenue from 5+ order buyers"
+  },
+  "figures": [
+    {
+      "value": "84.8%",
+      "label": "net revenue from power buyers (36.6% of accounts)",
+      "evidence": "sql/02_explore.sql"
+    },
+    {
+      "value": "90.5%",
+      "label": "avg Year-2 monthly sales from returning buyers",
+      "evidence": "python/analyze.py"
+    },
+    {
+      "value": "63.1%",
+      "label": "net revenue held by the top 10% of customers",
+      "evidence": "sql/02_explore.sql"
+    }
+  ],
   "data": {
-    "name": "UCI Online Retail II (UK e-commerce transactions, 2009-2011)",
+    "name": "UCI Online Retail II (UK e-commerce transactions, 2009 to 2011)",
     "url": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
     "license": "CC BY 4.0",
     "credit": "Chen, D. (2019). Online Retail II [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D.",
     "notes": [
-      "~1.06M invoice line items across two years of UK-based non-store online retail transactions (Dec 2009 to Dec 2011).",
-      "Includes invoice numbers, SKU codes, quantities, unit prices, customer IDs, countries, and 'C'-prefixed cancellation records."
+      "1,067,371 raw invoice line items across two Excel sheets (Year 2009-2010 and Year 2010-2011) covering Dec 1, 2009 to Dec 9, 2011.",
+      "Dropping the Dec 1 to Dec 9, 2010 overlap between the two sheets removed 22,523 duplicate rows; excluding non-product accounting codes and zero/negative prices left 1,033,122 clean product lines (£19.70M gross, -£719.7K cancellations, £18.98M net).",
+      "Identified customers (5,852 unique buyers) accounted for £16.41M (86.5%) of net product sales; guest checkouts without a Customer ID accounted for £2.57M (13.5%).",
+      "Monthly trends cover the 24 complete months from Dec 2009 through Nov 2011 (Dec 2011 is partial through Dec 9 and excluded from monthly comparisons)."
     ],
     "sources": [
       {
         "name": "Online Retail II",
         "id": "UCI Machine Learning Repository · CC BY 4.0",
         "url": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
-        "description": "Two years of real UK online retail transactions including wholesale and retail orders, timestamps, and cancellations."
+        "description": "Two years of real UK-based non-store online retail transactions including wholesale and gift-shop orders, timestamps, Customer IDs, and C-prefixed cancellation records."
       }
     ]
   },
-  "sql": [],
-  "python": [],
+  "cleaning": [
+    "Combined both Excel sheets (Year 2009-2010 and Year 2010-2011) into a single raw table in DuckDB and stripped the Dec 1 to Dec 9, 2010 date overlap from the first sheet (removing 22,523 duplicate rows).",
+    "Filtered out explicit non-product accounting and fee codes (POST, DOT, M, D, B, C2, S, CRUK, AMAZONFEE, BANK CHARGES, ADJUST, ADJUST2, TEST001, TEST002, PADS) rather than using a coarse regex, keeping real 2-letter-suffix SKUs like 15056BL.",
+    "Flagged C-prefixed invoices as cancellations, removed bad-debt adjustments (A-prefixed invoices) and zero/negative unit prices, and kept 1,033,122 clean product lines.",
+    "Normalized Customer IDs (stripping trailing '.0' from numeric Excel exports and converting blanks to NULL) and separated identified accounts (86.5% of net sales) from guest checkouts (13.5%)."
+  ],
+  "chart": {
+    "file": "data/monthly_revenue.csv",
+    "caption": "Monthly identified net product revenue (£ GBP), Dec 2009 to Nov 2011: returning buyers vs. first-time buyers.",
+    "alt": "Line chart comparing monthly net product revenue from returning buyers versus new first-time buyers across 24 full months from December 2009 to November 2011.",
+    "series": [
+      {
+        "key": "returning_buyer_gbp",
+        "label": "Returning buyers",
+        "color": "accent"
+      },
+      {
+        "key": "new_buyer_gbp",
+        "label": "New buyers",
+        "color": "muted"
+      }
+    ]
+  },
+  "story": [
+    {
+      "ask": "How fast did returning buyers take over monthly revenue?",
+      "answer": "Within one month of the dataset starting, returning buyers already drove 70.3% of identified sales (Jan 2010). By mid-2010, returning buyers were carrying 80% to 90% of every month while first-time buyer revenue settled around £40K to £95K.",
+      "show": [
+        "returning_buyer_gbp",
+        "new_buyer_gbp"
+      ],
+      "evidence": "sql/02_explore.sql"
+    },
+    {
+      "ask": "Who actually drives Q4 holiday spikes?",
+      "answer": "Existing accounts, not holiday bargain hunters. Sep through Nov averaged £984K/month vs. £560K/month in Jan through Aug (a 1.76x seasonal lift), and during both £1.12M November peaks, returning buyers generated 86.6% (Nov 2010) and 92.9% (Nov 2011) of revenue.",
+      "show": [
+        "returning_buyer_gbp",
+        "new_buyer_gbp"
+      ],
+      "focus": "returning_buyer_gbp",
+      "shade": {
+        "from": 21,
+        "to": 23
+      },
+      "evidence": "python/analyze.py"
+    },
+    {
+      "ask": "How uneven is the customer base underneath?",
+      "answer": "Extremely top-heavy. Across 5,852 identified buyers, Power buyers (5+ orders, 36.6% of accounts) drove £13.92M (84.8% of net revenue) with a higher median order value (£307 vs. £227 for one-off buyers, Mann-Whitney p < 1e-44). One-off shoppers (27.6% of accounts) made up just 3.3% of revenue.",
+      "show": [
+        "returning_buyer_gbp",
+        "new_buyer_gbp"
+      ],
+      "focus": "returning_buyer_gbp",
+      "evidence": "sql/02_explore.sql"
+    },
+    {
+      "ask": "Do cancellations hurt evenly, or is there a hidden trap?",
+      "answer": "Overall cancellations cut 3.65% off gross sales (-£719.7K), and Repeat buyers looked like they had a 14.4% cancel rate. Digging into the invoice log showed just two reversed wholesale orders (C581484 for -£168.5K and C541433 for -£77.2K) caused 34.1% of all cancellation dollars. Without those two orders, the underlying store cancel rate sits around 2.4%.",
+      "show": [
+        "returning_buyer_gbp",
+        "new_buyer_gbp"
+      ],
+      "shade": {
+        "from": 13,
+        "to": 14
+      },
+      "evidence": "python/analyze.py"
+    }
+  ],
+  "findingsTitle": "Four things the transaction log shows",
+  "findings": [
+    {
+      "figure": "84.8%",
+      "label": "from 5+ order buyers",
+      "text": "Power buyers (2,141 accounts, 36.6% of identified customers) generated £13.92M of £16.41M identified net revenue, averaging £477 per order (median £307 vs. £227 for one-off buyers, p < 1e-44). One-off buyers (1,618 accounts, 27.6%) brought in just £545K (3.3%).",
+      "evidence": "sql/02_explore.sql"
+    },
+    {
+      "figure": "63.1%",
+      "label": "top 10% concentration",
+      "text": "Among 5,832 net-positive accounts, the top 1% (~58 buyers) drove 31.0% of net revenue, the top 5% drove 51.0%, and the top 10% drove 63.1% (Gini = 0.735). Losing a small handful of wholesale accounts would wipe out a third of sales.",
+      "evidence": "python/analyze.py"
+    },
+    {
+      "figure": "90.5%",
+      "label": "Year-2 returning share",
+      "text": "Across Jan to Nov 2011, returning buyers averaged 90.5% of monthly net sales (ranging from 87.0% to 92.9%). Average cohort retention stabilized near 18.5% to 22.0% across months 1 through 12, with clear November restock spikes across cohorts.",
+      "evidence": "python/analyze.py"
+    },
+    {
+      "figure": "34.1%",
+      "label": "from 2 cancelled orders",
+      "text": "Headline product cancellations totaled £719.7K (3.65% of £19.70M gross sales), but just two reversed bulk wholesale orders (C581484 and C541433, totaling £245.7K) accounted for over a third of all cancelled dollars. Excluding them drops the underlying rate to ~2.4%.",
+      "evidence": "sql/02_explore.sql"
+    }
+  ],
+  "sql": [
+    {
+      "title": "01_clean.sql",
+      "file": "sql/01_clean.sql",
+      "summary": "Loads 1.06M rows, drops the Dec 1-9, 2010 sheet overlap (22,523 dupes), flags cancellations, and strips non-product accounting codes."
+    },
+    {
+      "title": "02_explore.sql",
+      "file": "sql/02_explore.sql",
+      "summary": "Computes gross vs. net cancellation drag, guest vs. identified split, buyer segments, Pareto concentration, and monthly returning share."
+    },
+    {
+      "title": "03_export.sql",
+      "file": "sql/03_export.sql",
+      "summary": "Exports monthly_revenue.csv, customers.csv, and cohort_retention.csv for Python cross-checks, Power BI, and the page chart."
+    }
+  ],
+  "python": [
+    {
+      "title": "analyze.py",
+      "file": "python/analyze.py",
+      "summary": "Cross-checks segment shares, runs Mann-Whitney U on Power vs. One-off AOV, computes Gini concentration, Q4 lift, and cohort retention averages."
+    }
+  ],
   "dashboards": {
     "tableau": null,
-    "powerbi": null
+    "powerbi": {
+      "url": "https://app.powerbi.com/view?r=eyJrIjoiZjAxMjAwM2QtMjIwOS00NGJiLTgwN2QtZDc3YTY1MjAxNTNmIiwidCI6ImY2YjZkZDViLWYwMmYtNDQxYS05OWEwLTE2MmFjNTA2MGJkMiIsImMiOjZ9",
+      "mobileImage": "img/powerbi-mobile.jpg",
+      "alt": "Interactive Power BI dashboard showing £16.41M identified net revenue, 84.8% power buyer share, 90.5% Year-2 returning share, monthly new vs. returning revenue, segment breakdown, and cohort retention heatmap."
+    }
   },
-  "findings": [],
-  "nextSteps": [],
-  "caveats": []
+  "nextSteps": [
+    "Split B2B wholesale accounts from B2C gift shoppers using order quantity and basket size distributions, then track churn risk separately for the top 50 accounts.",
+    "Pair invoice timestamps with SKU-level unit costs (if available internally) to see whether high-frequency wholesale discounts erode net contribution margin."
+  ],
+  "caveats": [
+    "Left-censoring at Dec 2009: customers who first appear in Dec 2009 or early 2010 may have been existing shoppers prior to the dataset window, which makes early-2010 'new buyer' revenue look artificially high.",
+    "13.5% of net product revenue (£2.57M) has no Customer ID (guest checkouts or unmapped POS orders) and is excluded from customer-level segmentation and cohort retention.",
+    "The dataset is from a single UK giftware retailer (2009 to 2011) with a heavy wholesale mix, so exact concentration numbers will not generalize directly to pure B2C retail.",
+    "Cancellation invoices (C-prefixed) are netted in the month the credit note was issued rather than matched back to the original order invoice date."
+  ]
 }

@@ -24,9 +24,21 @@
     }
   },
   {
-    "slug": "game-seasons",
+    "slug": "online-retail-ii",
     "status": "live",
     "number": 3,
+    "title": "Do repeat buyers or one-off orders drive e-commerce revenue?",
+    "role": "Retail & Power BI",
+    "headline": "Power buyers (5+ orders, 36.6% of identified customers) generated 84.8% of net revenue (£13.92M), returning buyers averaged 90.5% of Year-2 monthly sales, and just two reversed wholesale orders caused 34.1% of all cancellation dollars.",
+    "tag": {
+      "value": "84.8%",
+      "caption": "revenue from 5+ order buyers"
+    }
+  },
+  {
+    "slug": "game-seasons",
+    "status": "live",
+    "number": 4,
     "title": "Do new seasons bring players back, and for how long?",
     "role": "Product analytics",
     "headline": "GTA V's Diamond Casino & Resort drove the biggest launch spike (+78%), but CS:GO's Free-to-Play drop was the stickiest (+24% above baseline at day 60).",
@@ -38,7 +50,7 @@
   {
     "slug": "vct-2025",
     "status": "live",
-    "number": 4,
+    "number": 5,
     "title": "What actually wins maps at Valorant Champions 2025?",
     "role": "Sports analytics",
     "headline": "Picking your own map was a coin flip (47.2%), pistols doubled overall win rate but vanished in close maps (50/50), and mid-round conversion plus your weakest player's KAST floor beat opening duels and pre-tournament seeding.",
@@ -46,13 +58,5 @@
       "value": "47.2%",
       "caption": "win rate on teams' own map picks"
     }
-  },
-  {
-    "slug": "online-retail-ii",
-    "status": "coming-soon",
-    "number": 5,
-    "title": "Do repeat buyers or one-off orders drive e-commerce revenue?",
-    "role": "Retail & Power BI",
-    "headline": ""
   }
 ]
