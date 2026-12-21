@@ -96,7 +96,7 @@
     },
     {
       "ask": "How uneven is the customer base underneath?",
-      "answer": "The gap between buyer tiers is huge. Across 5,852 identified buyers, Power buyers (5+ orders, 36.6% of accounts) brought in £13.92M (84.8% of net revenue) with a higher median order value (£307 vs. £227 for one-off buyers, Mann-Whitney p < 1e-44). One-off shoppers (27.6% of accounts) made up just 3.3%.",
+      "answer": "The gap between buyer tiers is huge. Across 5,852 identified buyers, Power buyers (5+ orders, 36.6% of accounts) brought in £13.92M (84.8% of net revenue) with a much higher median order value (£307 vs. £227 for one-off buyers, statistically real with p < 0.0001). One-off shoppers (27.6% of accounts) made up just 3.3%.",
       "show": [
         "returning_buyer_gbp",
         "new_buyer_gbp"
@@ -123,13 +123,13 @@
     {
       "figure": "84.8%",
       "label": "from 5+ order buyers",
-      "text": "Power buyers (2,141 accounts, 36.6% of identified customers) generated £13.92M of £16.41M identified net revenue, averaging £477 per order (median £307 vs. £227 for one-off buyers, p < 1e-44). One-off buyers (1,618 accounts, 27.6%) brought in just £545K (3.3%).",
+      "text": "Power buyers (2,141 accounts, 36.6% of identified customers) generated £13.92M of £16.41M identified net revenue, averaging £477 per order (median £307 vs. £227 for one-off buyers, p < 0.0001 — virtually zero odds of happening by luck). One-off buyers (1,618 accounts, 27.6%) brought in just £545K (3.3%).",
       "evidence": "sql/02_explore.sql"
     },
     {
       "figure": "63.1%",
       "label": "top 10% concentration",
-      "text": "Among 5,832 net-positive accounts, the top 1% (~58 buyers) drove 31.0% of net revenue, the top 5% drove 51.0%, and the top 10% drove 63.1% (Gini = 0.735). Losing a small handful of wholesale accounts would wipe out a third of sales.",
+      "text": "Among 5,832 net-positive accounts, the top 1% (~58 buyers) drove 31.0% of net revenue, the top 5% drove 51.0%, and the top 10% drove 63.1% (Gini = 0.735 on a 0-to-1 inequality scale). Losing a small handful of wholesale accounts would wipe out a third of sales.",
       "evidence": "python/analyze.py"
     },
     {
@@ -185,6 +185,6 @@
     "Left-censoring at Dec 2009: customers who first appear in Dec 2009 or early 2010 may have been existing shoppers prior to the dataset window, which makes early-2010 'new buyer' revenue look artificially high.",
     "13.5% of net product revenue (£2.57M) has no Customer ID (guest checkouts or unmapped POS orders) and is excluded from customer-level segmentation and cohort retention.",
     "The dataset is from a single UK giftware retailer (2009 to 2011) with a heavy wholesale mix, so exact concentration numbers will not generalize directly to pure B2C retail.",
-    "Cancellation invoices (C-prefixed) are netted in the month the credit note was issued rather than matched back to the original order invoice date."
+    "Cancellation invoices (C-prefixed) have no reason code in the dataset, so you can't tell buyer returns from seller voids, though both giant reversals happened 12 minutes after the original order (consistent with mistyped bulk orders). Credit notes are netted in the month issued rather than matched back to the original invoice date."
   ]
 }

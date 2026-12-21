@@ -195,7 +195,7 @@
       "label": "Diamond Heist day 60"
     },
     {
-      "text": "In a placebo test against pre-March 2020 non-update weeks, only 7 of 13 launches beat the 95th percentile of normal swings (p < 0.05). GTA V swings so widely on its own (+44.1% at the 95th percentile) that only Diamond Casino & Resort (+64.1%, 98th percentile) stood out as clearly unusual, whereas both CS:GO updates and 4 of 6 Rocket Passes cleared the bar.",
+      "text": "In a placebo test against pre-March 2020 non-update weeks, only 7 of 13 launches beat the top 5% of normal swings (p < 0.05, meaning under a 5% chance of being normal week-to-week noise). GTA V swings so widely on its own (+44.1% at the 95th percentile) that only Diamond Casino & Resort (+64.1%, 98th percentile) stood out as clearly unusual, whereas both CS:GO updates and 4 of 6 Rocket Passes cleared the bar.",
       "evidence": "python/placebo_check.py",
       "figure": "7 / 13",
       "label": "beat normal 95th pct"

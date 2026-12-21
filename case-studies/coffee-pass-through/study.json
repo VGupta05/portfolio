@@ -195,7 +195,7 @@
       "label": "pandas check"
     },
     {
-      "text": "The hike-vs-drop gap is not random noise. A Welch two-sample t-test on the 2-month lag shows a real gap (t = 3.98, p < 0.0001). Per 1% bean move, retail reacts about 3x stronger going up (+0.187%) than going down (-0.062%).",
+      "text": "The hike-vs-drop gap is not random noise (less than a 0.01% chance of happening by luck, Welch t = 3.98, p < 0.0001). Per 1% bean move, retail reacts about 3x stronger going up (+0.187%) than going down (-0.062%).",
       "evidence": "python/deep_check.py",
       "figure": "3x",
       "label": "stronger going up"

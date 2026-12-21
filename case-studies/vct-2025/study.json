@@ -91,7 +91,7 @@
     },
     {
       "ask": "Did picking your own map actually give teams an edge?",
-      "answer": "No. Across all 72 non-decider picks, picking teams won only 34 times (47.2%, 95% Wilson CI 36.1% to 58.6%, p = 0.724). Even higher-seeded teams went just 13 for 32 (40.6%) on their own map picks.",
+      "answer": "No. Across all 72 non-decider picks, picking teams won only 34 times (47.2%, indistinguishable from a 50/50 coin flip, p = 0.724). Even higher-seeded teams went just 13 for 32 (40.6%) on their own map picks.",
       "show": ["attack_pct", "defense_pct", "pick_win_pct"],
       "focus": "pick_win_pct",
       "evidence": "python/deep_check.py"
@@ -150,13 +150,13 @@
   "findingsTitle": "What the coaching memo actually shows",
   "findings": [
     {
-      "text": "Picking your own map did not beat a coin flip at Champions Paris: teams won 34 of 72 picked maps (47.2%, 95% Wilson CI 36.1% to 58.6%, p = 0.724). Higher-seeded teams picking their own map went just 13 of 32 (40.6%), while picks held best on the newest map, Corrode (8 of 12, 66.7%).",
+      "text": "Picking your own map did not beat a coin flip at Champions Paris: teams won 34 of 72 picked maps (47.2%, indistinguishable from 50/50, 95% CI 36.1% to 58.6%, p = 0.724). Higher-seeded teams picking their own map went just 13 of 32 (40.6%), while picks held best on the newest map, Corrode (8 of 12, 66.7%).",
       "evidence": "python/deep_check.py",
       "figure": "47.2%",
       "label": "own map-pick win rate"
     },
     {
-      "text": "Winning both pistols doubled overall map win rate from 33.3% (0 pistols) to 50.0% (1 pistol) to 66.7% (2 pistols, chi-square = 8.00, p = 0.018). But on close maps decided by 4 rounds or fewer (n = 72 team-maps), pistol advantage vanished completely: 50.0% / 50.0% / 50.0%. Pistols create snowballs, not close-map wins.",
+      "text": "Winning both pistols doubled overall map win rate from 33.3% (0 pistols) to 50.0% (1 pistol) to 66.7% (2 pistols, a real pattern with ~1.8% odds of random luck, p = 0.018). But on close maps decided by 4 rounds or fewer (n = 72 team-maps), pistol advantage vanished completely: 50.0% / 50.0% / 50.0%. Pistols decide blowouts, while close maps reset to even.",
       "evidence": "python/deep_check.py",
       "figure": "66.7%",
       "label": "map win rate with 2 pistols"
@@ -174,10 +174,10 @@
       "label": "first kills minus first deaths"
     },
     {
-      "text": "When we ran a 1,000-shuffle significance test across all stats at once, only four stayed statistically significant (p < 0.05): clutches (p = 0.001), team damage/ADR (p = 0.002), multi-kills (p = 0.001), and your weakest player's KAST floor (p = 0.038). Opening duels (p = 0.382) and pre-tournament seeding (p = 0.143) did not.",
+      "text": "When we ran a 1,000-shuffle significance test across all stats at once, only four beat random chance (under 5% odds of luck, p < 0.05): clutches (p = 0.001), team damage/ADR (p = 0.002), multi-kills (p = 0.001), and your weakest player's KAST floor (p = 0.038). Opening duels (p = 0.382) and pre-tournament seeding (p = 0.143) did not.",
       "evidence": "python/deep_check.py",
       "figure": "4 of 10",
-      "label": "stats cleared p < 0.05"
+      "label": "stats beat random chance"
     }
   ],
   "nextSteps": [
