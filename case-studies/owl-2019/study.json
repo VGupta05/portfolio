@@ -81,7 +81,7 @@
     },
     {
       "ask": "When did Shock flip the rivalry?",
-      "answer": "Stage 2. Shock posted a 100.0% regular-season map win rate (the Golden Stage) while banking 141.1 seconds of Attack time per map, then beat Vancouver 4-2 in the Stage 2 Finals.",
+      "answer": "Stage 2. Shock posted a 100.0% regular-season map win rate (the Golden Stage) while banking an average of 141.1 seconds of Attack time per map, then beat Vancouver 4-2 in the Stage 2 Finals.",
       "show": ["shock_win_pct", "titans_win_pct"],
       "focus": "shock_win_pct",
       "shade": { "from": 2, "to": 3 },
@@ -89,7 +89,7 @@
     },
     {
       "ask": "What happened when 2-2-2 Role Lock killed GOATS in Stage 4?",
-      "answer": "League-wide winner time bank dropped from 94.2s to 79.7s (Welch t = 2.51, p = 0.012). Vancouver slid to 61.3% in Stage 4 and 52.2% in Playoffs (55.9-63.2s avg time bank), while Shock stayed at 80.0% and 85.2% (85.2-93.0s).",
+      "answer": "Across the whole league, winning teams finished Attack with 14.5 seconds less leftover clock on average (dropping from 94.2s to 79.7s, p = 0.012 — only about a 1.2% chance of random luck). Vancouver slid to 61.3% in Stage 4 and 52.2% in Playoffs (55.9 to 63.2s avg time bank), while Shock held 80.0% in Stage 4 and 85.2% in Playoffs (85.2 to 93.0s).",
       "show": ["shock_win_pct", "titans_win_pct"],
       "focus": "shock_win_pct",
       "shade": { "from": 6, "to": 7 },
@@ -149,16 +149,16 @@
       "label": "faster Attack won"
     },
     {
-      "text": "Win rates climb cleanly by time-bank margin: Behind >2m (5.1%), Behind 1-2m (12.3%), Behind <1m (21.1%), Ahead <1m (77.2%), Ahead 1-2m (89.7%), and Ahead >2m (94.9%). Shock out-banked Vancouver on all three time-bank maps in the Grand Finals (169.6s vs 167.9s on Eichenwalde, 132.6s vs 94.1s on Anubis, and 112.3s vs 0.0s on Gibraltar).",
+      "text": "Win rates climb cleanly with how much more Attack time a team finishes with compared to their opponent: trailing by 2+ min (5.1%), trailing by 1 to 2 min (12.3%), trailing by under 1 min (21.1%), ahead by under 1 min (77.2%), ahead by 1 to 2 min (89.7%), and ahead by 2+ min (94.9%). Shock finished with more leftover time than Vancouver on all three time-bank maps in the Grand Finals (169.6s vs 167.9s on Eichenwalde, 132.6s vs 94.1s on Anubis, and 112.3s vs 0.0s on Gibraltar).",
       "evidence": "python/analyze.py",
       "figure": "94.9%",
-      "label": "win rate ahead >2m"
+      "label": "win rate ahead 2+ min"
     },
     {
-      "text": "When 2-2-2 Role Lock replaced GOATS in Stage 4, league-wide winner time bank dropped from 94.2s to 79.7s (Welch t = 2.51, p = 0.012), while draw rates stayed flat (2.4% vs 2.3%). Vancouver's win rate fell from 80.0% in Stage 1 to 61.3% in Stage 4 and 52.2% in Playoffs (55.9-63.2s avg time bank), while Shock held 80.0% and 85.2% (85.2-93.0s).",
+      "text": "When 2-2-2 Role Lock replaced GOATS in Stage 4, winning teams across the league finished Attack with 14.5 seconds less leftover clock on average (94.2s down to 79.7s, Welch t = 2.51, p = 0.012 — a real shift with ~1.2% odds of happening by chance), while draw rates stayed flat (2.4% vs 2.3%). Vancouver's win rate fell from 80.0% in Stage 1 to 61.3% in Stage 4 and 52.2% in Playoffs (55.9 to 63.2s avg), while Shock held 80.0% in Stage 4 and 85.2% in Playoffs (85.2 to 93.0s).",
       "evidence": "python/analyze.py",
-      "figure": "p = 0.012",
-      "label": "Role Lock time drop"
+      "figure": "-14.5s",
+      "label": "less time banked after 2-2-2"
     }
   ],
   "nextSteps": [
