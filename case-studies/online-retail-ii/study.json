@@ -7,8 +7,8 @@
   "question": "Using ~1.06M real UK e-commerce transactions from the UCI Online Retail II dataset (2009 to 2011), I measured how much net revenue comes from repeat buyers vs. one-off shoppers, how concentrated the customer base is, and how badly cancellations cut into gross sales.",
   "headline": "Power buyers (5+ orders, 36.6% of identified customers) generated 84.8% of net revenue (£13.92M), returning buyers averaged 90.5% of Year-2 monthly sales, and just two reversed wholesale orders caused 34.1% of all cancellation dollars.",
   "tag": {
-    "value": "84.8%",
-    "caption": "revenue from 5+ order buyers"
+    "value": "96.7%",
+    "caption": "of revenue from repeat buyers"
   },
   "figures": [
     {
@@ -82,7 +82,7 @@
     },
     {
       "ask": "Who actually drives Q4 holiday spikes?",
-      "answer": "Existing accounts, not holiday bargain hunters. Sep through Nov averaged £984K/month vs. £560K/month in Jan through Aug (a 1.76x seasonal lift), and during both £1.12M November peaks, returning buyers generated 86.6% (Nov 2010) and 92.9% (Nov 2011) of revenue.",
+      "answer": "The Q4 spike comes almost entirely from existing accounts restocking. Sep through Nov averaged £984K/month compared to £560K/month in Jan through Aug (1.76x), and during both £1.12M November peaks, returning buyers made up 86.6% (Nov 2010) and 92.9% (Nov 2011) of total sales.",
       "show": [
         "returning_buyer_gbp",
         "new_buyer_gbp"
@@ -96,7 +96,7 @@
     },
     {
       "ask": "How uneven is the customer base underneath?",
-      "answer": "Extremely top-heavy. Across 5,852 identified buyers, Power buyers (5+ orders, 36.6% of accounts) drove £13.92M (84.8% of net revenue) with a higher median order value (£307 vs. £227 for one-off buyers, Mann-Whitney p < 1e-44). One-off shoppers (27.6% of accounts) made up just 3.3% of revenue.",
+      "answer": "The gap between buyer tiers is huge. Across 5,852 identified buyers, Power buyers (5+ orders, 36.6% of accounts) brought in £13.92M (84.8% of net revenue) with a higher median order value (£307 vs. £227 for one-off buyers, Mann-Whitney p < 1e-44). One-off shoppers (27.6% of accounts) made up just 3.3%.",
       "show": [
         "returning_buyer_gbp",
         "new_buyer_gbp"
@@ -106,7 +106,7 @@
     },
     {
       "ask": "Do cancellations hurt evenly, or is there a hidden trap?",
-      "answer": "Overall cancellations cut 3.65% off gross sales (-£719.7K), and Repeat buyers looked like they had a 14.4% cancel rate. Digging into the invoice log showed just two reversed wholesale orders (C581484 for -£168.5K and C541433 for -£77.2K) caused 34.1% of all cancellation dollars. Without those two orders, the underlying store cancel rate sits around 2.4%.",
+      "answer": "Overall cancellations cut 3.65% off gross sales (-£719.7K), and Repeat buyers looked like they had a 14.4% cancel rate. Checking the raw invoice log showed two reversed bulk wholesale orders (C581484 for -£168.5K and C541433 for -£77.2K) caused 34.1% of all cancellation dollars. Take those two out and the store's normal cancel rate is about 2.4%.",
       "show": [
         "returning_buyer_gbp",
         "new_buyer_gbp"

@@ -31,8 +31,8 @@
     "role": "Retail & Power BI",
     "headline": "Power buyers (5+ orders, 36.6% of identified customers) generated 84.8% of net revenue (£13.92M), returning buyers averaged 90.5% of Year-2 monthly sales, and just two reversed wholesale orders caused 34.1% of all cancellation dollars.",
     "tag": {
-      "value": "84.8%",
-      "caption": "revenue from 5+ order buyers"
+      "value": "96.7%",
+      "caption": "of revenue from repeat buyers"
     }
   },
   {
@@ -43,7 +43,7 @@
     "role": "Product analytics",
     "headline": "GTA V's Diamond Casino & Resort drove the biggest launch spike (+78%), but CS:GO's Free-to-Play drop was the stickiest (+24% above baseline at day 60).",
     "tag": {
-      "value": "+24%",
+      "value": "+75K",
       "caption": "more CS:GO players 2 months after going free"
     }
   },

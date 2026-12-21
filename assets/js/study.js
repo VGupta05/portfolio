@@ -139,7 +139,13 @@
       });
       var hasRaw = d.chart.series.every(function (s) { return !!raw[s.key]; });
       var isIndexed = d.chart.series.every(function (s) { return /_index$/.test(s.key); });
+      var isGbp = slug === "online-retail-ii";
       var mode = isIndexed ? "index" : "count";
+      function fmtGbp(v, isTick) {
+        if (Math.abs(v) >= 1e6) return "£" + (v / 1e6).toFixed(isTick ? 1 : 2) + "M";
+        if (Math.abs(v) >= 1e3) return "£" + (v / 1e3).toFixed(isTick ? 0 : 1) + "K";
+        return "£" + Math.round(v);
+      }
       var step = 0, N = xs.length;
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var entered = !("IntersectionObserver" in window);
@@ -214,7 +220,11 @@
         }
         var W = svg.clientWidth || 600, H = svg.clientHeight || 300;
         var narrow = W < 440;
-        var p = { l: narrow ? 42 : (mode === "count" ? 50 : 48), r: slug === "game-seasons" ? (narrow ? 86 : 108) : (mode === "count" ? 72 : 62), t: 16, b: 26 };
+        var p = {
+          l: narrow ? (isGbp ? 48 : 42) : (isGbp ? 56 : (mode === "count" ? 50 : 48)),
+          r: isGbp ? (narrow ? 96 : 124) : (slug === "game-seasons" ? (narrow ? 86 : 108) : (mode === "count" ? 72 : 62)),
+          t: 16, b: 26
+        };
         lastW = W;
         var X = function (i) { return p.l + (W - p.l - p.r) * i / (N - 1); };
         var Y = function (v) { return p.t + (H - p.t - p.b) * (hi - v) / (hi - lo); };
@@ -226,7 +236,7 @@
           var lineAttrs = { x1: p.l, x2: W - p.r, y1: Y(v), y2: Y(v), stroke: isBase ? "#C9C4B8" : "#E6E2D9" };
           if (isBase) lineAttrs["stroke-dasharray"] = "3 3";
           svg.appendChild(svgEl("line", lineAttrs));
-          var lblTxt = mode === "usd" ? "$" + v : (mode === "count" ? Math.round(v).toLocaleString() : (v === 100 ? "1992" : (v > 100 ? "+" + (v - 100) + "%" : (v - 100) + "%")));
+          var lblTxt = mode === "usd" ? "$" + v : (isGbp ? fmtGbp(v, true) : (mode === "count" ? Math.round(v).toLocaleString() : (v === 100 ? "1992" : (v > 100 ? "+" + (v - 100) + "%" : (v - 100) + "%"))));
           t = svgEl("text", { x: p.l - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 10.5, "font-family": "JetBrains Mono, monospace", fill: "var(--tag-muted)" }, lblTxt);
           svg.appendChild(t);
         }
@@ -339,9 +349,11 @@
               if (anchor === "end") tx = Math.min(W - p.r - 2, tx);
               var txt = mode === "usd"
                 ? "$" + ev.toFixed(2) + e.tag
-                : (mode === "count"
-                  ? Math.round(ev).toLocaleString() + e.tag
-                  : ((Math.round(ev - 100) >= 0 ? "+" : "") + Math.round(ev - 100) + "%" + e.tag));
+                : (isGbp
+                  ? fmtGbp(ev, false) + e.tag
+                  : (mode === "count"
+                    ? Math.round(ev).toLocaleString() + e.tag
+                    : ((Math.round(ev - 100) >= 0 ? "+" : "") + Math.round(ev - 100) + "%" + e.tag)));
               var ed = svgEl("circle", { cx: ex, cy: ey, r: 2.8, fill: "#FFFFFF", stroke: col, "stroke-width": 1.6, opacity: op });
               var elbl = svgEl("text", {
                 x: tx, y: ty, "text-anchor": anchor, "font-size": narrow ? 9.5 : 10.5, "font-weight": 500,
@@ -411,7 +423,7 @@
             hDots[s.key].setAttribute("visibility", "visible");
             var txt = s.label + ": ";
             if (hasRaw) txt += "$" + raw[s.key][idx].toFixed(2) + "/lb  (" + fmtPct(data[s.key][idx]) + ")";
-            else txt += mode === "count" ? (slug === "game-seasons" ? val.toFixed(1) + " (Jan 2018=100)" : Math.round(val).toLocaleString() + (slug === "bike-weather" ? " bikes/day" : "")) : val.toFixed(1);
+            else txt += mode === "count" ? (isGbp ? fmtGbp(val, false) : (slug === "game-seasons" ? val.toFixed(1) + " (Jan 2018=100)" : Math.round(val).toLocaleString() + (slug === "bike-weather" ? " bikes/day" : ""))) : val.toFixed(1);
             tip.appendChild(el("div", { style: "color:" + col }, txt));
           });
           if (hasRaw && visibleKeys.length === 2) {
