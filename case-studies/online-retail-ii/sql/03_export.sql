@@ -1,4 +1,4 @@
--- CS-05: Online Retail II (UCI, 2009-2011)
+-- CS-03: Online Retail II (UCI, 2009-2011)
 -- Export clean summary CSVs for Python modeling, Power BI, and the web chart.
 
 -- 1. Monthly new vs. returning buyer net revenue (24 full months: 2009-12 to 2011-11)

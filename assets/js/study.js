@@ -222,7 +222,7 @@
         var narrow = W < 440;
         var p = {
           l: narrow ? (isGbp ? 48 : 42) : (isGbp ? 56 : (mode === "count" ? 50 : 48)),
-          r: isGbp ? (narrow ? 96 : 124) : (slug === "game-seasons" ? (narrow ? 86 : 108) : (mode === "count" ? 72 : 62)),
+          r: isGbp ? (narrow ? 110 : 124) : (slug === "game-seasons" ? (narrow ? 86 : 108) : (mode === "count" ? 72 : 62)),
           t: 16, b: 26
         };
         lastW = W;
@@ -249,6 +249,12 @@
               svg.appendChild(svgEl("line", { x1: X(i), x2: X(i), y1: p.t, y2: H - p.b, stroke: "#F0ECE4" }));
               svg.appendChild(svgEl("text", { x: X(i), y: H - 6, "text-anchor": "middle", "font-size": 11, "font-family": "JetBrains Mono, monospace", fill: "var(--tag-muted)" }, yr));
             }
+          }
+        } else if (isGbp) {
+          for (i = 0; i < N; i += Math.max(1, Math.round(N / 4))) {
+            var mp = xs[i].split("-");
+            var mShort = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+mp[1] - 1] + " '" + mp[0].slice(2);
+            svg.appendChild(svgEl("text", { x: X(i), y: H - 6, "font-size": 10.5, "font-family": "JetBrains Mono, monospace", fill: "var(--tag-muted)" }, mShort));
           }
         } else {
           for (i = 0; i < N; i += Math.max(1, Math.round(N / 5))) {
@@ -309,7 +315,7 @@
             var pts = seriesData[s.key].map(function (val, j) { return (j ? "L" : "M") + X(j).toFixed(1) + "," + Y(val).toFixed(1); }).join("");
             var path = svgEl("path", { d: pts, fill: "none", stroke: col, "stroke-width": 2.1, opacity: op });
             var dot = svgEl("circle", { cx: X(N - 1), cy: Y(seriesData[s.key][N - 1]), r: 3, fill: col, opacity: op });
-            var lbl = svgEl("text", { x: X(N - 1) + 8, y: Y(seriesData[s.key][N - 1]) + 4, "text-anchor": "start", "font-size": 12, "font-weight": 500, "font-family": "Inter, sans-serif", fill: col, opacity: op }, s.label);
+            var lbl = svgEl("text", { x: X(N - 1) + 8, y: Y(seriesData[s.key][N - 1]) + 4, "text-anchor": "start", "font-size": narrow && isGbp ? 10.5 : 12, "font-weight": 500, "font-family": "Inter, sans-serif", fill: col, opacity: op }, s.label);
             svg.appendChild(path); svg.appendChild(dot); svg.appendChild(lbl);
 
             // Min & max callouts with white halo and collision offsets

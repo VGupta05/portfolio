@@ -50,7 +50,7 @@ STUB = """<!DOCTYPE html>
 <script src="/assets/js/theme.js?v=5" defer></script>
 <script src="/assets/js/site.js?v=14" defer></script>
 <script src="/assets/js/resume.js?v=3" defer></script>
-<script src="/assets/js/study.js?v=27" defer></script>
+<script src="/assets/js/study.js?v=28" defer></script>
 </head>
 <body data-page="work">
 <a class="skip" href="#main">Skip to content</a>

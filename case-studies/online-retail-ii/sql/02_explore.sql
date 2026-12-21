@@ -1,4 +1,4 @@
--- CS-05: Online Retail II (UCI, 2009-2011)
+-- CS-03: Online Retail II (UCI, 2009-2011)
 -- Core retail and merchandising exploration queries.
 
 -- Q1: How big is the cancellation drag on gross product sales?

@@ -1,5 +1,5 @@
 """
-CS-05: Online Retail II (UCI, 2009-2011)
+CS-03: Online Retail II (UCI, 2009-2011)
 Statistical cross-check on customer revenue concentration, repeat vs. one-off
 order value, cancellation drag by segment, and cohort retention.
 """

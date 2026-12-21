@@ -1,4 +1,4 @@
--- CS-05: Online Retail II (UCI, 2009-2011)
+-- CS-03: Online Retail II (UCI, 2009-2011)
 -- Clean and stage ~1.06M UK e-commerce transactions in DuckDB.
 
 -- 1. Load raw CSV (combined from both Excel sheets)
