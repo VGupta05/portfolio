@@ -267,11 +267,14 @@
             svg.appendChild(svgEl("text", { x: X(i), y: H - 6, "text-anchor": "middle", "font-size": narrow ? 9.5 : 10.5, "font-family": "JetBrains Mono, monospace", fill: "var(--tag-muted)" }, olbl));
           }
         } else if (isGbp) {
-          for (i = 0; i < N; i += Math.max(1, Math.round(N / 4))) {
-            var mp = xs[i].split("-");
+          var gbpIdx = [0, 6, 12, 18, N - 1];
+          gbpIdx.forEach(function (idx) {
+            if (idx >= N) return;
+            var mp = xs[idx].split("-");
             var mShort = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+mp[1] - 1] + " '" + mp[0].slice(2);
-            svg.appendChild(svgEl("text", { x: X(i), y: H - 6, "font-size": 10.5, "font-family": "JetBrains Mono, monospace", fill: "var(--tag-muted)" }, mShort));
-          }
+            var anc = idx === 0 ? "start" : (idx === N - 1 ? "end" : "middle");
+            svg.appendChild(svgEl("text", { x: X(idx), y: H - 6, "text-anchor": anc, "font-size": 10.5, "font-family": "JetBrains Mono, monospace", fill: "var(--tag-muted)" }, mShort));
+          });
         } else {
           for (i = 0; i < N; i += Math.max(1, Math.round(N / 5))) {
             svg.appendChild(svgEl("text", { x: X(i), y: H - 6, "font-size": 11, "font-family": "JetBrains Mono, monospace", fill: "var(--tag-muted)" }, xs[i].slice(0, 4)));

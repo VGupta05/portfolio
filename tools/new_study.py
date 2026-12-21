@@ -44,13 +44,13 @@ STUB = """<!DOCTYPE html>
 <link rel="preload" href="/assets/fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="study.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=29">
+<link rel="stylesheet" href="/assets/css/site.css?v=30">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <script src="/assets/js/ga.js?v=3" defer></script>
 <script src="/assets/js/theme.js?v=5" defer></script>
 <script src="/assets/js/site.js?v=14" defer></script>
 <script src="/assets/js/resume.js?v=3" defer></script>
-<script src="/assets/js/study.js?v=29" defer></script>
+<script src="/assets/js/study.js?v=30" defer></script>
 </head>
 <body data-page="work">
 <a class="skip" href="#main">Skip to content</a>

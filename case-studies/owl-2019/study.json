@@ -18,7 +18,7 @@
     },
     {
       "value": "89.2%",
-      "label": "win rate with higher Attack time bank",
+      "label": "win rate when finishing Attack faster (more time banked)",
       "evidence": "sql/02_explore.sql"
     },
     {
@@ -143,10 +143,10 @@
       "label": "closing playoff streak"
     },
     {
-      "text": "Across 780 decisive 2019 maps where one team banked more Attack time than their opponent, the team with the time-bank edge won 696 times (89.2%, 95% Wilson CI 86.9% to 91.2%, p < 0.0001). In a logistic model, a +60s edge translates to a 76.4% predicted win rate, and +120s reaches 91.3%.",
+      "text": "On Escort, Hybrid, and Assault maps, finishing Attack with leftover clock banks that extra time for later rounds. Across 780 decisive 2019 maps where one team banked more Attack time than their opponent, the faster team won 696 times (89.2%, 95% CI 86.9% to 91.2%, p < 0.0001). Banking +60 seconds predicts a 76.4% win rate, and +120 seconds reaches 91.3%.",
       "evidence": "python/analyze.py",
       "figure": "89.2%",
-      "label": "higher time bank won"
+      "label": "faster Attack won"
     },
     {
       "text": "Win rates climb cleanly by time-bank margin: Behind >2m (5.1%), Behind 1-2m (12.3%), Behind <1m (21.1%), Ahead <1m (77.2%), Ahead 1-2m (89.7%), and Ahead >2m (94.9%). Shock out-banked Vancouver on all three time-bank maps in the Grand Finals (169.6s vs 167.9s on Eichenwalde, 132.6s vs 94.1s on Anubis, and 112.3s vs 0.0s on Gibraltar).",

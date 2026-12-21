@@ -106,7 +106,7 @@
     },
     {
       "ask": "Do cancellations hurt evenly, or is there a hidden trap?",
-      "answer": "Overall cancellations cut 3.65% off gross sales (-£719.7K), and Repeat buyers looked like they had a 14.4% cancel rate. Checking the raw invoice log showed two reversed bulk wholesale orders (C581484 for -£168.5K and C541433 for -£77.2K) caused 34.1% of all cancellation dollars. Take those two out and the store's normal cancel rate is about 2.4%.",
+      "answer": "In the UCI dataset, cancelled orders are logged as C-prefixed invoices with negative quantities. Overall they cut 3.65% off gross sales (-£719.7K), and Repeat buyers looked like they had a 14.4% cancel rate. Checking the raw invoice log showed just two reversed bulk wholesale orders (C541433 for -£77.2K in Jan 2011, shaded, and C581484 for -£168.5K in Dec 2011) caused 34.1% of all cancellation dollars. Take those two out and the store's normal cancel rate is about 2.4%.",
       "show": [
         "returning_buyer_gbp",
         "new_buyer_gbp"

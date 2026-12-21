@@ -97,16 +97,15 @@
       "evidence": "python/deep_check.py"
     },
     {
-      "ask": "Where did map picks pay off — and where did they backfire?",
-      "answer": "Corrode, the newest map in the pool with the thinnest anti-strat VOD library, was the safest pick at 66.7% (8 of 12). On Bind, teams picking the map went just 1 for 7 (14.3%).",
+      "ask": "Where did map picks pay off, and where did they backfire?",
+      "answer": "Corrode (the newest map in the pool, with the least film for opponents to anti-strat) was the safest pick at 66.7% (8 of 12), followed by Ascent at 60.0%. On Bind, teams picking the map went just 1 for 7 (14.3%).",
       "show": ["attack_pct", "defense_pct", "pick_win_pct"],
       "focus": "pick_win_pct",
-      "shade": { "from": 2, "to": 5 },
       "evidence": "sql/02_explore.sql"
     },
     {
-      "ask": "Once a map starts, what actually separates winners from losers?",
-      "answer": "In a 5-fold match-grouped logistic regression controlling for pre-tournament seed and other-map rating, mid-round conversion (clutches +1.47 SD, team ADR +1.34 SD, multi-kills +1.27 SD) and raising your weakest player's KAST floor (+0.89 SD) dominated opening duels (-0.27 SD) and pre-tournament seeding (+0.27 SD).",
+      "ask": "Once a map starts, what actually wins rounds?",
+      "answer": "After controlling for pre-tournament seeding and team rating, winning clutches, dealing steady team damage (ADR), getting multi-kills, and keeping your lowest-performing player active (min KAST, the % of rounds a player gets a kill, assist, survives, or is traded) mattered far more than first kills or seeding.",
       "show": ["attack_pct", "defense_pct", "pick_win_pct"],
       "evidence": "python/model.py"
     }
@@ -163,22 +162,22 @@
       "label": "map win rate with 2 pistols"
     },
     {
-      "text": "Pre-tournament seeding and leave-one-map-out team rating could not predict map winners on their own (44.3% CV accuracy, 0.394 AUC). Opening duels alone reached 67.0% accuracy (0.698 AUC), whereas team trading structure (KAST + floor) jumped to 88.6% (0.934 AUC) and mid-round firepower reached 94.3% (0.971 AUC).",
+      "text": "Pre-tournament seeding and a team's rating on other maps couldn't predict map winners on their own (44.3% accuracy in cross-validation). First kills alone reached 67.0%, whereas team trading and survival (KAST — % of rounds a player gets a kill, assist, survives, or is traded) jumped to 88.6%, and adding clutches and team damage (ADR) reached 94.3%.",
       "evidence": "python/model.py",
-      "figure": "0.934",
-      "label": "GroupKFold AUC, KAST structure"
+      "figure": "88.6%",
+      "label": "accuracy from KAST alone"
     },
     {
-      "text": "On close maps (<=4 round margin, n = 44 maps), winners actually averaged -0.16 opening-duel differential (losers got slightly more first bloods). What decided close maps was mid-round conversion: clutches (2.14 vs. 1.25), team ADR (132.0 vs. 123.1), and weakest-link KAST floor (64.3% vs. 59.0%).",
+      "text": "On close maps decided by 4 rounds or fewer (n = 44 maps), winners actually lost the opening-duel battle slightly (-0.16 FK-FD, meaning first kills minus first deaths). Close maps came down to mid-round execution: clutches (2.14 vs. 1.25), team damage per round (132.0 vs. 123.1 ADR), and the weakest player's KAST floor (64.3% vs. 59.0%).",
       "evidence": "python/model.py",
       "figure": "-0.16",
-      "label": "winner FK-FD on close maps"
+      "label": "first kills minus first deaths"
     },
     {
-      "text": "In a 1,000-shuffle within-map permutation test on the full controlled model, only four levers cleared p < 0.05: clutches (+1.39 SD, p = 0.001), team ADR (+1.36 SD, p = 0.002), multi-kills (+1.34 SD, p = 0.001), and weakest-link min KAST (+0.89 SD, p = 0.038). Opening duels (p = 0.382) and pre-tournament seed (p = 0.143) did not.",
+      "text": "When we ran a 1,000-shuffle significance test across all stats at once, only four stayed statistically significant (p < 0.05): clutches (p = 0.001), team damage/ADR (p = 0.002), multi-kills (p = 0.001), and your weakest player's KAST floor (p = 0.038). Opening duels (p = 0.382) and pre-tournament seeding (p = 0.143) did not.",
       "evidence": "python/deep_check.py",
-      "figure": "p = 0.038",
-      "label": "weakest-link KAST floor"
+      "figure": "4 of 10",
+      "label": "stats cleared p < 0.05"
     }
   ],
   "nextSteps": [
