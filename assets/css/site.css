@@ -112,11 +112,11 @@ img { max-width: 100%; height: auto; display: block; }
 .tags li { position: relative; padding-top: 26px; display: flex; flex-direction: column; }
 .tags li::before { content: ""; position: absolute; top: -4px; left: 50%; width: 34px; height: 34px; margin-left: -17px; border-radius: 4px; background: linear-gradient(180deg, #e9e6df, #bdb8ad); }
 @media (min-width: 1120px) {
-  .tags li:nth-child(n+5)::after { content: ""; position: absolute; z-index: -1; top: -10px; left: -16px; right: -16px; height: 16px; border-radius: 2px; background: linear-gradient(180deg, color-mix(in srgb, var(--rail) 70%, #fff) 0, var(--rail) 55%, color-mix(in srgb, var(--rail) 80%, #000) 100%); box-shadow: 0 6px 14px var(--shadow); }
+  .tags li:nth-child(4n+5)::after { content: ""; position: absolute; z-index: -1; top: -10px; left: 0; width: calc(400% + 72px); height: 22px; border-radius: 3px; background: linear-gradient(180deg, color-mix(in srgb, var(--rail) 70%, #fff) 0, var(--rail) 55%, color-mix(in srgb, var(--rail) 80%, #000) 100%); box-shadow: 0 6px 14px var(--shadow); }
 }
 @media (min-width: 601px) and (max-width: 1119px) {
   .tags { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
-  .tags li:nth-child(n+3)::after { content: ""; position: absolute; z-index: -1; top: -10px; left: -16px; right: -16px; height: 16px; border-radius: 2px; background: linear-gradient(180deg, color-mix(in srgb, var(--rail) 70%, #fff) 0, var(--rail) 55%, color-mix(in srgb, var(--rail) 80%, #000) 100%); box-shadow: 0 6px 14px var(--shadow); }
+  .tags li:nth-child(2n+3)::after { content: ""; position: absolute; z-index: -1; top: -10px; left: 0; width: calc(200% + 24px); height: 22px; border-radius: 3px; background: linear-gradient(180deg, color-mix(in srgb, var(--rail) 70%, #fff) 0, var(--rail) 55%, color-mix(in srgb, var(--rail) 80%, #000) 100%); box-shadow: 0 6px 14px var(--shadow); }
 }
 @media (max-width: 600px) {
   .tags { gap: 40px; }

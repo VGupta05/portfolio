@@ -3,7 +3,7 @@
   "status": "live",
   "number": 99,
   "title": "How San Francisco Shock broke the 2019 Overwatch League",
-  "role": "Sports analytics",
+  "role": "Esports analytics",
   "question": "San Francisco Shock and Vancouver Titans traded blows all through 2019, then Shock closed the playoffs on a 20-map win streak and swept the Grand Finals 4-0. Using all 3,567 rounds (1,369 maps) from Blizzard's 2019 OWL Stats Lab, I looked at how 2-2-2 Role Lock and Attack time bank split the two teams apart.",
   "headline": "After 2-2-2 Role Lock arrived in Stage 4, league-wide time banks tightened (p = 0.012), Vancouver fell to 52.2% in playoffs, and Shock closed on a 20-0 map streak backed by an 89.2% league-wide time-bank win rate.",
   "tag": {

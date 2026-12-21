@@ -17,8 +17,8 @@
       "evidence": "python/retention.py"
     },
     {
-      "value": "+24%",
-      "label": "CS:GO players 60 days post-F2P",
+      "value": "+75K",
+      "label": "CS:GO players 60 days post-F2P (+24%)",
       "evidence": "python/retention.py"
     },
     {
@@ -177,10 +177,10 @@
       "label": "peak day, Diamond Casino"
     },
     {
-      "text": "CS:GO's Danger Zone + Free-to-Play update (Dec 6, 2018) jumped +70.0% on peak day and stayed +24.1% above baseline 60 days later. Removing the paywall lifted the active floor instead of just causing a temporary spike.",
+      "text": "CS:GO's Danger Zone + Free-to-Play update (Dec 6, 2018) jumped +70.0% on peak day and stayed +24.1% (+75K concurrent players) above baseline 60 days later. Removing the paywall lifted the active floor instead of just causing a temporary spike.",
       "evidence": "python/retention.py",
-      "figure": "+24%",
-      "label": "CS:GO day-60 after F2P"
+      "figure": "+75K",
+      "label": "CS:GO day-60 after F2P (+24%)"
     },
     {
       "text": "Rocket League's Rocket Passes 1-5 gave smaller, consistent bumps (+18.2% to +41.1% peak day) that usually faded within days. Rocket Pass 6 (Mar 25, 2020) launched during COVID lockdowns and held half its +43.6% spike for 21 days.",
@@ -206,7 +206,7 @@
     "Extend past August 2020 to compare pre-pandemic updates against later seasons without the 2020 stay-at-home surge."
   ],
   "caveats": [
-    "Steam data only covers PC players launching through Steam, not consoles, Epic Games, or Rockstar Launcher.",
+    "Steam data only covers PC players launching through Steam, not consoles, Epic Games, or Rockstar Launcher. For GTA V (appID 271590), Steam reports total concurrent players across Story Mode and GTA Online combined, though the measured DLC spikes come from GTA Online updates since Story Mode received no post-launch DLC.",
     "The dataset ends August 12, 2020, so these are older seasons and include the massive early-2020 COVID-19 stay-at-home surge.",
     "Concurrent player counts mix new, returning, and veteran players together, so you can't tell which group drove a bump from total counts alone.",
     "Day-60 lift for late-2019 drops (like GTA V's Diamond Casino Heist and CS:GO's Operation Shattered Web) is confounded by early-2020 growth and pandemic lockdowns."
