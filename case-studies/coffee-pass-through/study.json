@@ -5,7 +5,7 @@
   "title": "When coffee bean prices jump, how fast do shelf prices follow?",
   "role": "Pricing",
   "question": "Arabica prices jumped hard in the last few years. I drink a lot of coffee, so I want to know how long it takes a jump in the bean price to reach the grocery shelf, and whether the shelf price comes back down when the beans do.",
-  "headline": "Retail coffee prices move most closely with arabica beans two months earlier (r = 0.331, n = 363), and rise faster after bean hikes than they fall after drops.",
+  "headline": "Across 34 years (n = 363 months), retail coffee tracks arabica beans two months earlier (r = 0.331, slowing to 5 months since 2020) and rises 3x faster after hikes than it falls after drops.",
   "tag": {
     "value": "2 mo",
     "caption": "peak lag"
@@ -195,7 +195,7 @@
       "label": "pandas check"
     },
     {
-      "text": "The hike-vs-drop gap is not random noise (less than a 0.01% chance of happening by luck, Welch t = 3.98, p < 0.0001). Per 1% bean move, retail reacts about 3x stronger going up (+0.187%) than going down (-0.062%).",
+      "text": "The hike-vs-drop gap is statistically real: if there were no real difference, a gap this big would show up less than 0.01% of the time (Welch t = 3.98, p < 0.0001). Per 1% bean move, retail reacts about 3x stronger going up (+0.187%) than going down (-0.062%).",
       "evidence": "python/deep_check.py",
       "figure": "3x",
       "label": "stronger going up"

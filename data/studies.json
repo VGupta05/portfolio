@@ -5,7 +5,7 @@
     "number": 1,
     "title": "When coffee bean prices jump, how fast do shelf prices follow?",
     "role": "Pricing",
-    "headline": "Retail coffee prices move most closely with arabica beans two months earlier (r = 0.331, n = 363), and rise faster after bean hikes than they fall after drops.",
+    "headline": "Across 34 years (n = 363 months), retail coffee tracks arabica beans two months earlier (r = 0.331, slowing to 5 months since 2020) and rises 3x faster after hikes than it falls after drops.",
     "tag": {
       "value": "2 mo",
       "caption": "peak lag"
@@ -27,9 +27,9 @@
     "slug": "online-retail-ii",
     "status": "live",
     "number": 3,
-    "title": "Do repeat buyers or one-off orders drive e-commerce revenue?",
+    "title": "Do repeat buyers or one\u2011off orders drive e\u2011commerce revenue?",
     "role": "Retail & Power BI",
-    "headline": "Power buyers (5+ orders, 36.6% of identified customers) generated 84.8% of net revenue (£13.92M), returning buyers averaged 90.5% of Year-2 monthly sales, and just two reversed wholesale orders caused 34.1% of all cancellation dollars.",
+    "headline": "Repeat buyers (2+ orders) generated 96.7% of identified net revenue (£15.87M), led by Power buyers (5+ orders, 84.8%), while just two reversed wholesale orders caused 34.1% of all cancellations.",
     "tag": {
       "value": "96.7%",
       "caption": "of revenue from repeat buyers"

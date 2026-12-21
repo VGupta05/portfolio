@@ -51,7 +51,7 @@
     var lead = d.status === "coming-soon" ? " · In progress" : "";
     w.appendChild(el("p", { "class": "mono" }, (d.status === "sample" ? "SAMPLE" : "CS-" + pad(d.number)) + " · " + d.role + lead));
     w.appendChild(el("h1", { id: "study-title" }, d.title));
-    w.appendChild(el("p", { "class": "q" }, d.question));
+    w.appendChild(el("p", { "class": "q" }, (d.status !== "coming-soon" && d.headline) ? d.headline : d.question));
     if (d.status === "sample") w.appendChild(el("p", { "class": "sample" }, "Sample data. Every number on this page is a placeholder, and this page is not listed on the live site."));
     if (d.figures && d.figures.length && d.status !== "coming-soon") {
       var f = el("div", { "class": "figs" });
@@ -141,6 +141,9 @@
       var isIndexed = d.chart.series.every(function (s) { return /_index$/.test(s.key); });
       var isGbp = slug === "online-retail-ii";
       var isPct = slug === "vct-2025" || slug === "owl-2019";
+      var isCoffee = slug === "coffee-pass-through";
+      var monthNums = isCoffee ? xs.map(function (ym) { var mp = ym.split("-"); return (+mp[0]) * 12 + (+mp[1] - 1); }) : null;
+      var minM = monthNums ? monthNums[0] : 0, maxM = monthNums ? monthNums[monthNums.length - 1] : 1;
       var mode = isIndexed ? "index" : "count";
       function fmtGbp(v, isTick) {
         if (Math.abs(v) >= 1e6) return "£" + (v / 1e6).toFixed(isTick ? 1 : 2) + "M";
@@ -231,7 +234,10 @@
           t: 16, b: 26
         };
         lastW = W;
-        var X = function (i) { return p.l + (W - p.l - p.r) * i / (N - 1); };
+        var X = function (i) {
+          if (isCoffee && monthNums) return p.l + (W - p.l - p.r) * (monthNums[i] - minM) / Math.max(1, maxM - minM);
+          return p.l + (W - p.l - p.r) * i / (N - 1);
+        };
         var Y = function (v) { return p.t + (H - p.t - p.b) * (hi - v) / (hi - lo); };
         var palette = { accent: "#8B2E2E", ink: "#1A1A1A", muted: "#5C5A55" };
         svg.textContent = "";
@@ -241,7 +247,7 @@
           var lineAttrs = { x1: p.l, x2: W - p.r, y1: Y(v), y2: Y(v), stroke: isBase ? "#C9C4B8" : "#E6E2D9" };
           if (isBase) lineAttrs["stroke-dasharray"] = "3 3";
           svg.appendChild(svgEl("line", lineAttrs));
-          var lblTxt = mode === "usd" ? "$" + v : (isGbp ? fmtGbp(v, true) : (isPct ? Math.round(v) + "%" : (mode === "count" ? Math.round(v).toLocaleString() : (v === 100 ? "1992" : (v > 100 ? "+" + (v - 100) + "%" : (v - 100) + "%")))));
+          var lblTxt = mode === "usd" ? "$" + v : (isGbp ? fmtGbp(v, true) : (isPct ? Math.round(v) + "%" : (mode === "count" ? Math.round(v).toLocaleString() : (v === 100 ? "0%" : (v > 100 ? "+" + (v - 100) + "%" : (v - 100) + "%")))));
           t = svgEl("text", { x: p.l - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 10.5, "font-family": "JetBrains Mono, monospace", fill: "var(--tag-muted)" }, lblTxt);
           svg.appendChild(t);
         }
@@ -274,6 +280,14 @@
             var mShort = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+mp[1] - 1] + " '" + mp[0].slice(2);
             var anc = idx === 0 ? "start" : (idx === N - 1 ? "end" : "middle");
             svg.appendChild(svgEl("text", { x: X(idx), y: H - 6, "text-anchor": anc, "font-size": 10.5, "font-family": "JetBrains Mono, monospace", fill: "var(--tag-muted)" }, mShort));
+          });
+        } else if (isCoffee && monthNums) {
+          [1992, 1998, 2004, 2010, 2016, 2022, 2026].forEach(function (yr) {
+            var mVal = yr * 12;
+            if (mVal < minM || mVal > maxM) return;
+            var tx = p.l + (W - p.l - p.r) * (mVal - minM) / Math.max(1, maxM - minM);
+            var anc = yr === 1992 ? "start" : (yr === 2026 ? "end" : "middle");
+            svg.appendChild(svgEl("text", { x: tx, y: H - 6, "text-anchor": anc, "font-size": 11, "font-family": "JetBrains Mono, monospace", fill: "var(--tag-muted)" }, String(yr)));
           });
         } else {
           for (i = 0; i < N; i += Math.max(1, Math.round(N / 5))) {
@@ -351,7 +365,10 @@
             if ((cur.show || []).indexOf(s.key) < 0) return;
             var col = palette[s.color] || palette.ink;
             var op = cur.focus && cur.focus !== s.key ? .25 : 1;
-            var pts = seriesData[s.key].map(function (val, j) { return (j ? "L" : "M") + X(j).toFixed(1) + "," + Y(val).toFixed(1); }).join("");
+            var pts = seriesData[s.key].map(function (val, j) {
+              var cmd = j === 0 || (isCoffee && monthNums && monthNums[j] - monthNums[j - 1] > 1) ? "M" : "L";
+              return cmd + X(j).toFixed(1) + "," + Y(val).toFixed(1);
+            }).join("");
             var path = svgEl("path", { d: pts, fill: "none", stroke: col, "stroke-width": 2.1, opacity: op });
             var dot = svgEl("circle", { cx: X(N - 1), cy: Y(seriesData[s.key][N - 1]), r: 3, fill: col, opacity: op });
             var lbl = svgEl("text", { x: X(N - 1) + 8, y: Y(seriesData[s.key][N - 1]) + 4, "text-anchor": "start", "font-size": narrow ? 10 : 12, "font-weight": 500, "font-family": "Inter, sans-serif", fill: col, opacity: op }, s.label);
@@ -452,8 +469,17 @@
           if (!entered) return;
           var rect = svg.getBoundingClientRect();
           var cx = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
-          var idx = Math.round((cx - p.l) / (W - p.l - p.r) * (N - 1));
-          idx = Math.max(0, Math.min(N - 1, idx));
+          var idx;
+          if (isCoffee && monthNums) {
+            var bestD = Infinity; idx = 0;
+            for (var ci = 0; ci < N; ci++) {
+              var dist = Math.abs(X(ci) - cx);
+              if (dist < bestD) { bestD = dist; idx = ci; }
+            }
+          } else {
+            idx = Math.round((cx - p.l) / (W - p.l - p.r) * (N - 1));
+            idx = Math.max(0, Math.min(N - 1, idx));
+          }
           var gx = X(idx);
           guide.setAttribute("x1", gx); guide.setAttribute("x2", gx);
           guide.setAttribute("visibility", "visible");
@@ -859,7 +885,7 @@
       if (i > 0) w.appendChild(link("/case-studies/" + real[i - 1].slug + "/", "← " + real[i - 1].title));
       else w.appendChild(link("/#work", "← All case studies"));
       if (i >= 0 && i < real.length - 1) w.appendChild(link("/case-studies/" + real[i + 1].slug + "/", "Next: " + real[i + 1].title + " →"));
-      else w.appendChild(link("/#work", "All case studies →"));
+      else if (i >= 0) w.appendChild(link("/#work", "All case studies →"));
       var band = el("section", { "class": "band" }); band.appendChild(w); root.appendChild(band);
     }).catch(function () {});
   }

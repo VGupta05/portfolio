@@ -156,25 +156,25 @@
       "label": "own map-pick win rate"
     },
     {
-      "text": "Winning both pistols doubled overall map win rate from 33.3% (0 pistols) to 50.0% (1 pistol) to 66.7% (2 pistols, a real pattern with ~1.8% odds of random luck, p = 0.018). But on close maps decided by 4 rounds or fewer (n = 72 team-maps), pistol advantage vanished completely: 50.0% / 50.0% / 50.0%. Pistols decide blowouts, while close maps reset to even.",
+      "text": "Winning both pistols doubled overall map win rate from 33.3% (0 pistols) to 50.0% (1 pistol) to 66.7% (2 pistols; if pistols made no difference, a split this wide would appear only ~1.8% of the time, p = 0.018). But across the 36 close maps (72 team-maps, <=4 round margin) that had verified economy logs, pistol advantage vanished completely: 50.0% / 50.0% / 50.0%. Pistols decide blowouts, while close maps reset to even.",
       "evidence": "python/deep_check.py",
       "figure": "66.7%",
       "label": "map win rate with 2 pistols"
     },
     {
-      "text": "Pre-tournament seeding and a team's rating on other maps couldn't predict map winners on their own (44.3% accuracy in cross-validation). First kills alone reached 67.0%, whereas team trading and survival (KAST — % of rounds a player gets a kill, assist, survives, or is traded) jumped to 88.6%, and adding clutches and team damage (ADR) reached 94.3%.",
+      "text": "Pre-tournament seeding and a team's rating on other maps couldn't predict map winners on their own (44.3% accuracy in cross-validation). Measured during the map itself, first kills alone explained 67.0% of map outcomes, whereas team trading and survival (KAST — % of rounds a player gets a kill, assist, survives, or is traded) explained 88.6%, and adding clutches and team damage (ADR) explained 94.3%.",
       "evidence": "python/model.py",
       "figure": "88.6%",
-      "label": "accuracy from KAST alone"
+      "label": "map wins explained by KAST"
     },
     {
-      "text": "On close maps decided by 4 rounds or fewer (n = 44 maps), winners actually lost the opening-duel battle slightly (-0.16 FK-FD, meaning first kills minus first deaths). Close maps came down to mid-round execution: clutches (2.14 vs. 1.25), team damage per round (132.0 vs. 123.1 ADR), and the weakest player's KAST floor (64.3% vs. 59.0%).",
+      "text": "Across all 44 close maps in the full 88-map dataset (<=4 round margin; 8 more than the 36 close maps with verified economy logs), winners actually lost the opening-duel battle slightly (-0.16 first kills minus first deaths). Close maps came down to mid-round execution: clutches (2.14 vs. 1.25), team damage per round (132.0 vs. 123.1 ADR), and the weakest player's KAST floor (64.3% vs. 59.0%).",
       "evidence": "python/model.py",
       "figure": "-0.16",
       "label": "first kills minus first deaths"
     },
     {
-      "text": "When we ran a 1,000-shuffle significance test across all stats at once, only four beat random chance (under 5% odds of luck, p < 0.05): clutches (p = 0.001), team damage/ADR (p = 0.002), multi-kills (p = 0.001), and your weakest player's KAST floor (p = 0.038). Opening duels (p = 0.382) and pre-tournament seeding (p = 0.143) did not.",
+      "text": "When I ran a 1,000-shuffle significance test across all stats at once, only four stayed statistically significant (if they had no real effect, weights this large would show up less than 5% of the time, p < 0.05): clutches (p = 0.001), team damage/ADR (p = 0.002), multi-kills (p = 0.001), and your weakest player's KAST floor (p = 0.038). Opening duels (p = 0.382) and pre-tournament seeding (p = 0.143) did not.",
       "evidence": "python/deep_check.py",
       "figure": "4 of 10",
       "label": "stats beat random chance"

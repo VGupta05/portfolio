@@ -2,10 +2,10 @@
   "slug": "online-retail-ii",
   "status": "live",
   "number": 3,
-  "title": "Do repeat buyers or one-off orders drive e-commerce revenue?",
+  "title": "Do repeat buyers or one\u2011off orders drive e\u2011commerce revenue?",
   "role": "Retail & Power BI",
   "question": "Using ~1.06M real UK e-commerce transactions from the UCI Online Retail II dataset (2009 to 2011), I measured how much net revenue comes from repeat buyers vs. one-off shoppers, how concentrated the customer base is, and how badly cancellations cut into gross sales.",
-  "headline": "Power buyers (5+ orders, 36.6% of identified customers) generated 84.8% of net revenue (£13.92M), returning buyers averaged 90.5% of Year-2 monthly sales, and just two reversed wholesale orders caused 34.1% of all cancellation dollars.",
+  "headline": "Repeat buyers (2+ orders) generated 96.7% of identified net revenue (£15.87M), led by Power buyers (5+ orders, 84.8%), while just two reversed wholesale orders caused 34.1% of all cancellations.",
   "tag": {
     "value": "96.7%",
     "caption": "of revenue from repeat buyers"
@@ -72,8 +72,8 @@
   },
   "story": [
     {
-      "ask": "How fast did returning buyers take over monthly revenue?",
-      "answer": "Within one month of the dataset starting, returning buyers already drove 70.3% of identified sales (Jan 2010). By mid-2010, returning buyers were carrying 80% to 90% of every month while first-time buyer revenue settled around £40K to £95K.",
+      "ask": "How much of Year-2 revenue came from returning buyers?",
+      "answer": "Because the dataset starts in Dec 2009, early-2010 'new buyer' totals include existing customers seen for the first time. By Year 2 (Jan through Nov 2011), once the customer base is established, returning buyers averaged 90.5% of monthly net sales while first-time buyers settled around £40K to £95K/month.",
       "show": [
         "returning_buyer_gbp",
         "new_buyer_gbp"
@@ -96,7 +96,7 @@
     },
     {
       "ask": "How uneven is the customer base underneath?",
-      "answer": "The gap between buyer tiers is huge. Across 5,852 identified buyers, Power buyers (5+ orders, 36.6% of accounts) brought in £13.92M (84.8% of net revenue) with a much higher median order value (£307 vs. £227 for one-off buyers, statistically real with p < 0.0001). One-off shoppers (27.6% of accounts) made up just 3.3%.",
+      "answer": "The gap between buyer tiers is huge. Across 5,852 identified buyers, repeat buyers (2+ orders, 72.4% of accounts) drove 96.7% of net revenue, led by Power buyers (5+ orders, 36.6%) at £13.92M (84.8%) with a higher median order value (£307 vs. £227 for one-off buyers, p < 0.0001). One-off shoppers (27.6% of accounts) made up just 3.3%.",
       "show": [
         "returning_buyer_gbp",
         "new_buyer_gbp"
@@ -121,15 +121,15 @@
   "findingsTitle": "Four things the transaction log shows",
   "findings": [
     {
-      "figure": "84.8%",
-      "label": "from 5+ order buyers",
-      "text": "Power buyers (2,141 accounts, 36.6% of identified customers) generated £13.92M of £16.41M identified net revenue, averaging £477 per order (median £307 vs. £227 for one-off buyers, p < 0.0001 — virtually zero odds of happening by luck). One-off buyers (1,618 accounts, 27.6%) brought in just £545K (3.3%).",
+      "figure": "96.7%",
+      "label": "from repeat buyers (2+)",
+      "text": "Repeat buyers (4,234 accounts, 72.4% of identified customers) generated 96.7% of identified net revenue (£15.87M of £16.41M): Power buyers (5+ orders, 36.6%) drove 84.8% (£13.92M) and Repeat buyers (2-4 orders, 35.8%) drove 11.9% (£1.95M). Power buyers also had a much higher median order value (£307 vs. £227 for one-off buyers; if there were no real difference, a gap this large would show up less than 0.01% of the time, p < 0.0001). One-off buyers (27.6%) brought in just £545K (3.3%).",
       "evidence": "sql/02_explore.sql"
     },
     {
       "figure": "63.1%",
       "label": "top 10% concentration",
-      "text": "Among 5,832 net-positive accounts, the top 1% (~58 buyers) drove 31.0% of net revenue, the top 5% drove 51.0%, and the top 10% drove 63.1% (Gini = 0.735 on a 0-to-1 inequality scale). Losing a small handful of wholesale accounts would wipe out a third of sales.",
+      "text": "Among 5,832 net-positive accounts, the top 1% (~58 accounts) drove 31.0% of net revenue, the top 5% drove 51.0%, and the top 10% drove 63.1% (Gini = 0.735 on a 0-to-1 inequality scale). Losing those ~58 top wholesale accounts would wipe out nearly a third of sales.",
       "evidence": "python/analyze.py"
     },
     {
