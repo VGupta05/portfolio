@@ -42,7 +42,3 @@ raw/
 # CSVs: only small aggregated tables inside a study's data folder
 *.csv
 !case-studies/*/data/*.csv
-
-# Claude Code local state
-.claude/settings.local.json
-.claude/.cc-writes
