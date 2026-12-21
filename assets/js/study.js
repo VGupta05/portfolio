@@ -140,6 +140,7 @@
       var hasRaw = d.chart.series.every(function (s) { return !!raw[s.key]; });
       var isIndexed = d.chart.series.every(function (s) { return /_index$/.test(s.key); });
       var isGbp = slug === "online-retail-ii";
+      var isPct = slug === "vct-2025" || slug === "owl-2019";
       var mode = isIndexed ? "index" : "count";
       function fmtGbp(v, isTick) {
         if (Math.abs(v) >= 1e6) return "£" + (v / 1e6).toFixed(isTick ? 1 : 2) + "M";
@@ -221,8 +222,12 @@
         var W = svg.clientWidth || 600, H = svg.clientHeight || 300;
         var narrow = W < 440;
         var p = {
-          l: narrow ? (isGbp ? 48 : 42) : (isGbp ? 56 : (mode === "count" ? 50 : 48)),
-          r: isGbp ? (narrow ? 110 : 124) : (slug === "game-seasons" ? (narrow ? 86 : 108) : (mode === "count" ? 72 : 62)),
+          l: narrow ? (isGbp ? 48 : (isPct ? 36 : 42)) : (isGbp ? 56 : (mode === "count" ? 50 : 48)),
+          r: isGbp ? (narrow ? 110 : 124)
+            : (slug === "vct-2025" ? (narrow ? 90 : 114)
+            : (slug === "owl-2019" ? (narrow ? 98 : 126)
+            : (slug === "game-seasons" ? (narrow ? 96 : 114)
+            : (mode === "count" ? 72 : 62)))),
           t: 16, b: 26
         };
         lastW = W;
@@ -236,7 +241,7 @@
           var lineAttrs = { x1: p.l, x2: W - p.r, y1: Y(v), y2: Y(v), stroke: isBase ? "#C9C4B8" : "#E6E2D9" };
           if (isBase) lineAttrs["stroke-dasharray"] = "3 3";
           svg.appendChild(svgEl("line", lineAttrs));
-          var lblTxt = mode === "usd" ? "$" + v : (isGbp ? fmtGbp(v, true) : (mode === "count" ? Math.round(v).toLocaleString() : (v === 100 ? "1992" : (v > 100 ? "+" + (v - 100) + "%" : (v - 100) + "%"))));
+          var lblTxt = mode === "usd" ? "$" + v : (isGbp ? fmtGbp(v, true) : (isPct ? Math.round(v) + "%" : (mode === "count" ? Math.round(v).toLocaleString() : (v === 100 ? "1992" : (v > 100 ? "+" + (v - 100) + "%" : (v - 100) + "%")))));
           t = svgEl("text", { x: p.l - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 10.5, "font-family": "JetBrains Mono, monospace", fill: "var(--tag-muted)" }, lblTxt);
           svg.appendChild(t);
         }
@@ -250,6 +255,17 @@
               svg.appendChild(svgEl("text", { x: X(i), y: H - 6, "text-anchor": "middle", "font-size": 11, "font-family": "JetBrains Mono, monospace", fill: "var(--tag-muted)" }, yr));
             }
           }
+        } else if (slug === "vct-2025") {
+          for (i = 0; i < N; i++) {
+            svg.appendChild(svgEl("text", { x: X(i), y: H - 6, "text-anchor": "middle", "font-size": narrow ? 9 : 11, "font-family": "JetBrains Mono, monospace", fill: "var(--tag-muted)" }, xs[i]));
+          }
+        } else if (slug === "owl-2019") {
+          var owlShort = { "Stage 1": "S1", "S1 Playoffs": "S1P", "Stage 2": "S2", "S2 Playoffs": "S2P", "Stage 3": "S3", "S3 Playoffs": "S3P", "Stage 4 (2-2-2)": "S4", "Post-Season": "Post" };
+          var owlDesk = { "Stage 1": "Stage 1", "S1 Playoffs": "S1 Play", "Stage 2": "Stage 2", "S2 Playoffs": "S2 Play", "Stage 3": "Stage 3", "S3 Playoffs": "S3 Play", "Stage 4 (2-2-2)": "Stage 4", "Post-Season": "Post" };
+          for (i = 0; i < N; i++) {
+            var olbl = narrow ? (owlShort[xs[i]] || xs[i]) : (owlDesk[xs[i]] || xs[i]);
+            svg.appendChild(svgEl("text", { x: X(i), y: H - 6, "text-anchor": "middle", "font-size": narrow ? 9.5 : 10.5, "font-family": "JetBrains Mono, monospace", fill: "var(--tag-muted)" }, olbl));
+          }
         } else if (isGbp) {
           for (i = 0; i < N; i += Math.max(1, Math.round(N / 4))) {
             var mp = xs[i].split("-");
@@ -262,12 +278,13 @@
           }
         }
         var cur = d.story[step];
-        var activeShade = cur.shade || null;
+        var activeShade = entered ? (cur.shade || null) : null;
         var prevShade = lastShade;
-        lastShade = activeShade;
+        if (entered) lastShade = activeShade;
         if (shadeRaf) { cancelAnimationFrame(shadeRaf); shadeRaf = 0; }
+        var sameShade = activeShade && prevShade && activeShade.from === prevShade.from && activeShade.to === prevShade.to;
         var shadeSpec = activeShade || (prevShade && !reduce ? prevShade : null);
-        if (shadeSpec) {
+        if (entered && shadeSpec) {
           var plotH = H - p.t - p.b;
           var sRect = svgEl("rect", {
             x: X(shadeSpec.from), y: p.t,
@@ -275,14 +292,15 @@
             height: plotH, fill: "var(--sale)", opacity: .3
           });
           svg.appendChild(sRect);
-          if (!reduce && activeShade && !prevShade) {
-            // Entering shaded step: rise from bottom to top
+          function animateUp(spec, dur) {
+            sRect.setAttribute("x", X(spec.from));
+            sRect.setAttribute("width", Math.max(0, X(spec.to) - X(spec.from)));
             sRect.setAttribute("y", H - p.b);
             sRect.setAttribute("height", 0);
-            var sStart = null, sDur = 520;
+            var sStart = null;
             function sUp(ts) {
               if (!sStart) sStart = ts;
-              var t = Math.min(1, (ts - sStart) / sDur);
+              var t = Math.min(1, (ts - sStart) / dur);
               var e = 1 - Math.pow(1 - t, 3);
               var h = plotH * e;
               sRect.setAttribute("y", (H - p.b - h).toFixed(1));
@@ -291,9 +309,27 @@
               else shadeRaf = 0;
             }
             shadeRaf = requestAnimationFrame(sUp);
+          }
+          if (!reduce && activeShade && !prevShade) {
+            animateUp(activeShade, 480);
+          } else if (!reduce && activeShade && prevShade && !sameShade) {
+            // Smooth two-phase transition: drain old highlight down, then fill new highlight up
+            sRect.setAttribute("x", X(prevShade.from));
+            sRect.setAttribute("width", Math.max(0, X(prevShade.to) - X(prevShade.from)));
+            var swStart = null, swDur = 240;
+            function sSwap(ts) {
+              if (!swStart) swStart = ts;
+              var t = Math.min(1, (ts - swStart) / swDur);
+              var e = t * t;
+              var h = plotH * (1 - e);
+              sRect.setAttribute("y", (H - p.b - h).toFixed(1));
+              sRect.setAttribute("height", h.toFixed(1));
+              if (t < 1) shadeRaf = requestAnimationFrame(sSwap);
+              else animateUp(activeShade, 360);
+            }
+            shadeRaf = requestAnimationFrame(sSwap);
           } else if (!reduce && !activeShade && prevShade) {
-            // Leaving shaded step (up or down): retract from top to bottom
-            var dStart = null, dDur = 420;
+            var dStart = null, dDur = 360;
             function sDown(ts) {
               if (!dStart) dStart = ts;
               var t = Math.min(1, (ts - dStart) / dDur);
@@ -315,7 +351,7 @@
             var pts = seriesData[s.key].map(function (val, j) { return (j ? "L" : "M") + X(j).toFixed(1) + "," + Y(val).toFixed(1); }).join("");
             var path = svgEl("path", { d: pts, fill: "none", stroke: col, "stroke-width": 2.1, opacity: op });
             var dot = svgEl("circle", { cx: X(N - 1), cy: Y(seriesData[s.key][N - 1]), r: 3, fill: col, opacity: op });
-            var lbl = svgEl("text", { x: X(N - 1) + 8, y: Y(seriesData[s.key][N - 1]) + 4, "text-anchor": "start", "font-size": narrow && isGbp ? 10.5 : 12, "font-weight": 500, "font-family": "Inter, sans-serif", fill: col, opacity: op }, s.label);
+            var lbl = svgEl("text", { x: X(N - 1) + 8, y: Y(seriesData[s.key][N - 1]) + 4, "text-anchor": "start", "font-size": narrow ? 10 : 12, "font-weight": 500, "font-family": "Inter, sans-serif", fill: col, opacity: op }, s.label);
             svg.appendChild(path); svg.appendChild(dot); svg.appendChild(lbl);
 
             // Min & max callouts with white halo and collision offsets
@@ -357,9 +393,11 @@
                 ? "$" + ev.toFixed(2) + e.tag
                 : (isGbp
                   ? fmtGbp(ev, false) + e.tag
-                  : (mode === "count"
-                    ? Math.round(ev).toLocaleString() + e.tag
-                    : ((Math.round(ev - 100) >= 0 ? "+" : "") + Math.round(ev - 100) + "%" + e.tag)));
+                  : (isPct
+                    ? ev.toFixed(1).replace(/\.0$/, "") + "%" + e.tag
+                    : (mode === "count"
+                      ? Math.round(ev).toLocaleString() + e.tag
+                      : ((Math.round(ev - 100) >= 0 ? "+" : "") + Math.round(ev - 100) + "%" + e.tag))));
               var ed = svgEl("circle", { cx: ex, cy: ey, r: 2.8, fill: "#FFFFFF", stroke: col, "stroke-width": 1.6, opacity: op });
               var elbl = svgEl("text", {
                 x: tx, y: ty, "text-anchor": anchor, "font-size": narrow ? 9.5 : 10.5, "font-weight": 500,
@@ -429,7 +467,7 @@
             hDots[s.key].setAttribute("visibility", "visible");
             var txt = s.label + ": ";
             if (hasRaw) txt += "$" + raw[s.key][idx].toFixed(2) + "/lb  (" + fmtPct(data[s.key][idx]) + ")";
-            else txt += mode === "count" ? (isGbp ? fmtGbp(val, false) : (slug === "game-seasons" ? val.toFixed(1) + " (Jan 2018=100)" : Math.round(val).toLocaleString() + (slug === "bike-weather" ? " bikes/day" : ""))) : val.toFixed(1);
+            else txt += mode === "count" ? (isGbp ? fmtGbp(val, false) : (isPct ? val.toFixed(1).replace(/\.0$/, "") + "%" : (slug === "game-seasons" ? val.toFixed(1) + " (Jan 2018=100)" : Math.round(val).toLocaleString() + (slug === "bike-weather" ? " bikes/day" : "")))) : val.toFixed(1);
             tip.appendChild(el("div", { style: "color:" + col }, txt));
           });
           if (hasRaw && visibleKeys.length === 2) {
