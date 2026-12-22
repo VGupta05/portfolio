@@ -573,7 +573,7 @@
     if (wide.addEventListener) wide.addEventListener("change", embed);
     s.appendChild(desktop);
     var mobile = el("div", { "class": "dashboard-mobile" }), mf = el("div", { "class": "frame" });
-    mf.appendChild(el("img", { src: base + t.mobileImage, alt: t.alt, loading: "lazy" }));
+    mf.appendChild(el("img", { src: base + t.mobileImage, alt: t.alt, width: "1200", height: "750", loading: "lazy" }));
     mobile.appendChild(mf); s.appendChild(mobile);
     var p = el("p", { "class": "fine" }); p.appendChild(link(t.url, "Open the full dashboard on Tableau Public", true)); s.appendChild(p);
   }
@@ -589,7 +589,7 @@
       if (wide.addEventListener) wide.addEventListener("change", embed);
       s.appendChild(desktop);
       var mobile = el("div", { "class": "dashboard-mobile" }), mf = el("div", { "class": "frame" });
-      mf.appendChild(el("img", { src: base + pb.mobileImage, alt: pb.alt, loading: "lazy" }));
+      mf.appendChild(el("img", { src: base + pb.mobileImage, alt: pb.alt, width: "1200", height: "750", loading: "lazy" }));
       mobile.appendChild(mf); s.appendChild(mobile);
       var p = el("p", { "class": "fine" });
       p.appendChild(link(pb.url, "Open the full dashboard in Power BI", true));
@@ -638,8 +638,8 @@
     });
     c.wrap.appendChild(ol);
 
-    // Optional 13-bar lag correlation chart if data/lag_results.csv exists
-    fetch(base + "data/lag_results.csv").then(function (r) {
+    // Optional 13-bar lag correlation chart (Coffee pass-through only)
+    if (d.slug === "coffee-pass-through") fetch(base + "data/lag_results.csv").then(function (r) {
       if (!r.ok) return null;
       return r.text();
     }).then(function (txt) {
@@ -680,6 +680,8 @@
 
       var ev = evLink("sql/03_lag.sql");
       ev.style.cssText = "display:block;margin-top:8px;font-size:11.5px;color:#5C5A55;";
+      var evA = ev.querySelector("a");
+      if (evA) evA.style.color = "#5C5A55";
       card.appendChild(ev);
 
       c.wrap.insertBefore(card, ol);
