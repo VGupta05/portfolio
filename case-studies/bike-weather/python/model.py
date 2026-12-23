@@ -26,6 +26,7 @@ month_cols = pd.get_dummies(df["month"], prefix="m", drop_first=True, dtype=floa
 
 X_cal = pd.concat([dow_cols, month_cols, df[["is_covid"]]], axis=1)
 X_weather = pd.concat([X_cal, df[["log_prcp", "is_rain", "tmax_f", "has_snow", "wind_mph"]]], axis=1)
+X_cal_roll = pd.concat([X_cal, df[["roll28"]]], axis=1)
 X_weather_roll = pd.concat([X_weather, df[["roll28"]]], axis=1)
 
 train_mask = df["year"] <= 2024
@@ -52,6 +53,7 @@ print(f"Test days  (2025-2026): {test_mask.sum()}\n")
 
 pred_cal, _ = fit_and_score(X_cal, "Calendar only")
 pred_w, beta_w = fit_and_score(X_weather, "Calendar + weather")
+fit_and_score(X_cal_roll, "Calendar + 28-day baseline")
 pred_r, _ = fit_and_score(X_weather_roll, "Weather + 28-day baseline")
 
 mae_cal = np.mean(np.abs(y_test - pred_cal))
@@ -62,6 +64,13 @@ cols = ["intercept"] + list(X_weather.columns)
 print("\nWeather effects (bikes/day holding day-of-week & month fixed):")
 for name in ["is_rain", "log_prcp", "tmax_f", "has_snow", "wind_mph"]:
     print(f"  {name:10s}: {beta_w[cols.index(name)]:+8.1f}")
+
+# Rain has two terms (any rain, and how much), so add both for an average rainy day
+wet = df.loc[train_mask & (df['is_rain'] == 1), 'log_prcp']
+rain_day = beta_w[cols.index('is_rain')] + beta_w[cols.index('log_prcp')] * wet.mean()
+print(f'  average rainy day, both rain terms together: {rain_day:+.0f}')
+for y in (2025, 2026):
+    print(f'{y}: actual {y_test[test_yr == y].mean():.0f}/day, predicted {pred_w[test_yr == y].mean():.0f}/day')
 
 # Export monthly actual vs. weather-model prediction for the site chart (2013-2026)
 X_all_w = np.column_stack([np.ones(len(df)), X_weather.to_numpy(dtype=float)])

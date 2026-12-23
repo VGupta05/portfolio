@@ -1,8 +1,8 @@
 """VCT Champions 2025 Paris — Pillar 3: Structure vs. Opening Duels vs. Heroics.
 
 Models head-to-head within-map differentials (team minus opponent on each of the
-88 maps) using 5-fold GroupKFold grouped by match_id so maps from the same
-series never leak across train and test folds.
+88 maps) with 5 folds split by match_id, so maps from the same series never sit
+in both train and test. Scores are the average of 60 different splits.
 
 Controls for:
   - Pre-tournament seeding pool gap (official Liquipedia Pools 1-4)
@@ -15,7 +15,6 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, roc_auc_score
-from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -55,19 +54,25 @@ def add_differentials(df: pd.DataFrame) -> pd.DataFrame:
     return opp
 
 
-def eval_cv(df: pd.DataFrame, features: list[str], C: float = 1.0) -> tuple[float, float]:
+def eval_cv(df: pd.DataFrame, features: list[str], C: float = 1.0) -> tuple[float, float, float, float]:
     X = df[features].to_numpy()
     y = df["won_map"].to_numpy()
     groups = df["match_id"].to_numpy()
-    gkf = GroupKFold(n_splits=5)
-    preds, probs, trues = [], [], []
-    for tr, te in gkf.split(X, y, groups):
-        pipe = make_pipeline(StandardScaler(), LogisticRegression(C=C, max_iter=1000))
-        pipe.fit(X[tr], y[tr])
-        preds.extend(pipe.predict(X[te]))
-        probs.extend(pipe.predict_proba(X[te])[:, 1])
-        trues.extend(y[te])
-    return accuracy_score(trues, preds), roc_auc_score(trues, probs)
+    # The split moves the score a few points with only 34 matches, so average 60 different splits
+    matches = np.unique(groups)
+    accs, aucs = [], []
+    for seed in range(60):
+        order = np.random.default_rng(seed).permutation(matches)
+        fold_of = {m: i % 5 for i, m in enumerate(order)}
+        fold = np.array([fold_of[g] for g in groups])
+        probs = np.zeros(len(y))
+        for k in range(5):
+            pipe = make_pipeline(StandardScaler(), LogisticRegression(C=C, max_iter=1000))
+            pipe.fit(X[fold != k], y[fold != k])
+            probs[fold == k] = pipe.predict_proba(X[fold == k])[:, 1]
+        accs.append(accuracy_score(y, probs > 0.5))
+        aucs.append(roc_auc_score(y, probs))
+    return float(np.mean(accs)), float(np.mean(aucs)), min(accs), max(accs)
 
 
 def main() -> None:
@@ -92,12 +97,12 @@ def main() -> None:
         ],
     }
 
-    print("=== 5-Fold Match-Grouped CV (GroupKFold by match_id) ===")
+    print("=== 5-Fold Match-Grouped CV, average of 60 splits ===")
     cv_rows = []
     for name, feats in models.items():
-        acc, auc = eval_cv(df, feats)
-        print(f"{name:62s} | Acc: {acc*100:5.1f}% | AUC: {auc:.3f}")
-        cv_rows.append({"model": name, "cv_accuracy_pct": round(acc * 100, 1), "cv_roc_auc": round(auc, 3)})
+        acc, auc, low, high = eval_cv(df, feats)
+        print(f"{name:62s} | Acc: {acc*100:5.1f}% (range {low*100:.1f} to {high*100:.1f}) | AUC: {auc:.3f}")
+        cv_rows.append({"model": name, "cv_accuracy_pct": round(acc * 100, 1), "cv_low_pct": round(low * 100, 1), "cv_high_pct": round(high * 100, 1), "cv_roc_auc": round(auc, 3)})
 
     # Fit standardized Full Controlled Model on all 88 maps (176 symmetric rows)
     full_feats = models["E. Full controlled model (Skill + Duels + Heroics + Structure)"]

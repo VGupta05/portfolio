@@ -57,11 +57,12 @@ for game, name, date_str, kind in events:
         sub = g.loc[dt + pd.Timedelta(days=a) : dt + pd.Timedelta(days=b), "avg"]
         return np.nan if len(sub) < 3 else (sub.mean() - base) / base * 100
 
-    # Half-life: first day post-launch where 3-day rolling avg drops to halfway back to baseline
+    # Half-life: days from launch until, after the peak day, the 3-day rolling avg is halfway back to baseline
     half_day = np.nan
     post = g.loc[dt : dt + pd.Timedelta(days=90), "avg"].rolling(3, min_periods=1).mean()
     mid = base + 0.5 * (peak_avg - base)
-    below = post.loc[post.index > dt][post.loc[post.index > dt] <= mid]
+    after_peak = post.loc[post.index > w1["avg"].idxmax()]
+    below = after_peak[after_peak <= mid]
     if len(below) > 0:
         half_day = (below.index[0] - dt).days
 

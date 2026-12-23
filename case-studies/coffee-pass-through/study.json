@@ -5,26 +5,26 @@
   "title": "When coffee bean prices jump, how fast do shelf prices follow?",
   "role": "Pricing",
   "question": "Arabica prices jumped hard in the last few years. I drink a lot of coffee, so I want to know how long it takes a jump in the bean price to reach the grocery shelf, and whether the shelf price comes back down when the beans do.",
-  "headline": "Across 34 years (n = 363 months), retail coffee tracks arabica beans two months earlier (r = 0.331, slowing to 5 months since 2020) and rises 3x faster after hikes than it falls after drops.",
+  "headline": "Store coffee goes up faster than it comes down. Over 34 years, bean hikes started showing on the shelf within about 2 months. Drops took closer to 9, and after a year it looks about even.",
   "tag": {
     "value": "2 mo",
     "caption": "peak lag"
   },
   "figures": [
     {
-      "value": "2 mo",
-      "label": "peak lag (r = 0.331, n = 363)",
-      "evidence": "sql/03_lag.sql"
+      "value": "41%",
+      "label": "of a bean hike on the shelf after 2 months",
+      "evidence": "python/up_down.py"
     },
     {
-      "value": "+1.14%",
-      "label": "avg retail move after bean hikes",
-      "evidence": "sql/04_asymmetry.sql"
+      "value": "~0%",
+      "label": "of a bean drop on the shelf after 2 months",
+      "evidence": "python/up_down.py"
     },
     {
-      "value": "-0.33%",
-      "label": "avg retail move after bean drops",
-      "evidence": "sql/04_asymmetry.sql"
+      "value": "9 mo",
+      "label": "until hikes and drops look about the same",
+      "evidence": "python/up_down.py"
     }
   ],
   "data": {
@@ -99,7 +99,7 @@
     },
     {
       "ask": "After beans jump like in 2024–2026, how long does the lag take?",
-      "answer": "Across all 363 valid months, retail moves most closely with arabica two months earlier (r = 0.331). Same-month movement is weaker (0.182), and by 7–10 months the link fades near zero.",
+      "answer": "Across all 363 valid months, this month's shelf price lines up best with the bean price from two months ago (r = 0.331). Since 2020 it's been slower, with the best match at 5 to 6 months.",
       "show": [
         "bean_index",
         "retail_index"
@@ -112,13 +112,13 @@
     },
     {
       "ask": "When beans drop back down, do shelf prices follow?",
-      "answer": "Barely. Two months after beans rose (+6.26% on average across 180 months), retail rose +1.14%. Two months after beans fell (-5.02% on average across 183 months), retail only edged down -0.33%. As of Nov 2026, a 1 lb bag goes for $9.33, so that's roughly an 11¢ increase vs. 3¢ back down.",
+      "answer": "Yes, they just take longer. Two months after a bean hike, about 41% of it is on the shelf. Two months after a drop, basically none of it is. By month 9 it's 35% for hikes and 32% for drops, so I can't tell them apart anymore.",
       "show": [
         "bean_index",
         "retail_index"
       ],
       "focus": "retail_index",
-      "evidence": "sql/04_asymmetry.sql"
+      "evidence": "python/up_down.py"
     }
   ],
   "findingsTitle": "What the numbers show",
@@ -139,9 +139,9 @@
       "summary": "Self-joins on exact calendar-month offsets to find which lag aligns bean and retail percent changes best."
     },
     {
-      "title": "04 · Up vs. down asymmetry",
+      "title": "04 · First look at hikes vs. drops",
       "file": "sql/04_asymmetry.sql",
-      "summary": "Compares average retail percent changes 2 months after bean increases versus bean decreases."
+      "summary": "Averages the retail change 2 months after bean increases and decreases. It can't separate hikes and drops from normal price creep, so the page uses python/up_down.py for that."
     },
     {
       "title": "05 · Export chart CSV",
@@ -156,9 +156,14 @@
       "summary": "Recomputes the lag-2 correlation from data/coffee_chart.csv on a continuous monthly index (r = 0.330, n = 363 vs. SQL r = 0.331)."
     },
     {
-      "title": "Significance & pre/post-2020 check",
+      "title": "Lag before and after 2020",
       "file": "python/deep_check.py",
-      "summary": "Runs a Welch two-sample t-test on hike vs. drop moves (t = 3.98, p < 0.0001) and compares peak lag before vs. after 2020 (2 mo vs. 5 mo)."
+      "summary": "Splits the lag correlation into 1992 to 2019 and 2020 to 2026."
+    },
+    {
+      "title": "Hikes vs. drops over 12 months",
+      "file": "python/up_down.py",
+      "summary": "Measures how much of a bean hike or drop is on the shelf 1 to 12 months later, with normal price creep taken out."
     }
   ],
   "dashboards": {
@@ -171,22 +176,22 @@
   },
   "findings": [
     {
-      "text": "Bean and retail percent changes correlate most strongly at a 2-month lag (r = 0.331 across 363 months), peaking after 0.182 at lag 0 and 0.280 at lag 1, then fading to 0.236 at lag 3 and near zero by 7 to 10 months.",
+      "text": "This month's shelf price lines up best with the bean price from two months earlier (r = 0.331 across 363 months). It's weaker in the same month (0.182) and near zero by 7 to 10 months.",
       "evidence": "sql/03_lag.sql",
       "figure": "2 mo",
       "label": "peak lag"
     },
     {
-      "text": "After months when arabica beans rose (+6.26% on average across 180 months), retail ground coffee rose +1.14% two months later. As of Nov 2026, a 1 lb bag goes for $9.33, so that would have been about an 11¢ increase.",
-      "evidence": "sql/04_asymmetry.sql",
-      "figure": "+1.14%",
-      "label": "after bean hikes"
+      "text": "Two months after a bean hike, about 41% of it had reached the shelf. The range is wide (13% to 70%) because a few big price spikes do a lot of the work. From 1998 to 2020, without the biggest ones, it was closer to 16%.",
+      "evidence": "python/up_down.py",
+      "figure": "41%",
+      "label": "of a hike after 2 months"
     },
     {
-      "text": "After months when arabica beans fell (-5.02% on average across 183 months), retail ground coffee only dropped -0.33% two months later. As of Nov 2026, a 1 lb bag goes for $9.33, so that would have been just 3¢ back down.",
-      "evidence": "sql/04_asymmetry.sql",
-      "figure": "-0.33%",
-      "label": "after bean drops"
+      "text": "Two months after a bean drop, the estimate is -15% with a range of -33% to 3%, so I read that as nothing yet. At month 6 it's about 16% and at month 9 it's about 32%.",
+      "evidence": "python/up_down.py",
+      "figure": "~0%",
+      "label": "of a drop after 2 months"
     },
     {
       "text": "Independent pandas verification on data/coffee_chart.csv reproduces the exact sample size (n = 363) and correlation (r = 0.330 vs. SQL r = 0.331, the 0.001 difference coming from 2-decimal rounding in the chart export).",
@@ -195,26 +200,27 @@
       "label": "pandas check"
     },
     {
-      "text": "The hike-vs-drop gap is statistically real: if there were no real difference, a gap this big would show up less than 0.01% of the time (Welch t = 3.98, p < 0.0001). Per 1% bean move, retail reacts about 3x stronger going up (+0.187%) than going down (-0.062%).",
-      "evidence": "python/deep_check.py",
-      "figure": "3x",
-      "label": "stronger going up"
+      "text": "The gap between hikes and drops is clearest at month 2 (p = 0.013), and it shows up before 2020, after 2020 and from 1998 to 2020. By month 6 it's no longer clear (p = 0.120) and by month 9 it's gone (p = 0.861).",
+      "evidence": "python/up_down.py",
+      "figure": "2 mo",
+      "label": "when the gap is clearest"
     },
     {
-      "text": "Pass-through actually slowed down after 2020 instead of speeding up. From 1992 to 2019 the peak lag was 2 months (r = 0.357); from 2020 to 2026 it stretched to 5 months (r = 0.388), likely from longer supply contracts and slower shelf resets.",
+      "text": "The lag got longer after 2020. From 1992 to 2019 the best match was 2 months (r = 0.357). From 2020 to 2026 it was 5 months (r = 0.388), with 6 months almost tied (0.383). That's only about 76 months of data, and this data can't say why it slowed down.",
       "evidence": "python/deep_check.py",
-      "figure": "5 mo",
+      "figure": "5-6 mo",
       "label": "lag since 2020"
     }
   ],
   "nextSteps": [
     "Adjust for overall inflation (CPI) to see how much of the gap between hikes and drops is just normal price creep over time.",
-    "Look at months 0 to 6 together instead of one month at a time, to see how much of a bean price swing actually shows up on the shelf in total."
+    "Add shipping and roasting costs to see if they explain why the lag got longer after 2020."
   ],
   "caveats": [
     "Correlation at a lag shows the two series move together after a delay; it does not prove arabica prices alone cause retail changes.",
     "Retail prices are US city averages for ground coffee (monthly), which hide brand, roast, private-label, and regional differences.",
-    "Overall inflation drifts retail prices slightly upward over time, which contributes to the asymmetry between average up-months and down-months.",
-    "Skipping missing retail months rather than interpolating avoids fake price moves, though it leaves a blind spot across the 2008–2009 recession window and a few shorter gaps."
+    "Shelf prices creep up about 0.4% a month even when beans do nothing, which makes hikes look bigger than they are in a simple average. The model takes that creep out before comparing hikes and drops.",
+    "Skipping missing retail months rather than interpolating avoids fake price moves, though it leaves a blind spot across the 2008–2009 recession window and a few shorter gaps.",
+    "Beans are only part of what a bag costs. Roasting, shipping and labor aren't in here."
   ]
 }

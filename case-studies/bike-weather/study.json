@@ -5,26 +5,26 @@
   "title": "Can the weather forecast predict how many people bike to work?",
   "role": "Demand forecasting",
   "question": "Seattle counts every bike that crosses the Fremont Bridge, every hour. I want to see how much of the daily swing comes from rain, temperature and the day of the week, and whether a simple model could plan for tomorrow.",
-  "headline": "Adding weather cuts average daily prediction error by 21% on 2025-2026 data (off by 602 bikes/day instead of 761), and adding a 28-day rolling baseline cuts it further to 414.",
+  "headline": "Adding weather cuts the average daily miss by 21% on 2025-2026 days the model never saw (602 bikes a day instead of 761). Adding the last 28 days of ridership gets it to 414.",
   "tag": {
-    "value": "323",
-    "caption": "fewer bikes when it rains"
+    "value": "543",
+    "caption": "fewer bikes on an average rainy day"
   },
   "figures": [
     {
-      "value": "323",
-      "label": "fewer bikes on rainy days",
+      "value": "543",
+      "label": "fewer bikes on an average rainy day",
       "evidence": "python/model.py"
     },
     {
-      "value": "-52%",
-      "label": "weekday drop in heavy rain",
-      "evidence": "sql/02_explore.sql"
+      "value": "-39%",
+      "label": "weekday drop in heavy rain, same months",
+      "evidence": "python/checks.py"
     },
     {
-      "value": "-68%",
-      "label": "weekend drop in heavy rain",
-      "evidence": "sql/02_explore.sql"
+      "value": "-59%",
+      "label": "weekend drop in heavy rain, same months",
+      "evidence": "python/checks.py"
     }
   ],
   "data": {
@@ -79,12 +79,12 @@
   "story": [
     {
       "ask": "How has Seattle biking changed over the last 14 years?",
-      "answer": "Seattle biking spikes hard every summer, dropped off during 2020 and 2021, and finally passed pre-COVID 2019 (3,252/day) in 2026 (3,595/day).",
+      "answer": "Biking spikes hard every summer and dropped off during 2020 and 2021. January to November 2026 averaged 3,595 a day, above the same months in 2019 (3,371). The counter changed in 2025 though, so I wouldn't call that a record yet.",
       "show": [
         "actual"
       ],
       "focus": "actual",
-      "evidence": "sql/02_explore.sql"
+      "evidence": "python/checks.py"
     },
     {
       "ask": "How close can weather alone get to predicting daily bikes?",
@@ -97,7 +97,7 @@
     },
     {
       "ask": "How close was it in 2025?",
-      "answer": "Pretty close. In 2025, actual crossings averaged 2,824/day vs. 2,696 predicted (off by 389/day on average). In October and December it was within about 25 bikes/day of the real monthly average.",
+      "answer": "Pretty close. In 2025, actual crossings averaged 2,824/day vs. 2,698 predicted (off by 388/day on average). In October and December it was within about 25 bikes/day of the real monthly average.",
       "show": [
         "actual",
         "forecast"
@@ -110,7 +110,7 @@
     },
     {
       "ask": "So why did 2026 come in higher every single month?",
-      "answer": "Actual counts averaged 3,595/day vs. 2,828 predicted (off by 840/day on average), beating 2025 in every month through November. Weather explains the ups and downs between days, not a whole-year jump like this. Also, Seattle now labels this a combined bike and scooter counter.",
+      "answer": "Actual counts averaged 3,595/day vs. 2,830 predicted, above 2025 in every month through November. Weather can't explain a whole-year jump like that. The counter might, since the east sidewalk went from 37% of bikes in June 2025 to 72% in July.",
       "show": [
         "actual",
         "forecast"
@@ -120,7 +120,7 @@
         "to": 166
       },
       "focus": "actual",
-      "evidence": "python/model.py"
+      "evidence": "python/checks.py"
     }
   ],
   "findingsTitle": "What the numbers show",
@@ -146,6 +146,11 @@
       "title": "Bike demand model",
       "file": "python/model.py",
       "summary": "Tests calendar-only vs. calendar + weather predictions on 2025-2026 and exports monthly averages to data/bike_chart.csv."
+    },
+    {
+      "title": "Rain, season and counter checks",
+      "file": "python/checks.py",
+      "summary": "Compares heavy rain with dry days from the same months, counts the days behind each number, and tracks the split between the two sidewalks."
     }
   ],
   "dashboards": {
@@ -164,25 +169,25 @@
       "label": "closer with weather"
     },
     {
-      "text": "Weekday commuters ride through rain way more than weekend riders. Heavy rain (0.50+ in) cuts weekday crossings from 3,534 to 1,691 (-52%), while weekend crossings drop from 2,206 to 702 (-68%).",
-      "evidence": "sql/02_explore.sql",
-      "figure": "-68%",
+      "text": "Weekday riders stick with it in the rain more than weekend riders. Heavy rain (0.50+ in) mostly falls in winter, so I compared those days with dry days from the same months. Weekdays drop from 2,769 to 1,691 (-39%) and weekends from 1,732 to 702 (-59%).",
+      "evidence": "python/checks.py",
+      "figure": "-59%",
       "label": "heavy rain, weekend"
     },
     {
-      "text": "Warm rain barely keeps people off bikes (3,864 dry vs. 3,686 rainy above 85F). Cold rain is a different story (1,212 dry vs. 751 rainy below 40F).",
+      "text": "Rain costs less when it's warm. Between 70 and 84F, rainy days averaged 3,203 bikes vs. 3,761 dry (-15%). Below 40F it was 751 vs. 1,212 (-38%). Above 85F it only rained 5 days in 14 years, so I left that out.",
       "evidence": "sql/02_explore.sql",
-      "figure": "3,686",
-      "label": "rainy 85F+ avg"
+      "figure": "-15%",
+      "label": "rainy day at 70 to 84F"
     },
     {
-      "text": "On a typical day, any rain at all knocks about 323 bikes off the count (holding day of week and month the same), and each extra 1F warmer adds about 42 bikes.",
+      "text": "With the same day of week, month and temperature, an average rainy day has about 543 fewer bikes. A light sprinkle costs around 323 and it grows as it rains more. Each extra 1F adds about 42 bikes.",
       "evidence": "python/model.py",
-      "figure": "323",
-      "label": "any-rain drop"
+      "figure": "543",
+      "label": "average rainy day drop"
     },
     {
-      "text": "Adding the average ridership from the previous 28 days (shifted by 1 day so it never peeks ahead) catches the 2026 shift automatically. Overall 2025-2026 error drops from 602 to 414 bikes/day (R2 jumps to 0.842), and 2026 error drops from 840 to 468.",
+      "text": "Adding the average of the previous 28 days catches the 2026 shift on its own. Error drops from 602 to 414 bikes/day (R2 of 0.842), and in 2026 from 840 to 468. Weather still earns its spot, since the 28-day average without it misses by 568.",
       "evidence": "python/model.py",
       "figure": "468",
       "label": "2026 error w/ baseline"
@@ -195,7 +200,8 @@
   "caveats": [
     "Sea-Tac is about 16 miles south of the Fremont Bridge, and rain in Seattle is spotty. It can be dry at the bridge while raining at the airport, or start pouring 15 minutes later after the first spot already dried up.",
     "The model uses actual recorded weather instead of the day-before forecast, so predicting tomorrow live would miss by a bit more.",
-    "Seattle's Data.gov page now calls this a Combined Bicycle and Scooter Counter, which may explain part of the 2026 jump over 2025.",
-    "Rolling hours up to daily totals hides timing: a dry morning commute followed by an evening downpour looks the same as all-day drizzle."
+    "In July 2025 the east sidewalk jumped from 37% of all bikes to 72% in one month. That looks like a change to the counter, so 2025 and 2026 may not compare cleanly with earlier years. Seattle also now calls it a combined bike and scooter counter.",
+    "Rolling hours up to daily totals hides timing: a dry morning commute followed by an evening downpour looks the same as all-day drizzle.",
+    "The counter sees every crossing, so this is all riders and not only commuters."
   ]
 }

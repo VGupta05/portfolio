@@ -5,7 +5,7 @@
   "title": "How San Francisco Shock broke the 2019 Overwatch League",
   "role": "Esports analytics",
   "question": "San Francisco Shock and Vancouver Titans traded blows all through 2019, then Shock closed the playoffs on a 20-map win streak and swept the Grand Finals 4-0. Using all 3,567 rounds (1,369 maps) from Blizzard's 2019 OWL Stats Lab, I looked at how 2-2-2 Role Lock and Attack time bank split the two teams apart.",
-  "headline": "After 2-2-2 Role Lock arrived in Stage 4, league-wide time banks tightened (p = 0.012), Vancouver fell to 52.2% in playoffs, and Shock closed on a 20-0 map streak backed by an 89.2% league-wide time-bank win rate.",
+  "headline": "Shock closed the 2019 playoffs on 20 straight map wins. After 2-2-2 Role Lock arrived in Stage 4, Vancouver dropped from winning 77% of maps to 57%, while Shock held steady.",
   "tag": {
     "value": "20-0",
     "caption": "Shock playoff closing map streak"
@@ -22,9 +22,9 @@
       "evidence": "sql/02_explore.sql"
     },
     {
-      "value": "85.2%",
-      "label": "Shock Post-Season win rate (vs 52.2% Titans)",
-      "evidence": "sql/02_explore.sql"
+      "value": "57%",
+      "label": "Titans map win rate after Role Lock (77% before)",
+      "evidence": "python/analyze.py"
     }
   ],
   "data": {
@@ -81,7 +81,7 @@
     },
     {
       "ask": "When did Shock flip the rivalry?",
-      "answer": "Stage 2. Shock posted a 100.0% regular-season map win rate (the Golden Stage) while banking an average of 141.1 seconds of Attack time per map, then beat Vancouver 4-2 in the Stage 2 Finals.",
+      "answer": "Stage 2. Shock won all 28 of their decided regular-season maps (the Golden Stage), then beat Vancouver 4-2 in the Stage 2 Finals.",
       "show": ["shock_win_pct", "titans_win_pct"],
       "focus": "shock_win_pct",
       "shade": { "from": 2, "to": 3 },
@@ -89,7 +89,7 @@
     },
     {
       "ask": "What happened when 2-2-2 Role Lock killed GOATS in Stage 4?",
-      "answer": "Across the whole league, winning teams finished Attack with 14.5 seconds less leftover clock on average (dropping from 94.2s to 79.7s; if Role Lock had no effect, a shift that large would show up only ~1.2% of the time, p = 0.012). Vancouver slid to 61.3% in Stage 4 and 52.2% in Playoffs (55.9 to 63.2s avg time bank), while Shock held 80.0% in Stage 4 and 85.2% in Playoffs (85.2 to 93.0s).",
+      "answer": "Vancouver slipped. They won 94 of 122 maps (77.0%) before Role Lock and 31 of 54 (57.4%) after, a drop that size would show up by luck only about 1% of the time. Shock went from 75.6% to 82.5%, which is close enough to call steady.",
       "show": ["shock_win_pct", "titans_win_pct"],
       "focus": "shock_win_pct",
       "shade": { "from": 6, "to": 7 },
@@ -121,9 +121,9 @@
   ],
   "python": [
     {
-      "title": "Time-bank model, Role Lock t-test, and playoff streak",
+      "title": "Time bank, Role Lock check, and playoff streak",
       "file": "python/analyze.py",
-      "summary": "Runs exact binomial + 95% Wilson CI, time-bank logistic regression, Welch t-test on Role Lock, exports timebank_buckets.csv, and verifies Shock's 20-0 streak."
+      "summary": "Runs exact binomial + 95% Wilson CI, a time-bank win curve, compares time banks before and after Role Lock on the same maps, tests both teams' win rates, and verifies Shock's 20-0 streak."
     }
   ],
   "dashboards": {
@@ -155,10 +155,10 @@
       "label": "win rate ahead 2+ min"
     },
     {
-      "text": "When 2-2-2 Role Lock replaced GOATS in Stage 4, winning teams across the league finished Attack with 14.5 seconds less leftover clock on average (94.2s down to 79.7s; if Role Lock had no real effect, a drop this large would show up only ~1.2% of the time, Welch t = 2.51, p = 0.012), while draw rates stayed flat (2.4% vs 2.3%). Vancouver's win rate fell from 80.0% in Stage 1 to 61.3% in Stage 4 and 52.2% in Playoffs (55.9 to 63.2s avg), while Shock held 80.0% in Stage 4 and 85.2% in Playoffs (85.2 to 93.0s).",
+      "text": "Winning teams finished Attack with about 12 seconds less leftover clock after Role Lock when I compare the same maps, but the range runs from 24 seconds less to 1 second more (p = 0.073), so that could be noise. Vancouver's drop is clearer: 77.0% of maps before Role Lock and 57.4% after (p = 0.011). Role Lock came with other changes like rosters and opponents, so this can't prove it was the cause.",
       "evidence": "python/analyze.py",
-      "figure": "-14.5s",
-      "label": "less time banked after 2-2-2"
+      "figure": "-20 pts",
+      "label": "Titans map win rate after 2-2-2"
     }
   ],
   "nextSteps": [

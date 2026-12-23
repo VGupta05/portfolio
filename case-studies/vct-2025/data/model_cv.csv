@@ -1,6 +1,6 @@
-model,cv_accuracy_pct,cv_roc_auc
-A. Pre-match skill only (seed + LOMO rating),44.3,0.394
-B. Opening duels only (FK-FD diff),67.0,0.698
-"C. Firepower & heroics (ADR, max ADR, 2K+, clutches, HS%)",94.3,0.971
-"D. Team trading structure (avg KAST, min KAST floor, spread)",88.6,0.934
-E. Full controlled model (Skill + Duels + Heroics + Structure),90.9,0.966
+model,cv_accuracy_pct,cv_low_pct,cv_high_pct,cv_roc_auc
+A. Pre-match skill only (seed + LOMO rating),44.1,33.0,52.3,0.412
+B. Opening duels only (FK-FD diff),67.0,67.0,67.0,0.708
+"C. Firepower & heroics (ADR, max ADR, 2K+, clutches, HS%)",93.5,90.9,95.5,0.971
+"D. Team trading structure (avg KAST, min KAST floor, spread)",87.1,84.1,88.6,0.929
+E. Full controlled model (Skill + Duels + Heroics + Structure),91.5,87.5,93.2,0.969

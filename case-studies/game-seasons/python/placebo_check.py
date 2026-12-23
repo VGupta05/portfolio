@@ -33,6 +33,18 @@ for game, g_df in daily.groupby("game"):
             continue
         pool_lifts.append((wk_s.mean() - base_s.mean()) / base_s.mean() * 100)
 
+    # Same idea for day 60, to see if a lift that lasted is unusual too
+    pool60 = []
+    for dt in g.index:
+        if dt + pd.Timedelta(days=62) > PRE_COVID or any(abs((dt - r).days) <= 14 for r in real_dates):
+            continue
+        base_s = g.loc[dt - pd.Timedelta(days=29) : dt - pd.Timedelta(days=2), 'avg']
+        if len(base_s) < 20:
+            continue
+        late = g.loc[dt + pd.Timedelta(days=56) : dt + pd.Timedelta(days=62), 'avg'].mean()
+        pool60.append((late - base_s.mean()) / base_s.mean() * 100)
+    pool60 = np.array(pool60)
+
     pool = np.array(pool_lifts)
     print(f"\n=== {game} (placebo pool: {len(pool)} non-launch days, median {np.median(pool):+.1f}%, 95th pct {np.percentile(pool, 95):+.1f}%) ===")
     for _, r in ev.iterrows():
@@ -48,6 +60,8 @@ for game, g_df in daily.groupby("game"):
             "placebo_p95": round(float(np.percentile(pool, 95)), 1),
             "pct_rank": round(float(pct_rank), 1),
             "p_emp": round(float(p_emp), 3),
+            "day60_lift_pct": r["day60_lift_pct"],
+            "day60_pct_rank": round(float(np.mean(pool60 < r["day60_lift_pct"]) * 100), 1),
         })
         print(f"  {r['event']:30s} | wk1={wk_lift:+5.1f}% | rank={pct_rank:5.1f}% | p={p_emp:.3f}")
 

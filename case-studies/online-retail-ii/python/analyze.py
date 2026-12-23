@@ -62,17 +62,30 @@ print(f"Gini coefficient: {gini:.3f}")
 print(f"Top 1%: {top1:.1f}% | Top 5%: {top5:.1f}% | Top 10%: {top10:.1f}%")
 
 # 4. Year-2 monthly returning share & Q4 seasonality (Sep-Nov vs. Jan-Aug)
+monthly["m_num"] = monthly["month"].str.slice(5, 7).astype(int)
 y2 = monthly[monthly["month"] >= "2011-01"]
 print(f"\n=== YEAR 2 MONTHLY RETURNING SHARE (Jan-Nov 2011) ===")
 print(f"Mean returning share: {y2['returning_rev_pct'].mean():.1f}% (min {y2['returning_rev_pct'].min():.1f}%, max {y2['returning_rev_pct'].max():.1f}%)")
 
-monthly["m_num"] = monthly["month"].str.slice(5, 7).astype(int)
 q4_peak = monthly[monthly["m_num"].isin([9, 10, 11])]["net_gbp"].mean()
 off_peak = monthly[monthly["m_num"].isin([1, 2, 3, 4, 5, 6, 7, 8])]["net_gbp"].mean()
 print(f"Sep-Nov avg monthly net: £{q4_peak:,.0f} vs. Jan-Aug avg: £{off_peak:,.0f} ({q4_peak/off_peak:.2f}x lift)")
 
-# 5. Average cohort retention at months 1, 3, 6, 12 (cohorts old enough to reach each milestone)
+# How much of the 2011 Sep-Nov jump came from returning buyers
+fall = y2[y2['m_num'].isin([9, 10, 11])]
+rest = y2[y2['m_num'] <= 8]
+up_ret = fall['returning_buyer_gbp'].mean() - rest['returning_buyer_gbp'].mean()
+up_new = fall['new_buyer_gbp'].mean() - rest['new_buyer_gbp'].mean()
+print(f'2011 Sep-Nov jump from returning buyers: {100 * up_ret / (up_ret + up_new):.1f}%')
+print(f'2011 first-time buyers by month: {y2["new_buyer_gbp"].min():,.0f} to {y2["new_buyer_gbp"].max():,.0f}')
+
+# The window is only 2 years, so check buyers first seen Jun 2010 or later
+late = customers[customers['first_month'] >= '2010-06-01']
+one = late[late['segment'] == 'One-off (1 order)']
+print(f'Buyers first seen Jun 2010+: one-off = {100 * len(one) / len(late):.1f}% of accounts, {100 * one["net_gbp"].sum() / late["net_gbp"].sum():.1f}% of net')
+
+# 5. Average cohort retention, months 1 to 12
 print("\n=== COHORT RETENTION (avg across eligible monthly cohorts) ===")
-for m in [1, 3, 6, 12]:
+for m in range(1, 13):
     sub = cohorts[cohorts["months_since"] == m]
     print(f"  Month +{m:2d}: {sub['retention_pct'].mean():4.1f}% avg (median {sub['retention_pct'].median():4.1f}%, n={len(sub)} cohorts)")

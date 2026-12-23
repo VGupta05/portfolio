@@ -4,8 +4,8 @@ Tests whether headline Champions Paris findings (n = 88 maps) clear statistical
 significance or sit within small-tournament noise:
   1. Pillar 1 (Map Veto): Exact binomial test vs. 50% coin flip + 95% Wilson CI,
      plus split by pre-tournament seed favorite vs. underdog.
-  2. Pillar 2 (Pistols): Chi-square & Cochran-Armitage / logistic trend test on
-     0 / 1 / 2 pistols won -> map win rate (all maps + close maps <= 4).
+  2. Pillar 2 (Pistols): exact binomial test, one row per map, on the team that
+     won both pistols (all maps + close maps <= 4).
   3. Pillar 3 (Structure vs. Opening Duels vs. Heroics): 1,000-shuffle
      within-map permutation test on standardized logistic regression weights.
 """
@@ -82,28 +82,20 @@ def main() -> None:
 
     # 2. Pillar 2: Pistol rounds chi-square test (0 vs 1 vs 2 pistols)
     econ = pd.read_csv(DATA_DIR / "economy_clean.csv")
-    ct = pd.crosstab(econ["pistols_won"], econ["won_map"])
-    chi2, p_chi2, _, _ = stats.chi2_contingency(ct)
-    p0 = econ[econ["pistols_won"] == 0]["won_map"].mean() * 100
-    p1 = econ[econ["pistols_won"] == 1]["won_map"].mean() * 100
-    p2 = econ[econ["pistols_won"] == 2]["won_map"].mean() * 100
-    print(f"\n=== Check 2: Pistol Rounds -> Map Win Rate (n={len(econ)} team-maps) ===")
-    print(f"0 pistols: {p0:.1f}% | 1 pistol: {p1:.1f}% | 2 pistols: {p2:.1f}% | chi2={chi2:.2f}, p={p_chi2:.4f}")
-    results.append({
-        "check": "Pistol wins (0/1/2) -> map win",
-        "estimate": f"33.3% / 50.0% / 66.7%",
-        "ci_or_detail": f"chi2 = {chi2:.2f}, n = {len(econ)} team-maps",
-        "p_value": round(p_chi2, 4),
-        "significant_05": p_chi2 < 0.05,
-    })
-
-    # Close maps pistol check
-    econ_m = econ.merge(tm[["match_id", "map_name", "team_name", "round_margin"]], on=["match_id", "map_name", "team_name"], how="left")
-    econ_close = econ_m[econ_m["round_margin"] <= 4]
-    if len(econ_close) > 0:
-        print(f"  Close maps (margin <= 4, n={len(econ_close)} team-maps):")
-        for pw, g in econ_close.groupby("pistols_won"):
-            print(f"    {pw} pistols: {int(g['won_map'].sum())}/{len(g)} ({g['won_map'].mean()*100:.1f}%)")
+    econ_m = econ.merge(tm[['match_id', 'map_name', 'team_name', 'round_margin']], on=['match_id', 'map_name', 'team_name'], how='left')
+    print('\n=== Check 2: Pistol Rounds -> Map Win Rate ===')
+    for pw, g in econ_m.groupby('pistols_won'):
+        print(f'  {pw} pistols: {int(g["won_map"].sum())}/{len(g)} ({g["won_map"].mean()*100:.1f}%)')
+    # Both teams on a map share one result, so test once per map: did the team that won both pistols win the map?
+    both = econ_m[econ_m['pistols_won'] == 2]
+    slices = [('all', both), ('close (<= 4 rounds)', both[both['round_margin'] <= 4]), ('not close', both[both['round_margin'] > 4])]
+    for name, g in slices:
+        k, n = int(g['won_map'].sum()), len(g)
+        lo, hi = wilson_ci(k, n)
+        p = stats.binomtest(k, n).pvalue
+        print(f'  Won both pistols, {name}: {k}/{n} maps ({k/n*100:.1f}%), 95% CI [{lo}%, {hi}%], p = {p:.3f}')
+        results.append({'check': f'Won both pistols -> won map, {name}', 'estimate': f'{k}/{n} ({k/n*100:.1f}%)',
+                        'ci_or_detail': f'95% Wilson CI [{lo}%, {hi}%]', 'p_value': round(p, 4), 'significant_05': p < 0.05})
 
     # 3. Pillar 3: 1,000-shuffle within-map permutation test on standardized weights
     df = add_differentials(tm)
@@ -144,6 +136,21 @@ def main() -> None:
             "p_value": round(p_emp, 4),
             "significant_05": p_emp < 0.05,
         })
+
+    # 8 stats were tested at once, so hold them to a stricter bar (Holm)
+    tested = sorted([r for r in results if r['check'].startswith('Permutation: ')], key=lambda r: r['p_value'])
+    passing = True
+    print('  After the Holm correction for 8 tests:')
+    for rank, r in enumerate(tested):
+        passing = passing and r['p_value'] * (len(tested) - rank) < 0.05
+        print(f'    {r["check"][13:]:20s} {"holds up" if passing else "does not"}')
+
+    # Opening duels on close maps: is the winners' average different from even?
+    close_w = df[(df['round_margin'] <= 4) & (df['won_map'] == 1)]['fk_fd_diff']
+    ci = stats.ttest_1samp(close_w, 0).confidence_interval()
+    print(f'  Close-map winners FK-FD: {close_w.mean():+.2f}, 95% CI [{ci.low:.2f}, {ci.high:.2f}] (n={len(close_w)})')
+    w = df[df['won_map'] == 1]['seed_diff']
+    print(f'  Maps won by the higher seed: {(w > 0).sum()}, by the lower seed: {(w < 0).sum()}')
 
     # Gap between KAST and FK-FD
     perm_gaps = perm_coefs[:, 0] - perm_coefs[:, 2]

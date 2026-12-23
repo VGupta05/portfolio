@@ -5,7 +5,7 @@
   "title": "What actually wins maps at Valorant Champions 2025?",
   "role": "Esports analytics",
   "question": "Tier 1 Valorant coaches obsess over map vetoes, pistol rounds, opening duels, and team trading. Across all 88 maps at Champions 2025 Paris, I tested which levers actually separate winners from losers once you control for pre-tournament seeding and close maps.",
-  "headline": "Picking your own map was a coin flip (47.2%), pistols doubled overall win rate but vanished in close maps (50/50), and mid-round conversion plus your weakest player's KAST floor beat opening duels and pre-tournament seeding.",
+  "headline": "Picking your own map was a coin flip (47.2%), and higher seeds won exactly half of the maps between different seed pools. Clutches, team damage and multi-kills separated winners from losers the most.",
   "tag": {
     "value": "47.2%",
     "caption": "win rate on teams' own map picks"
@@ -17,14 +17,14 @@
       "evidence": "sql/02_explore.sql"
     },
     {
-      "value": "2×",
-      "label": "map win rate with 2 pistols vs 0 (66.7% vs 33.3%)",
+      "value": "66.7%",
+      "label": "map win rate with both pistols (24 of 36)",
       "evidence": "python/deep_check.py"
     },
     {
       "value": "-0.16",
-      "label": "winner FK-FD on close maps (<=4 rounds)",
-      "evidence": "python/model.py"
+      "label": "winner FK-FD on close maps, basically even",
+      "evidence": "python/deep_check.py"
     }
   ],
   "data": {
@@ -105,9 +105,9 @@
     },
     {
       "ask": "Once a map starts, what actually wins rounds?",
-      "answer": "After controlling for pre-tournament seeding and team rating, winning clutches, dealing steady team damage (ADR), getting multi-kills, and keeping your lowest-performing player active (min KAST, the % of rounds a player gets a kill, assist, survives, or is traded) mattered far more than first kills or seeding.",
+      "answer": "Clutches, steady team damage (ADR) and multi-kills came out ahead of first kills and seeding. Your lowest player's KAST (the % of rounds with a kill, assist, survival or trade) pointed the same way, but that one isn't strong enough to be sure about with only 88 maps.",
       "show": ["attack_pct", "defense_pct", "pick_win_pct"],
-      "evidence": "python/model.py"
+      "evidence": "python/deep_check.py"
     }
   ],
   "sql": [
@@ -131,12 +131,12 @@
     {
       "title": "Structure vs. Heroics controlled model",
       "file": "python/model.py",
-      "summary": "Runs 5-fold GroupKFold (by match_id) standardized logistic regression across 5 feature sets, plus Close Maps (<=4 rounds) and Playoffs slices."
+      "summary": "Runs match-grouped logistic regression across 5 feature sets, averaged over 60 different train/test splits, plus Close Maps (<=4 rounds) and Playoffs slices."
     },
     {
       "title": "Small-sample significance & permutation checks",
       "file": "python/deep_check.py",
-      "summary": "Runs exact binomial + 95% Wilson CI on map picks, chi-square on pistol wins (all vs. close maps), and a 1,000-shuffle within-map permutation test."
+      "summary": "Runs exact tests on map picks and pistols (one row per map), a 1,000-shuffle test on 8 stats with a correction for testing 8 at once, and a check on opening duels in close maps."
     }
   ],
   "dashboards": {
@@ -156,28 +156,28 @@
       "label": "own map-pick win rate"
     },
     {
-      "text": "Winning both pistols doubled overall map win rate from 33.3% (0 pistols) to 50.0% (1 pistol) to 66.7% (2 pistols; if pistols made no difference, a split this wide would appear only ~1.8% of the time, p = 0.018). But across the 36 close maps (72 team-maps, <=4 round margin) that had verified economy logs, pistol advantage vanished completely: 50.0% / 50.0% / 50.0%. Pistols decide blowouts, while close maps reset to even.",
+      "text": "Teams that won both pistols won the map 24 of 36 times (66.7%). With only 36 maps that could still be luck (95% CI 50.3% to 79.8%, p = 0.065). In maps decided by more than 4 rounds it was 15 of 18, and in close maps it was 9 of 18. That hints pistols matter less when a map is close, but 18 maps each is too few to say for sure.",
       "evidence": "python/deep_check.py",
       "figure": "66.7%",
-      "label": "map win rate with 2 pistols"
+      "label": "map win rate with both pistols"
     },
     {
-      "text": "Pre-tournament seeding and a team's rating on other maps couldn't predict map winners on their own (44.3% accuracy in cross-validation). Measured during the map itself, first kills alone explained 67.0% of map outcomes, whereas team trading and survival (KAST — % of rounds a player gets a kill, assist, survives, or is traded) explained 88.6%, and adding clutches and team damage (ADR) explained 94.3%.",
+      "text": "Seeding and a team's rating on its other maps couldn't pick map winners (44.1% right on maps the model hadn't seen, about a coin flip). First kills alone picked 67.0% right, KAST stats 87.1%, and damage, multi-kills and clutches together 93.5%. Those are measured during the map, so they describe how maps were won and can't predict one ahead of time.",
       "evidence": "python/model.py",
-      "figure": "88.6%",
-      "label": "map wins explained by KAST"
+      "figure": "87.1%",
+      "label": "map winners picked from KAST"
     },
     {
-      "text": "Across all 44 close maps in the full 88-map dataset (<=4 round margin; 8 more than the 36 close maps with verified economy logs), winners actually lost the opening-duel battle slightly (-0.16 first kills minus first deaths). Close maps came down to mid-round execution: clutches (2.14 vs. 1.25), team damage per round (132.0 vs. 123.1 ADR), and the weakest player's KAST floor (64.3% vs. 59.0%).",
-      "evidence": "python/model.py",
+      "text": "Across the 44 maps decided by 4 rounds or fewer, first kills were basically even between winners and losers (-0.16 for winners, 95% CI -1.42 to 1.10). Winners had more clutches (2.14 vs. 1.25), more damage per round (132.0 vs. 123.1 ADR), and a higher KAST from their lowest player (64.3% vs. 59.0%).",
+      "evidence": "python/deep_check.py",
       "figure": "-0.16",
       "label": "first kills minus first deaths"
     },
     {
-      "text": "When I ran a 1,000-shuffle significance test across all stats at once, only four stayed statistically significant (if they had no real effect, weights this large would show up less than 5% of the time, p < 0.05): clutches (p = 0.001), team damage/ADR (p = 0.002), multi-kills (p = 0.001), and your weakest player's KAST floor (p = 0.038). Opening duels (p = 0.382) and pre-tournament seeding (p = 0.143) did not.",
+      "text": "I shuffled the results 1,000 times to see which of 8 stats beat random chance. Three held up after correcting for testing 8 at once: clutches (p = 0.001), multi-kills (p = 0.001) and team damage (p = 0.002). The lowest player's KAST passed alone (p = 0.038) but not after the correction. Opening duels (p = 0.382) and seeding (p = 0.143) didn't pass.",
       "evidence": "python/deep_check.py",
-      "figure": "4 of 10",
-      "label": "stats beat random chance"
+      "figure": "3 of 8",
+      "label": "stats held up"
     }
   ],
   "nextSteps": [
@@ -187,6 +187,7 @@
   "caveats": [
     "Champions Paris is a single 88-map tournament on one patch, so individual map sample sizes (7 to 14 picks per map) have wide confidence intervals.",
     "In-map stats like KAST, ADR, clutches, and multi-kills are measured during the map itself rather than before it, so the logistic regression explains what happened during winning maps rather than predicting a match pre-game.",
+    "Damage, KAST and multi-kills move together (correlations of 0.80 to 0.94), so the model can't cleanly say which one of them matters most.",
     "VLR's 'Eco' bucket includes pistol rounds (0 to 5k team loadout), which lifts Eco win rate (37.7%) above Semi-eco save rounds (17.3%).",
     "15 maps had missing or mismatched map labels in economy_data.csv relative to detailed_matches_maps.csv, so economy findings cover the 146 verified exact team-map rows."
   ]

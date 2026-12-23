@@ -5,7 +5,7 @@
   "title": "Do new seasons bring players back, and for how long?",
   "role": "Product analytics",
   "question": "Live-service games drop a new update or season every few months. Using 5-minute Steam player counts for three games I actually play (GTA V for its GTA Online updates, CS:GO, and Rocket League), I measured how big each launch bump is and how quickly it fades.",
-  "headline": "GTA V's Diamond Casino & Resort drove the biggest launch spike (+78%), but CS:GO's Free-to-Play drop was the stickiest (+24% above baseline at day 60).",
+  "headline": "GTA V's Diamond Casino & Resort had the biggest launch spike (+78%), but players were 23% below where they started by day 60. CS:GO was still up 24% two months after going free.",
   "tag": {
     "value": "+75K",
     "caption": "more CS:GO players 2 months after going free"
@@ -77,7 +77,7 @@
   "story": [
     {
       "ask": "How did all three games compare over 2018 to 2020?",
-      "answer": "All three lines start near 100 in January 2018. Over the next two and a half years, GTA V swings wildly around big DLC drops, Rocket League moves in tight, predictable waves, and CS:GO climbs to a much higher permanent floor.",
+      "answer": "All three lines start near 100 in January 2018. GTA V swings wildly around big DLC drops, Rocket League moves in smaller waves, and CS:GO dips in mid-2018, climbs through 2019 and jumps in the 2020 lockdowns.",
       "show": [
         "gta_v_idx",
         "csgo_idx",
@@ -87,7 +87,7 @@
     },
     {
       "ask": "What happens when a game goes Free-to-Play instead of dropping a DLC?",
-      "answer": "On December 6, 2018, CS:GO added Danger Zone and dropped its price tag. Peak-day players jumped +70.0% above baseline, and 60 days later it was still +24.1% higher. Unlike a content update that fades, removing the paywall reset the floor.",
+      "answer": "On December 6, 2018, CS:GO added Danger Zone and dropped its price tag. Peak-day players jumped +70.0% above baseline, and 60 days later it was still +24.1% higher. That beats 92% of normal 60-day stretches for CS:GO, so it's a good sign but I can't call it proof.",
       "show": [
         "gta_v_idx",
         "csgo_idx",
@@ -98,7 +98,7 @@
         "from": 50,
         "to": 59
       },
-      "evidence": "python/retention.py"
+      "evidence": "python/placebo_check.py"
     },
     {
       "ask": "Which single update drew the biggest hype spike?",
@@ -153,12 +153,12 @@
     {
       "title": "Season bump and half-life script",
       "file": "python/retention.py",
-      "summary": "Computes launch lift, day-30/day-60 retention, and 3-day rolling half-life across all 13 events, and writes the site CSVs."
+      "summary": "Computes launch lift, day-30/day-60 retention, and half-life (days from launch until half the peak is gone) across all 13 events, and writes the site CSVs."
     },
     {
       "title": "Placebo test (vs. normal weeks)",
       "file": "python/placebo_check.py",
-      "summary": "Compares each update's launch-week lift against pre-March 2020 non-update weeks to separate real spikes from normal swings."
+      "summary": "Compares each update's launch-week and day-60 lift against pre-March 2020 non-update weeks to separate real spikes from normal swings."
     }
   ],
   "dashboards": {
@@ -177,13 +177,13 @@
       "label": "peak day, Diamond Casino"
     },
     {
-      "text": "CS:GO's Danger Zone + Free-to-Play update (Dec 6, 2018) jumped +70.0% on peak day and stayed +24.1% (+75K concurrent players) above baseline 60 days later. Removing the paywall lifted the active floor instead of just causing a temporary spike.",
-      "evidence": "python/retention.py",
+      "text": "CS:GO's Danger Zone + Free-to-Play update (Dec 6, 2018) jumped +70.0% on peak day and was still +24.1% (+75K concurrent players) above baseline 60 days later. Only about 8% of normal 60-day stretches did better, which is close to unusual. GTA V's Arena War was up more at day 60 (+47.6%), but GTA V swings that much on its own.",
+      "evidence": "python/placebo_check.py",
       "figure": "+75K",
       "label": "CS:GO day-60 after F2P (+24%)"
     },
     {
-      "text": "Rocket League's Rocket Passes 1-5 gave smaller, consistent bumps (+18.2% to +41.1% peak day) that usually faded within days. Rocket Pass 6 (Mar 25, 2020) launched during COVID lockdowns and held half its +43.6% spike for 21 days.",
+      "text": "Rocket League's Rocket Passes 1-5 gave smaller bumps (+18.2% to +41.1% peak day). Half of each peak was gone within 6 to 9 days, but Passes 3 and 5 still ran +16.0% and +32.8% above baseline at day 30. Rocket Pass 6 (Mar 25, 2020) launched during COVID lockdowns and held half its +43.6% spike for 21 days.",
       "evidence": "python/retention.py",
       "figure": "21 d",
       "label": "Rocket Pass 6 half-life"
@@ -195,7 +195,7 @@
       "label": "Diamond Heist day 60"
     },
     {
-      "text": "In a placebo test against pre-March 2020 non-update weeks, only 7 of 13 launches beat the 95th percentile of normal swings (a jump that big shows up less than 5% of the time in normal weeks, p < 0.05). GTA V swings so widely on its own (+44.1% at the 95th percentile) that only Diamond Casino & Resort (+64.1%, 98th percentile) stood out as clearly unusual, whereas both CS:GO updates and 4 of 6 Rocket Passes cleared the bar.",
+      "text": "I compared each launch week with normal weeks before March 2020. 7 of 13 launches beat the 95th percentile, a jump that size happens in fewer than 5% of normal weeks. Rocket Pass 6 is one of the 7 and it launched in lockdown, so 6 of 12 is the fairer count. GTA V swings so much on its own (+44.1% at the 95th percentile) that only Diamond Casino & Resort (+64.1%) stood out.",
       "evidence": "python/placebo_check.py",
       "figure": "7 / 13",
       "label": "beat normal 95th pct"
@@ -209,6 +209,7 @@
     "Steam data only covers PC players launching through Steam, not consoles, Epic Games, or Rockstar Launcher. For GTA V (appID 271590), Steam reports total concurrent players across Story Mode and GTA Online combined, though the measured DLC spikes come from GTA Online updates since Story Mode received no post-launch DLC.",
     "The dataset ends August 12, 2020, so these are older seasons and include the massive early-2020 COVID-19 stay-at-home surge.",
     "Concurrent player counts mix new, returning, and veteran players together, so you can't tell which group drove a bump from total counts alone.",
-    "Day-60 lift for late-2019 drops (like GTA V's Diamond Casino Heist and CS:GO's Operation Shattered Web) is confounded by early-2020 growth and pandemic lockdowns."
+    "Day-60 lift for late-2019 drops (like GTA V's Diamond Casino Heist and CS:GO's Operation Shattered Web) is confounded by early-2020 growth and pandemic lockdowns.",
+    "The normal weeks in the comparison overlap each other, so the percentiles are a guide and the real evidence is a bit weaker than they look."
   ]
 }

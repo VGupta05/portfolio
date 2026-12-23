@@ -5,7 +5,7 @@
   "title": "Do repeat buyers or one\u2011off orders drive e\u2011commerce revenue?",
   "role": "Retail & Power BI",
   "question": "Using ~1.06M real UK e-commerce transactions from the UCI Online Retail II dataset (2009 to 2011), I measured how much net revenue comes from repeat buyers vs. one-off shoppers, how concentrated the customer base is, and how badly cancellations cut into gross sales.",
-  "headline": "Repeat buyers (2+ orders) generated 96.7% of identified net revenue (£15.87M), led by Power buyers (5+ orders, 84.8%), while just two reversed wholesale orders caused 34.1% of all cancellations.",
+  "headline": "Repeat buyers (2+ orders) brought in 96.7% of identified net revenue (£15.87M), and buyers with 5+ orders alone brought in 84.8%. Just two reversed bulk orders caused 34.1% of all cancelled dollars.",
   "tag": {
     "value": "96.7%",
     "caption": "of revenue from repeat buyers"
@@ -49,6 +49,7 @@
   },
   "cleaning": [
     "Combined both Excel sheets (Year 2009-2010 and Year 2010-2011) into a single raw table in DuckDB and stripped the Dec 1 to Dec 9, 2010 date overlap from the first sheet (removing 22,523 duplicate rows).",
+    "Left in 11,790 product lines that exactly match another line on the same invoice (£53.9K, about 0.3% of net sales). The data can't say if those are scanning repeats or real purchases.",
     "Filtered out explicit non-product accounting and fee codes (POST, DOT, M, D, B, C2, S, CRUK, AMAZONFEE, BANK CHARGES, ADJUST, ADJUST2, TEST001, TEST002, PADS) rather than using a coarse regex, keeping real 2-letter-suffix SKUs like 15056BL.",
     "Flagged C-prefixed invoices as cancellations, removed bad-debt adjustments (A-prefixed invoices) and zero/negative unit prices, and kept 1,033,122 clean product lines.",
     "Normalized Customer IDs (stripping trailing '.0' from numeric Excel exports and converting blanks to NULL) and separated identified accounts (86.5% of net sales) from guest checkouts (13.5%)."
@@ -73,7 +74,7 @@
   "story": [
     {
       "ask": "How much of Year-2 revenue came from returning buyers?",
-      "answer": "Because the dataset starts in Dec 2009, early-2010 'new buyer' totals include existing customers seen for the first time. By Year 2 (Jan through Nov 2011), once the customer base is established, returning buyers averaged 90.5% of monthly net sales while first-time buyers settled around £40K to £95K/month.",
+      "answer": "Because the dataset starts in Dec 2009, early-2010 'new buyer' totals include existing customers seen for the first time. By Year 2 (Jan through Nov 2011), returning buyers averaged 90.5% of monthly net sales while first-time buyers brought in about £40K to £97K a month.",
       "show": [
         "returning_buyer_gbp",
         "new_buyer_gbp"
@@ -82,7 +83,7 @@
     },
     {
       "ask": "Who actually drives Q4 holiday spikes?",
-      "answer": "The Q4 spike comes almost entirely from existing accounts restocking. Sep through Nov averaged £984K/month compared to £560K/month in Jan through Aug (1.76x), and during both £1.12M November peaks, returning buyers made up 86.6% (Nov 2010) and 92.9% (Nov 2011) of total sales.",
+      "answer": "Mostly existing accounts. Sep through Nov averaged £984K/month compared to £560K/month in Jan through Aug (1.76x), and in 2011 returning buyers made up 92% of that jump. They were 86.6% of sales in Nov 2010 and 92.9% in Nov 2011.",
       "show": [
         "returning_buyer_gbp",
         "new_buyer_gbp"
@@ -129,19 +130,19 @@
     {
       "figure": "63.1%",
       "label": "top 10% concentration",
-      "text": "Among 5,832 net-positive accounts, the top 1% (~58 accounts) drove 31.0% of net revenue, the top 5% drove 51.0%, and the top 10% drove 63.1% (Gini = 0.735 on a 0-to-1 inequality scale). Losing those ~58 top wholesale accounts would wipe out nearly a third of sales.",
+      "text": "Among 5,832 net-positive accounts with at least one purchase, the top 1% (~58 accounts) drove 31.0% of net revenue, the top 5% drove 51.0%, and the top 10% drove 63.1% (Gini = 0.735 on a 0-to-1 inequality scale). Losing those ~58 accounts would wipe out nearly a third of sales.",
       "evidence": "python/analyze.py"
     },
     {
       "figure": "90.5%",
       "label": "Year-2 returning share",
-      "text": "Across Jan to Nov 2011, returning buyers averaged 90.5% of monthly net sales (ranging from 87.0% to 92.9%). Average cohort retention stabilized near 18.5% to 22.0% across months 1 through 12, with clear November restock spikes across cohorts.",
+      "text": "Across Jan to Nov 2011, returning buyers averaged 90.5% of monthly net sales (ranging from 87.0% to 92.9%). In any given month after their first, about 16% to 22% of a cohort bought again (average across cohorts, months 1 through 12), with clear November spikes.",
       "evidence": "python/analyze.py"
     },
     {
       "figure": "34.1%",
       "label": "from 2 cancelled orders",
-      "text": "Headline product cancellations totaled £719.7K (3.65% of £19.70M gross sales), but just two reversed bulk wholesale orders (C581484 and C541433, totaling £245.7K) accounted for over a third of all cancelled dollars. Excluding them drops the underlying rate to ~2.4%.",
+      "text": "Headline product cancellations totaled £719.7K (3.65% of £19.70M gross sales), but just two reversed bulk orders (C581484 and C541433, totaling £245.7K) accounted for over a third of all cancelled dollars. Excluding them drops the underlying rate to ~2.4%.",
       "evidence": "sql/02_explore.sql"
     }
   ],
@@ -184,8 +185,9 @@
   ],
   "caveats": [
     "Left-censoring at Dec 2009: customers who first appear in Dec 2009 or early 2010 may have been existing shoppers prior to the dataset window, which makes early-2010 'new buyer' revenue look artificially high.",
+    "Two years is a short window, and it makes regulars look more dominant. Someone who first bought late in the data has less time to come back. Among buyers first seen in June 2010 or later, one-off buyers are 39.2% of accounts and 10.7% of net revenue, up from 27.6% and 3.3% overall.",
     "13.5% of net product revenue (£2.57M) has no Customer ID (guest checkouts or unmapped POS orders) and is excluded from customer-level segmentation and cohort retention.",
     "The dataset is from a single UK giftware retailer (2009 to 2011) with a heavy wholesale mix, so exact concentration numbers will not generalize directly to pure B2C retail.",
-    "Cancellation invoices (C-prefixed) have no reason code in the dataset, so you can't tell buyer returns from seller voids, though both giant reversals happened 12 minutes after the original order (consistent with mistyped bulk orders). Credit notes are netted in the month issued rather than matched back to the original invoice date."
+    "Cancellation invoices (C-prefixed) have no reason code in the dataset, so you can't tell buyer returns from seller voids, though the two giant reversals happened 12 and 16 minutes after the original orders (consistent with mistyped bulk orders). Credit notes are netted in the month issued rather than matched back to the original invoice date."
   ]
 }

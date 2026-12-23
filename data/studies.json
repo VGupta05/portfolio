@@ -5,7 +5,7 @@
     "number": 1,
     "title": "When coffee bean prices jump, how fast do shelf prices follow?",
     "role": "Pricing",
-    "headline": "Across 34 years (n = 363 months), retail coffee tracks arabica beans two months earlier (r = 0.331, slowing to 5 months since 2020) and rises 3x faster after hikes than it falls after drops.",
+    "headline": "Store coffee goes up faster than it comes down. Over 34 years, bean hikes started showing on the shelf within about 2 months. Drops took closer to 9, and after a year it looks about even.",
     "tag": {
       "value": "2 mo",
       "caption": "peak lag"
@@ -17,10 +17,10 @@
     "number": 2,
     "title": "Can the weather forecast predict how many people bike to work?",
     "role": "Demand forecasting",
-    "headline": "Adding weather cuts average daily prediction error by 21% on 2025-2026 data (off by 602 bikes/day instead of 761), and adding a 28-day rolling baseline cuts it further to 414.",
+    "headline": "Adding weather cuts the average daily miss by 21% on 2025-2026 days the model never saw (602 bikes a day instead of 761). Adding the last 28 days of ridership gets it to 414.",
     "tag": {
-      "value": "323",
-      "caption": "fewer bikes when it rains"
+      "value": "543",
+      "caption": "fewer bikes on an average rainy day"
     }
   },
   {
@@ -29,7 +29,7 @@
     "number": 3,
     "title": "Do repeat buyers or one\u2011off orders drive e\u2011commerce revenue?",
     "role": "Retail & Power BI",
-    "headline": "Repeat buyers (2+ orders) generated 96.7% of identified net revenue (£15.87M), led by Power buyers (5+ orders, 84.8%), while just two reversed wholesale orders caused 34.1% of all cancellations.",
+    "headline": "Repeat buyers (2+ orders) brought in 96.7% of identified net revenue (£15.87M), and buyers with 5+ orders alone brought in 84.8%. Just two reversed bulk orders caused 34.1% of all cancelled dollars.",
     "tag": {
       "value": "96.7%",
       "caption": "of revenue from repeat buyers"
@@ -41,7 +41,7 @@
     "number": 4,
     "title": "Do new seasons bring players back, and for how long?",
     "role": "Product analytics",
-    "headline": "GTA V's Diamond Casino & Resort drove the biggest launch spike (+78%), but CS:GO's Free-to-Play drop was the stickiest (+24% above baseline at day 60).",
+    "headline": "GTA V's Diamond Casino & Resort had the biggest launch spike (+78%), but players were 23% below where they started by day 60. CS:GO was still up 24% two months after going free.",
     "tag": {
       "value": "+75K",
       "caption": "more CS:GO players 2 months after going free"
@@ -53,7 +53,7 @@
     "number": 5,
     "title": "What actually wins maps at Valorant Champions 2025?",
     "role": "Esports analytics",
-    "headline": "Picking your own map was a coin flip (47.2%), pistols doubled overall win rate but vanished in close maps (50/50), and mid-round conversion plus your weakest player's KAST floor beat opening duels and pre-tournament seeding.",
+    "headline": "Picking your own map was a coin flip (47.2%), and higher seeds won exactly half of the maps between different seed pools. Clutches, team damage and multi-kills separated winners from losers the most.",
     "tag": {
       "value": "47.2%",
       "caption": "win rate on teams' own map picks"

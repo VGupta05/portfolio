@@ -4,13 +4,14 @@ Verifies:
   1. Time-bank dominance across all 2019 decisive maps (exact binomial + 95% Wilson CI
      and logistic regression win-probability curve by time-bank margin).
   2. 2-2-2 Role Lock shift (GOATS Stages 1-3 vs. Role Lock Stage 4 + Post-Season,
-     Welch t-test on winner time bank and chi-square on draw rate).
+     winner time bank on the same maps, both teams map win rate, draw rate).
   3. San Francisco Shock's 2019 Post-Season run (exact consecutive map win streak)
      and Shock vs. Titans time-bank gap after Role Lock.
 """
 from pathlib import Path
 import numpy as np
 import pandas as pd
+import statsmodels.formula.api as smf
 from scipy import stats
 from sklearn.linear_model import LogisticRegression
 
@@ -71,15 +72,27 @@ def main() -> None:
     print(b_df.to_string(index=False))
 
     # 2. 2-2-2 Role Lock shift (GOATS vs. Role Lock)
-    goats = dec[dec["meta_era"] == "GOATS (Stages 1-3)"]
-    rl = dec[dec["meta_era"] == "Role Lock (2-2-2)"]
-    t_stat, p_val = stats.ttest_ind(goats["winner_time_banked"], rl["winner_time_banked"], equal_var=False)
+    # Control maps have no Attack time bank and would count as 0, so leave them out.
+    # The map pool changed too, so compare the same maps and group rounds from one match together.
+    control = ['Busan', 'Ilios', 'Lijiang Tower', 'Nepal', 'Oasis']
+    tbm = dec[~dec['map_name'].isin(control)].copy()
+    tbm['role_lock'] = (tbm['meta_era'] == 'Role Lock (2-2-2)').astype(int)
+    raw = tbm.groupby('role_lock')['winner_time_banked'].mean()
+    fit = smf.ols('winner_time_banked ~ role_lock + C(map_name)', tbm).fit(cov_type='cluster', cov_kwds={'groups': tbm['match_id']})
+    lo_rl, hi_rl = fit.conf_int().loc['role_lock']
     ct_draw = pd.crosstab(df["meta_era"], df["is_draw"])
     _, p_draw, _, _ = stats.chi2_contingency(ct_draw)
     g_draw = df[df["meta_era"] == "GOATS (Stages 1-3)"]["is_draw"].mean() * 100
     r_draw = df[df["meta_era"] == "Role Lock (2-2-2)"]["is_draw"].mean() * 100
     print(f"\n=== 2. 2-2-2 Role Lock Shift ===")
-    print(f"Winner avg time bank: GOATS {goats['winner_time_banked'].mean():.1f}s vs Role Lock {rl['winner_time_banked'].mean():.1f}s (Welch t={t_stat:.2f}, p={p_val:.4f})")
+    print(f'Winner time bank, no Control maps: GOATS {raw[0]:.1f}s vs Role Lock {raw[1]:.1f}s')
+    print(f'Same maps compared: {fit.params["role_lock"]:+.1f}s, 95% CI [{lo_rl:.1f}, {hi_rl:.1f}], p = {fit.pvalues["role_lock"]:.3f}, n = {len(tbm)}')
+    for team in ('Vancouver Titans', 'San Francisco Shock'):
+        t = dec[(dec['map_winner'] == team) | (dec['map_loser'] == team)]
+        won = (t['map_winner'] == team).groupby(t['meta_era']).agg(['sum', 'count'])
+        a, b = won.iloc[0], won.iloc[1]
+        p_team = stats.fisher_exact([[a['sum'], a['count'] - a['sum']], [b['sum'], b['count'] - b['sum']]])[1]
+        print(f'{team}: {a["sum"]}/{a["count"]} ({a["sum"]/a["count"]*100:.1f}%) before, {b["sum"]}/{b["count"]} ({b["sum"]/b["count"]*100:.1f}%) after, p = {p_team:.3f}')
     print(f"Draw rate: GOATS {g_draw:.1f}% vs Role Lock {r_draw:.1f}% (chi2 p={p_draw:.4f})")
 
     # 3. Shock's 2019 Post-Season map streak + Grand Finals breakdown

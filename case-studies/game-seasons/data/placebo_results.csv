@@ -1,14 +1,14 @@
-game,event,launch_date,week1_lift_pct,placebo_median,placebo_p95,pct_rank,p_emp
-csgo,Danger Zone + Free-to-Play,2018-12-06,33.2,0.7,9.6,100.0,0.0
-csgo,Operation Shattered Web,2019-11-18,11.0,0.7,9.6,96.2,0.038
-gta_v,Southern SA Super Sport Series,2018-03-20,-12.4,-3.5,44.1,29.2,0.708
-gta_v,After Hours,2018-07-24,25.9,-3.5,44.1,90.9,0.091
-gta_v,Arena War,2018-12-11,16.6,-3.5,44.1,84.8,0.152
-gta_v,Diamond Casino & Resort,2019-07-23,64.1,-3.5,44.1,98.1,0.019
-gta_v,Diamond Casino Heist,2019-12-12,36.5,-3.5,44.1,92.8,0.072
-rocket_league,Rocket Pass 1,2018-09-05,20.0,-2.5,13.0,98.9,0.011
-rocket_league,Rocket Pass 2,2018-12-10,3.9,-2.5,13.0,77.7,0.223
-rocket_league,Rocket Pass 3,2019-04-17,22.4,-2.5,13.0,98.9,0.011
-rocket_league,Rocket Pass 4,2019-08-28,10.2,-2.5,13.0,91.7,0.083
-rocket_league,Rocket Pass 5,2019-12-04,22.4,-2.5,13.0,98.9,0.011
-rocket_league,Rocket Pass 6,2020-03-25,35.8,-2.5,13.0,100.0,0.0
+game,event,launch_date,week1_lift_pct,placebo_median,placebo_p95,pct_rank,p_emp,day60_lift_pct,day60_pct_rank
+csgo,Danger Zone + Free-to-Play,2018-12-06,33.2,0.7,9.6,100.0,0.0,24.1,91.6
+csgo,Operation Shattered Web,2019-11-18,11.0,0.7,9.6,96.2,0.038,20.0,87.2
+gta_v,Southern SA Super Sport Series,2018-03-20,-12.4,-3.5,44.1,29.2,0.708,-9.8,37.3
+gta_v,After Hours,2018-07-24,25.9,-3.5,44.1,90.9,0.091,-39.9,11.8
+gta_v,Arena War,2018-12-11,16.6,-3.5,44.1,84.8,0.152,47.6,69.6
+gta_v,Diamond Casino & Resort,2019-07-23,64.1,-3.5,44.1,98.1,0.019,-23.3,23.6
+gta_v,Diamond Casino Heist,2019-12-12,36.5,-3.5,44.1,92.8,0.072,122.9,97.9
+rocket_league,Rocket Pass 1,2018-09-05,20.0,-2.5,13.0,98.9,0.011,11.5,82.5
+rocket_league,Rocket Pass 2,2018-12-10,3.9,-2.5,13.0,77.7,0.223,-5.1,36.6
+rocket_league,Rocket Pass 3,2019-04-17,22.4,-2.5,13.0,98.9,0.011,23.2,91.5
+rocket_league,Rocket Pass 4,2019-08-28,10.2,-2.5,13.0,91.7,0.083,8.6,75.2
+rocket_league,Rocket Pass 5,2019-12-04,22.4,-2.5,13.0,98.9,0.011,23.9,91.8
+rocket_league,Rocket Pass 6,2020-03-25,35.8,-2.5,13.0,100.0,0.0,1.9,59.5
