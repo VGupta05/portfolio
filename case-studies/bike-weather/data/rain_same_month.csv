@@ -1,0 +1,5 @@
+day_type,conditions,avg_crossings
+weekday,"Dry, same months",2769
+weekday,Heavy rain (0.50+ in),1691
+weekend,"Dry, same months",1732
+weekend,Heavy rain (0.50+ in),702
