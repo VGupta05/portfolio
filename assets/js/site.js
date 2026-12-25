@@ -177,26 +177,16 @@
       field("name", "Name", "", "name") +
       field("email", "Your email", "", "email", "email") +
       field("subject", "Subject", "") +
-      '<p class="cf-line">Hi, I\u2019m <span class="cf-name"></span>!</p>' +
       field("message", "Message", "", "", "area") +
-      '<p class="cf-line">Thanks,<br><span class="cf-name"></span></p>' +
       '<input type="checkbox" name="botcheck" class="cf-trap" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<div class="cf-foot"><p class="cf-status" aria-live="polite"></p><button type="submit" class="fill">' + (KEY ? "Send" : "Open in email app") + "</button></div>" +
       "</form>";
     var form = dlg.querySelector("form"), status = dlg.querySelector(".cf-status"), send = dlg.querySelector("[type=submit]");
-    // The greeting and sign-off fill in as the name is typed, so nobody has to write them.
-    function sign() {
-      var n = form.elements.name.value.trim() || "\u00a0".repeat(14); // an underlined blank until there is a name
-      dlg.querySelectorAll(".cf-name").forEach(function (x) { x.textContent = n; });
-    }
-    form.addEventListener("input", sign);
     form.addEventListener("input", function (e) {
       last = { name: "Name", email: "Email", subject: "Subject", message: "Message" }[e.target.name] || last;
       sent = false;
       if (!typed) { typed = true; track("contact_start"); }
     });
-    form.addEventListener("reset", function () { setTimeout(sign); });
-    sign();
     dlg.querySelector(".resume-x").addEventListener("click", function () { dlg.close(); });
     // Backdrop clicks do not close it, so a half-written note is not lost by accident. Escape and × still do.
     dlg.addEventListener("close", function () {
@@ -210,13 +200,11 @@
       var v = {};
       new FormData(form).forEach(function (x, k) { v[k] = String(x).trim(); });
       if (v.botcheck) return;
-      var name = v.name;
-      var note = "Hi, I'm " + name + "!\n\n" + v.message + "\n\nThanks,\n" + name;
       if (!KEY) {
         sent = true;
         track("contact_mailto");
         location.href = "mailto:" + to + "?subject=" + encodeURIComponent(v.subject) +
-          "&body=" + encodeURIComponent(note);
+          "&body=" + encodeURIComponent(v.message);
         status.textContent = "Press send in your email app to finish.";
         return;
       }
@@ -225,7 +213,7 @@
       fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ access_key: KEY, name: name, from_name: name, email: v.email, subject: v.subject, message: note })
+        body: JSON.stringify({ access_key: KEY, name: v.name, from_name: v.name, email: v.email, subject: v.subject, message: v.message })
       }).then(function (r) { return r.json(); }).then(function (r) {
         if (!r.success) throw new Error("not sent");
         form.reset();
