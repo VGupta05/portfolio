@@ -261,7 +261,8 @@ a.tag:hover { transform: rotate(calc(var(--r, 0deg) * -2)); }
 .frame iframe { display: block; width: 100%; height: 720px; border: 0; }
 .dashboard-desktop, .dashboard-mobile { margin-top: 24px; }
 .dashboard-mobile { display: none; }
-.dashboard-mobile img { width: 100%; height: auto; display: block; }
+.dashboard-desktop .frame { min-height: 754px; } /* same height before and after the dashboard loads */
+.dashboard-mobile img { width: 100%; height: auto; aspect-ratio: auto 1200 / 750; display: block; }
 @media (max-width: 767px) { .dashboard-desktop { display: none; } .dashboard-mobile { display: block; } }
 .shots { display: grid; gap: 24px; }
 details { border-top: 1px solid var(--rule); padding: 14px 0; }
@@ -556,7 +557,7 @@ dialog.ow-egg.leaving .ow-tracer { animation: ow-dash-out .26s cubic-bezier(.55,
 .short-study .step { opacity: 1; }
 .short-study .step .ask { font: 500 16.5px/1.35 var(--sans); color: var(--ink); border: 0; padding: 0; margin: 0 0 8px; background: none; }
 .dots { display: flex; justify-content: center; }
-.dots button { border: 0; background: none; padding: 10px 7px; cursor: pointer; }
+.dots button { border: 0; background: none; padding: 10px 8px; min-width: 25px; min-height: 29px; cursor: pointer; }
 .dots button::before { content: ""; display: block; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--muted); }
 .dots button.on::before { background: var(--accent); border-color: var(--accent); }
 @media (max-width: 899px) {

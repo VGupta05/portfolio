@@ -597,6 +597,12 @@
   }
 
   // ----- dashboards -----
+  // Dashboards are heavy (Tableau alone is over 2 MB), so each one starts loading only when someone scrolls close to it.
+  function near(box, go) {
+    if (!("IntersectionObserver" in window)) return go();
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); go(); } }, { rootMargin: "250px 0px" });
+    io.observe(box);
+  }
   function tableau(s, t) {
     var desktop = el("div", { "class": "dashboard-desktop" }), frame = el("div", { "class": "frame" });
     desktop.appendChild(frame);
@@ -604,11 +610,10 @@
       if (!wide.matches || frame.firstChild) return;
       frame.appendChild(el("iframe", { src: t.url + (t.url.indexOf("?") < 0 ? "?" : "&") + ":embed=y&:showVizHome=no", title: t.alt, loading: "lazy" }));
     }
-    embed();
-    if (wide.addEventListener) wide.addEventListener("change", embed);
     s.appendChild(desktop);
+    near(desktop, embed);
     var mobile = el("div", { "class": "dashboard-mobile" }), mf = el("div", { "class": "frame" });
-    mf.appendChild(el("img", { src: base + t.mobileImage, alt: t.alt, width: "1200", height: "750", loading: "lazy" }));
+    var pic = el("img", { alt: t.alt, width: "1200", height: "750" }); mf.appendChild(pic); near(mf, function () { pic.src = base + t.mobileImage; });
     mobile.appendChild(mf); s.appendChild(mobile);
     var p = el("p", { "class": "fine" }); p.appendChild(link(t.url, "Open the full dashboard on Tableau Public", true)); s.appendChild(p);
   }
@@ -620,11 +625,10 @@
         if (!wide.matches || frame.firstChild) return;
         frame.appendChild(el("iframe", { src: pb.url, title: pb.alt, loading: "lazy", allowfullscreen: "true" }));
       }
-      embed();
-      if (wide.addEventListener) wide.addEventListener("change", embed);
       s.appendChild(desktop);
+      near(desktop, embed);
       var mobile = el("div", { "class": "dashboard-mobile" }), mf = el("div", { "class": "frame" });
-      mf.appendChild(el("img", { src: base + pb.mobileImage, alt: pb.alt, width: "1200", height: "750", loading: "lazy" }));
+      var pic = el("img", { alt: pb.alt, width: "1200", height: "750" }); mf.appendChild(pic); near(mf, function () { pic.src = base + pb.mobileImage; });
       mobile.appendChild(mf); s.appendChild(mobile);
       var p = el("p", { "class": "fine" });
       p.appendChild(link(pb.url, "Open the full dashboard in Power BI", true));
