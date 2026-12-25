@@ -262,10 +262,18 @@
         stepped = false;
         Object.keys(pieces).forEach(function (k) { old[k] = { g: pieces[k], o: +getComputedStyle(pieces[k]).opacity }; });
         svg.textContent = "";
+        // Picking a question draws its lines again, left to right. A line that is only there for context stays put.
+        if (moving && d.short) {
+          var pick = d.story[step];
+          (pick.show || []).forEach(function (k) { if (!pick.focus || pick.focus === k) { delete seen[k]; delete draws[k]; } });
+          if (!old.bands) { delete seen.bands; delete draws.bands; }
+        }
+        var leaving = [];
         // A part of the chart that can fade: one line, one callout, the gray bands.
         function piece(id, op, fresh) {
           var g = svgEl("g", { opacity: op }), was = old[id] ? old[id].o : 0;
           svg.appendChild(g); now[id] = g;
+          if (moving && fresh && was > .01) leaving.push({ id: id + " old", g: old[id].g, o: was }); // the last drawing of it fades while this one starts
           if (moving && !fresh && Math.abs(was - op) > .01) g.animate([{ opacity: was }, { opacity: op }], { duration: 380, easing: "ease" });
           return g;
         }
@@ -369,7 +377,7 @@
         }
         if (isCoffee && d.short) box.querySelector(".mono").textContent = (cur.show || []).indexOf("retail_index") >= 0 ? d.chart.caption : d.chart.caption.replace(/ Gray.*$/, "");
         if (entered && isCoffee && d.short && (cur.show || []).indexOf("retail_index") >= 0) {
-          var from = -1, bandNo = 0, bandDr = reduce || !svg.animate ? null : progress("bands", moving ? 1200 : 2700), bandG = piece("bands", 1, bandDr && !bandDr.e);
+          var from = -1, bandNo = 0, bandDr = reduce || !svg.animate ? null : progress("bands", moving ? 1500 : 2700), bandG = piece("bands", 1, bandDr && !bandDr.e);
           seriesData.retail_index.forEach(function (val, j) {
             if (isNaN(val)) { if (from < 0) from = j - 1; return; }
             if (from >= 0 && j - from > 8) {
@@ -392,7 +400,7 @@
             if ((cur.show || []).indexOf(s.key) < 0) return;
             var col = palette[s.color] || palette.ink;
             var op = cur.focus && cur.focus !== s.key ? .25 : 1;
-            var dr = reduce || !svg.animate ? null : progress(s.key, isCoffee && d.short ? (moving ? 1200 : 2700) : (moving ? 1400 : 3200));
+            var dr = reduce || !svg.animate ? null : progress(s.key, moving ? 1500 : (d.short ? 2700 : 3200));
             var g = piece("line " + s.key, op, dr && !dr.e);
             var hole = "", seenPt = -1;
             var pts = seriesData[s.key].map(function (val, j) {
@@ -466,8 +474,8 @@
             });
 
             if (dr) {
-              var len = path.getTotalLength(), late = isCoffee && d.short ? dr.dur + 100 : dr.dur * .875;
-              if (isCoffee && d.short) wipe(svg, [path, hp], s.key, p.l - 4, W - p.r + 4, H, dr);
+              var len = path.getTotalLength(), late = d.short ? dr.dur - 60 : dr.dur * .875;
+              if (d.short) wipe(g, [path, hp], s.key, p.l - 4, W - p.r + 4, H, dr);
               else if (dr.e < dr.dur) {
                 path.style.strokeDasharray = len;
                 play(path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: dr.dur, easing: "cubic-bezier(.25, .1, .25, 1)", fill: "backwards" }, dr).onfinish = function () { path.style.strokeDasharray = ""; };
@@ -477,12 +485,15 @@
           });
         }
         // whatever this question doesn't use fades out on top, then goes away
-        if (moving) Object.keys(old).forEach(function (id) {
-          if (now[id] || old[id].o < .01) return;
-          var g = old[id].g; g.setAttribute("opacity", 0); svg.appendChild(g); now[id] = g;
-          g.getAnimations().forEach(function (a) { a.cancel(); });
-          g.animate([{ opacity: old[id].o }, { opacity: 0 }], { duration: 320, easing: "ease" }).onfinish = function () { if (pieces[id] === g) { g.remove(); delete pieces[id]; } };
-        });
+        if (moving) {
+          Object.keys(old).forEach(function (id) { if (!now[id] && old[id].o >= .01) leaving.push({ id: id, g: old[id].g, o: old[id].o }); });
+          leaving.forEach(function (q) {
+            var id = q.id, g = q.g; if (now[id]) return;
+            g.setAttribute("opacity", 0); svg.appendChild(g); now[id] = g;
+            g.getAnimations().forEach(function (a) { a.cancel(); });
+            g.animate([{ opacity: q.o }, { opacity: 0 }], { duration: 280, easing: "ease" }).onfinish = function () { if (pieces[id] === g) { g.remove(); delete pieces[id]; } };
+          });
+        }
         pieces = now;
         var guide = svgEl("line", { x1: 0, x2: 0, y1: p.t, y2: H - p.b, stroke: "#8C8982", "stroke-dasharray": "3 3", visibility: "hidden" });
         svg.appendChild(guide);
@@ -935,11 +946,12 @@
 
 
   // uncover a line left to right, so two lines (and a line in pieces) keep pace with each other
-  function wipe(svg, paths, key, x0, x1, H, dr) {
+  var wipes = 0;
+  function wipe(g, paths, key, x0, x1, H, dr) {
     if (dr.e >= dr.dur) return;
-    paths = paths.filter(Boolean);
+    paths = paths.filter(Boolean); key += ++wipes;
     var cp = svgEl("clipPath", { id: "wipe-" + key }), rc = svgEl("rect", { x: x0, y: 0, width: 0, height: H }), t0 = 0, e0 = dr.e, rate = dr.rate;
-    cp.appendChild(rc); svg.appendChild(cp); paths.forEach(function (q) { q.setAttribute("clip-path", "url(#wipe-" + key + ")"); });
+    cp.appendChild(rc); g.appendChild(cp); paths.forEach(function (q) { q.setAttribute("clip-path", "url(#wipe-" + key + ")"); });
     function go(ts) {
       if (!t0) t0 = ts; var t = Math.min(1, (e0 + (ts - t0) * rate) / dr.dur);
       rc.setAttribute("width", ((x1 - x0) * (.5 - Math.cos(Math.PI * t) / 2)).toFixed(1));
