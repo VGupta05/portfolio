@@ -140,3 +140,107 @@
     document.documentElement.addEventListener("pointerleave", function () { mx = my = -99; });
   }
 })();
+
+// Contact popup. A click on the footer email address opens a form; the Copy button is unchanged.
+// Without JavaScript, or with a modifier key held, the link is still a normal mailto.
+(function () {
+  // Access key from web3forms.com. While it is empty, Send opens the visitor's email app with the note filled in.
+  var KEY = "ed233f94-0d86-42e7-8d8b-eb87f0c10c83";
+  var links = document.querySelectorAll('.site-footer .mail a[href^="mailto:"]');
+  if (!links.length || typeof HTMLDialogElement !== "function") return;
+  var to = links[0].getAttribute("href").slice(7), dlg, opener;
+
+  function track(name) {
+    try { if (typeof window.track === "function") window.track(name); } catch (e) { /* never break the page */ }
+  }
+  // Same as the résumé viewer: the custom cursor has to move into the dialog to stay visible.
+  function cursor(parent) {
+    document.querySelectorAll(".cur-c, .cur-pill").forEach(function (n) { parent.appendChild(n); });
+  }
+  function field(id, label, placeholder, auto, type) {
+    var tag = type === "area" ? "textarea" : "input";
+    return '<label for="cf-' + id + '">' + label + '<' + tag + ' id="cf-' + id + '" name="' + id + '" required placeholder="' + placeholder + '"' +
+      (auto ? ' autocomplete="' + auto + '"' : "") +
+      (type === "area" ? ' rows="5" maxlength="4000"></textarea>' : ' type="' + (type || "text") + '" maxlength="150">') + "</label>";
+  }
+
+  function build() {
+    dlg = document.createElement("dialog");
+    dlg.className = "contact";
+    dlg.setAttribute("aria-labelledby", "cf-h");
+    dlg.setAttribute("data-clarity-mask", "True"); // keep what people type out of session recordings
+    dlg.innerHTML =
+      '<div class="resume-head"><h2 id="cf-h">Send me a note</h2><button type="button" class="resume-x" aria-label="Close" data-cursor="Close">×</button></div>' +
+      "<form>" +
+      '<div class="cf-row">' + field("first", "First name", "John", "given-name") + field("last", "Last name", "Smith", "family-name") + "</div>" +
+      field("email", "Your email", "Where I can reply", "email", "email") +
+      field("subject", "Subject", "Loved your coffee price case study") +
+      '<p class="cf-line">Hi, I\u2019m <span class="cf-name">John Smith</span>!</p>' +
+      field("message", "Message", "I came across your site and would like to set up a quick chat about a role on our team.", "", "area") +
+      '<p class="cf-line">Thanks,<br><span class="cf-name">John Smith</span></p>' +
+      '<input type="checkbox" name="botcheck" class="cf-trap" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<div class="cf-foot"><p class="cf-status" aria-live="polite"></p><button type="submit" class="fill">' + (KEY ? "Send" : "Open in email app") + "</button></div>" +
+      "</form>";
+    var form = dlg.querySelector("form"), status = dlg.querySelector(".cf-status"), send = dlg.querySelector("[type=submit]");
+    // The greeting and sign-off fill in as the name is typed, so nobody has to write them.
+    function sign() {
+      var n = (form.elements.first.value.trim() || "John") + " " + (form.elements.last.value.trim() || "Smith");
+      var typed = form.elements.first.value.trim() || form.elements.last.value.trim();
+      dlg.querySelectorAll(".cf-name").forEach(function (x) { x.textContent = n; x.classList.toggle("blank", !typed); });
+    }
+    form.addEventListener("input", sign);
+    form.addEventListener("reset", function () { setTimeout(sign); });
+    sign();
+    dlg.querySelector(".resume-x").addEventListener("click", function () { dlg.close(); });
+    // Backdrop clicks do not close it, so a half-written note is not lost by accident. Escape and × still do.
+    dlg.addEventListener("close", function () {
+      cursor(document.body);
+      document.documentElement.classList.remove("resume-open");
+      if (opener) opener.focus();
+    });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = {};
+      new FormData(form).forEach(function (x, k) { v[k] = String(x).trim(); });
+      if (v.botcheck) return;
+      var name = v.first + " " + v.last;
+      var note = "Hi, I'm " + name + "!\n\n" + v.message + "\n\nThanks,\n" + name;
+      if (!KEY) {
+        track("contact_mailto");
+        location.href = "mailto:" + to + "?subject=" + encodeURIComponent(v.subject) +
+          "&body=" + encodeURIComponent(note);
+        status.textContent = "Press send in your email app to finish.";
+        return;
+      }
+      send.disabled = true;
+      status.textContent = "Sending…";
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ access_key: KEY, name: name, from_name: name, email: v.email, subject: v.subject, message: note })
+      }).then(function (r) { return r.json(); }).then(function (r) {
+        if (!r.success) throw new Error("not sent");
+        form.reset();
+        status.textContent = "Sent. Thanks, I'll get back to you.";
+        track("contact_send");
+      }).catch(function () {
+        status.textContent = "That didn't send. Email me at " + to + ".";
+      }).then(function () { send.disabled = false; });
+    });
+    document.body.appendChild(dlg);
+  }
+
+  links.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+      e.preventDefault();
+      if (!dlg) build();
+      opener = a;
+      dlg.querySelector(".cf-status").textContent = "";
+      document.documentElement.classList.add("resume-open");
+      cursor(dlg);
+      dlg.showModal();
+      track("contact_open");
+    });
+  });
+})();
