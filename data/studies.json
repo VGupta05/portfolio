@@ -15,7 +15,7 @@
     "slug": "bike-weather",
     "status": "live",
     "number": 2,
-    "title": "Can the weather forecast predict how many people bike to work?",
+    "title": "Can the weather predict how many people bike?",
     "role": "Demand forecasting",
     "headline": "Adding weather cuts the average daily miss by 21% on 2025-2026 days the model never saw (602 bikes a day instead of 761). Adding the last 28 days of ridership gets it to 414.",
     "tag": {
@@ -27,7 +27,7 @@
     "slug": "online-retail-ii",
     "status": "live",
     "number": 3,
-    "title": "Do repeat buyers or one\u2011off orders drive e\u2011commerce revenue?",
+    "title": "Do repeat buyers or one‑off orders drive e‑commerce revenue?",
     "role": "Retail & Power BI",
     "headline": "Repeat buyers (2+ orders) brought in 96.7% of identified net revenue (£15.87M), and buyers with 5+ orders alone brought in 84.8%. Just two reversed bulk orders caused 34.1% of all cancelled dollars.",
     "tag": {

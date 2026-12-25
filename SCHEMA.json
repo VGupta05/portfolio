@@ -457,6 +457,93 @@
     },
     "findingsTitle": {
       "type": "string"
+    },
+    "short": {
+      "type": "object",
+      "required": [
+        "why",
+        "answer",
+        "made",
+        "order"
+      ],
+      "additionalProperties": false,
+      "description": "Turns on the short page layout: why I picked it, the answer, the chart, then the rest folded.",
+      "properties": {
+        "why": {
+          "type": "string",
+          "description": "Personal reason for the study, under the title."
+        },
+        "answer": {
+          "type": "string",
+          "description": "Result in two or three short sentences."
+        },
+        "made": {
+          "type": "string",
+          "description": "How I made it."
+        },
+        "order": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "Order of the story cards. The one that answers the title goes first."
+        },
+        "bars": {
+          "type": "array",
+          "description": "One bar chart per story entry, in story order, for studies that compare categories.",
+          "items": {
+            "type": "object",
+            "required": [
+              "caption",
+              "rows"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "caption": {
+                "type": "string"
+              },
+              "split": {
+                "type": "integer",
+                "description": "1 shows the rest of each bar as the other side."
+              },
+              "half": {
+                "type": "string",
+                "description": "Label for the 50% line."
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label",
+                    "value",
+                    "text"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "on": {
+                      "type": "integer",
+                      "description": "1 highlights the bar."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

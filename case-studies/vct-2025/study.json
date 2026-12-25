@@ -13,17 +13,17 @@
   "figures": [
     {
       "value": "47.2%",
-      "label": "own map-pick win rate (34 of 72)",
+      "label": "of picked maps were won by the team that picked them (34 of 72)",
       "evidence": "sql/02_explore.sql"
     },
     {
       "value": "66.7%",
-      "label": "map win rate with both pistols (24 of 36)",
+      "label": "of maps went to the team that won both pistol rounds (24 of 36)",
       "evidence": "python/deep_check.py"
     },
     {
-      "value": "-0.16",
-      "label": "winner FK-FD on close maps, basically even",
+      "value": "3 of 8",
+      "label": "stats I tested clearly beat luck",
       "evidence": "python/deep_check.py"
     }
   ],
@@ -61,7 +61,7 @@
   ],
   "chart": {
     "file": "data/vct_chart.csv",
-    "caption": "Champions 2025 map pool: Attack vs. Defense round win % and own map-pick win % across all 7 maps.",
+    "caption": "How often each one alone pointed to the map winner. All but the seed row are measured during the map, so they explain wins and can't predict them.",
     "alt": "Chart comparing Attack win percentage, Defense win percentage, and map-pick win percentage across Abyss, Haven, Corrode, Lotus, Ascent, Bind, and Sunset at Valorant Champions 2025.",
     "series": [
       {
@@ -85,28 +85,43 @@
     {
       "ask": "Which maps leaned Attack vs. Defense across the tournament?",
       "answer": "Abyss and Haven leaned hardest toward Attack (58% Attack vs. 42% Defense), while Sunset was the lone heavy Defense fortress (61% Defense vs. 39% Attack). Ascent sat dead even at 50/50.",
-      "show": ["attack_pct", "defense_pct"],
+      "show": [
+        "attack_pct",
+        "defense_pct"
+      ],
       "focus": "attack_pct",
       "evidence": "sql/02_explore.sql"
     },
     {
       "ask": "Did picking your own map actually give teams an edge?",
       "answer": "No. Across all 72 non-decider picks, picking teams won only 34 times (47.2%, indistinguishable from a 50/50 coin flip, p = 0.724). Even higher-seeded teams went just 13 for 32 (40.6%) on their own map picks.",
-      "show": ["attack_pct", "defense_pct", "pick_win_pct"],
+      "show": [
+        "attack_pct",
+        "defense_pct",
+        "pick_win_pct"
+      ],
       "focus": "pick_win_pct",
       "evidence": "python/deep_check.py"
     },
     {
       "ask": "Where did map picks pay off, and where did they backfire?",
       "answer": "Corrode (the newest map in the pool, with the least film for opponents to anti-strat) was the safest pick at 66.7% (8 of 12), followed by Ascent at 60.0%. On Bind, teams picking the map went just 1 for 7 (14.3%).",
-      "show": ["attack_pct", "defense_pct", "pick_win_pct"],
+      "show": [
+        "attack_pct",
+        "defense_pct",
+        "pick_win_pct"
+      ],
       "focus": "pick_win_pct",
       "evidence": "sql/02_explore.sql"
     },
     {
-      "ask": "Once a map starts, what actually wins rounds?",
+      "ask": "Once a map starts, what actually wins it?",
       "answer": "Clutches, steady team damage (ADR) and multi-kills came out ahead of first kills and seeding. Your lowest player's KAST (the % of rounds with a kill, assist, survival or trade) pointed the same way, but that one isn't strong enough to be sure about with only 88 maps.",
-      "show": ["attack_pct", "defense_pct", "pick_win_pct"],
+      "show": [
+        "attack_pct",
+        "defense_pct",
+        "pick_win_pct"
+      ],
       "evidence": "python/deep_check.py"
     }
   ],
@@ -190,5 +205,149 @@
     "Damage, KAST and multi-kills move together (correlations of 0.80 to 0.94), so the model can't cleanly say which one of them matters most.",
     "VLR's 'Eco' bucket includes pistol rounds (0 to 5k team loadout), which lifts Eco win rate (37.7%) above Semi-eco save rounds (17.3%).",
     "15 maps had missing or mismatched map labels in economy_data.csv relative to detailed_matches_maps.csv, so economy findings cover the 146 verified exact team-map rows."
-  ]
+  ],
+  "short": {
+    "why": "I coached, managed and played Valorant at UW, and I still play it. I know how much analysis coaches do at the pro level, so I wanted to look at the game from their side and see how much picking your map really affects a win or a loss.",
+    "answer": "Not much, it was about a coin flip. Clutches, team damage and multi-kills had a lot more to do with who won.",
+    "made": "Some rows for two of the maps had the whole match's totals in them, so one map looked like it had 42 full buys. I pulled those out.",
+    "order": [
+      3,
+      1,
+      2,
+      0
+    ],
+    "bars": [
+      {
+        "caption": "Attack vs. defense, share of rounds won on each map.",
+        "split": 1,
+        "half": "50/50",
+        "rows": [
+          {
+            "label": "Abyss",
+            "value": 58,
+            "text": "58%"
+          },
+          {
+            "label": "Haven",
+            "value": 58,
+            "text": "58%"
+          },
+          {
+            "label": "Corrode",
+            "value": 53,
+            "text": "53%"
+          },
+          {
+            "label": "Lotus",
+            "value": 51,
+            "text": "51%"
+          },
+          {
+            "label": "Ascent",
+            "value": 50,
+            "text": "50%"
+          },
+          {
+            "label": "Bind",
+            "value": 46,
+            "text": "46%"
+          },
+          {
+            "label": "Sunset",
+            "value": 39,
+            "text": "39%"
+          }
+        ]
+      },
+      {
+        "caption": "How often teams won a map they picked themselves.",
+        "rows": [
+          {
+            "label": "All picked maps",
+            "value": 47.2,
+            "text": "47% (34 of 72)",
+            "on": 1
+          },
+          {
+            "label": "When the higher seed picked",
+            "value": 40.6,
+            "text": "41% (13 of 32)"
+          }
+        ]
+      },
+      {
+        "caption": "How often the team that picked each map won it. These are small counts, 7 to 14 picks per map.",
+        "rows": [
+          {
+            "label": "Corrode",
+            "value": 66.7,
+            "text": "8 of 12",
+            "on": 1
+          },
+          {
+            "label": "Ascent",
+            "value": 60.0,
+            "text": "6 of 10",
+            "on": 0
+          },
+          {
+            "label": "Abyss",
+            "value": 46.2,
+            "text": "6 of 13",
+            "on": 0
+          },
+          {
+            "label": "Sunset",
+            "value": 44.4,
+            "text": "4 of 9",
+            "on": 0
+          },
+          {
+            "label": "Haven",
+            "value": 42.9,
+            "text": "3 of 7",
+            "on": 0
+          },
+          {
+            "label": "Lotus",
+            "value": 42.9,
+            "text": "6 of 14",
+            "on": 0
+          },
+          {
+            "label": "Bind",
+            "value": 14.3,
+            "text": "1 of 7",
+            "on": 1
+          }
+        ]
+      },
+      {
+        "caption": "How often each one alone pointed to the map winner. All but the seed row are measured during the map, so they explain wins and can't predict them.",
+        "rows": [
+          {
+            "label": "Damage, multi-kills and clutches",
+            "value": 93.5,
+            "text": "94%",
+            "on": 1
+          },
+          {
+            "label": "Trades and survival (KAST)",
+            "value": 87.1,
+            "text": "87%"
+          },
+          {
+            "label": "First kills",
+            "value": 67.0,
+            "text": "67%"
+          },
+          {
+            "label": "Seed and rating on other maps",
+            "value": 44.1,
+            "text": "44%"
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -121,6 +121,8 @@
       st.appendChild(evLink(s.evidence));
       steps.appendChild(st);
     });
+    // the card that answers the title goes first
+    if (d.short) { var stepEl = [].slice.call(steps.children); d.short.order.forEach(function (k) { steps.appendChild(stepEl[k]); }); }
     sec.appendChild(box); sec.appendChild(steps);
     root.appendChild(sec);
     chapters.push(["story", "What the data shows"]);
@@ -202,8 +204,12 @@
         return (pct >= 0 ? "+" : "") + pct + "% vs '92";
       }
       function draw() {
+        if (d.short && d.short.bars) {
+          lastW = svg.clientWidth || 600; if (!entered) return;
+          bars(svg, d.short.bars[step], box.querySelector(".mono"), reduce || seen["b" + step]); seen["b" + step] = true; return;
+        }
         var seriesData = mode === "usd" ? raw : data;
-        var all = []; for (var k in seriesData) all = all.concat(seriesData[k]);
+        var all = []; for (var k in seriesData) all = all.concat(seriesData[k].filter(function (v) { return !isNaN(v); }));
         var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
         var tickStep;
         if (mode === "usd") {
@@ -273,7 +279,7 @@
             svg.appendChild(svgEl("text", { x: X(i), y: H - 6, "text-anchor": "middle", "font-size": narrow ? 9.5 : 10.5, "font-family": "JetBrains Mono, monospace", fill: "var(--tag-muted)" }, olbl));
           }
         } else if (isGbp) {
-          var gbpIdx = [0, 6, 12, 18, N - 1];
+          var gbpIdx = narrow ? [0, 12, N - 1] : [0, 6, 12, 18, N - 1];
           gbpIdx.forEach(function (idx) {
             if (idx >= N) return;
             var mp = xs[idx].split("-");
@@ -282,7 +288,7 @@
             svg.appendChild(svgEl("text", { x: X(idx), y: H - 6, "text-anchor": anc, "font-size": 10.5, "font-family": "JetBrains Mono, monospace", fill: "var(--tag-muted)" }, mShort));
           });
         } else if (isCoffee && monthNums) {
-          [1992, 1998, 2004, 2010, 2016, 2022, 2026].forEach(function (yr) {
+          (narrow ? [1992, 2004, 2016, 2026] : [1992, 1998, 2004, 2010, 2016, 2022, 2026]).forEach(function (yr) {
             var mVal = yr * 12;
             if (mVal < minM || mVal > maxM) return;
             var tx = p.l + (W - p.l - p.r) * (mVal - minM) / Math.max(1, maxM - minM);
@@ -360,13 +366,38 @@
             shadeRaf = requestAnimationFrame(sDown);
           }
         }
+        if (isCoffee && d.short) box.querySelector(".mono").textContent = (cur.show || []).indexOf("retail_index") >= 0 ? d.chart.caption : d.chart.caption.replace(/ Gray.*$/, "");
+        if (entered && isCoffee && d.short && (cur.show || []).indexOf("retail_index") >= 0) {
+          var from = -1, bandNo = 0, open1 = !reduce && !seen.retail_index;
+          seriesData.retail_index.forEach(function (val, j) {
+            if (isNaN(val)) { if (from < 0) from = j - 1; return; }
+            if (from >= 0 && j - from > 8) {
+              var band = svgEl("rect", { x: X(from), y: p.t, width: X(j) - X(from), height: H - p.t - p.b, fill: "#E4DFD5", "class": "band" });
+              var bandTx = svgEl("text", { x: (X(from) + X(j)) / 2, y: H - p.b - 6, "text-anchor": "middle", "font-size": narrow ? 9.5 : 12, "font-weight": 500, "font-family": "Inter, sans-serif", fill: "#5C5A55", style: "paint-order:stroke;stroke:#FFFFFF;stroke-width:4px;stroke-linejoin:round" }, "no store data");
+              svg.appendChild(band); svg.appendChild(bandTx);
+              // once the lines are in: a thin line up and down the middle, then it opens left and right
+              if (open1 && band.animate) {
+                var wait = 2700 + 260 * bandNo++;
+                band.style.transformBox = "fill-box"; band.style.transformOrigin = "50% 50%";
+                band.animate([{ transform: "scale(.12, 0)", easing: "cubic-bezier(.3,0,.2,1)" }, { transform: "scale(.12, 1)", offset: .42, easing: "cubic-bezier(.3,0,.1,1)" }, { transform: "scale(1, 1)" }], { duration: 950, delay: wait, fill: "backwards" });
+                bandTx.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: wait + 800, fill: "backwards" });
+              }
+            }
+            from = -1;
+          });
+        }
         if (entered) {
           d.chart.series.forEach(function (s) {
             if ((cur.show || []).indexOf(s.key) < 0) return;
             var col = palette[s.color] || palette.ink;
             var op = cur.focus && cur.focus !== s.key ? .25 : 1;
+            var hole = "", seenPt = -1;
             var pts = seriesData[s.key].map(function (val, j) {
-              var cmd = j === 0 || (isCoffee && monthNums && monthNums[j] - monthNums[j - 1] > 1) ? "M" : "L";
+              if (isNaN(val)) return "";
+              var skipped = seenPt >= 0 && j - seenPt > 1;
+              if (skipped) hole += "M" + X(seenPt).toFixed(1) + "," + Y(seriesData[s.key][seenPt]).toFixed(1) + "L" + X(j).toFixed(1) + "," + Y(val).toFixed(1);
+              seenPt = j;
+              var cmd = j === 0 || skipped || (isCoffee && monthNums && monthNums[j] - monthNums[j - 1] > 1) ? "M" : "L";
               return cmd + X(j).toFixed(1) + "," + Y(val).toFixed(1);
             }).join("");
             var path = svgEl("path", { d: pts, fill: "none", stroke: col, "stroke-width": 2.1, opacity: op });
@@ -388,6 +419,8 @@
               { idx: minI, above: isRetail || (mode === "count" && isSecond), tag: narrow ? "" : " low" }
             ];
             var extNodes = [];
+            var hp = null;
+            if (hole) { hp = svgEl("path", { d: hole, fill: "none", stroke: col, "stroke-width": 2.1, "stroke-dasharray": narrow ? "3 3" : "5 4", opacity: op }); svg.appendChild(hp); }
             if (d.chart.series.length <= 2) ext.forEach(function (e) {
               var ev = vals[e.idx];
               var ex = X(e.idx), ey = Y(ev);
@@ -431,8 +464,8 @@
             if (!reduce && !seen[s.key] && path.getTotalLength) {
               seen[s.key] = true;
               var len = path.getTotalLength();
-              path.style.strokeDasharray = len;
-              path.style.strokeDashoffset = len;
+              if (isCoffee && d.short) wipe(svg, [path, hp], s.key, p.l - 4, W - p.r + 4, H);
+              else { path.style.strokeDasharray = len; path.style.strokeDashoffset = len; }
               dot.style.opacity = 0;
               lbl.style.opacity = 0;
               extNodes.forEach(function (n) { n.style.opacity = 0; });
@@ -491,6 +524,7 @@
             visibleKeys.push(s.key);
             var val = seriesData[s.key][idx];
             var col = palette[s.color] || palette.ink;
+            if (isNaN(val)) { hDots[s.key].setAttribute("visibility", "hidden"); tip.appendChild(el("div", { style: "color:" + col }, s.label + ": not reported")); return; }
             hDots[s.key].setAttribute("cx", gx);
             hDots[s.key].setAttribute("cy", Y(val));
             hDots[s.key].setAttribute("visibility", "visible");
@@ -499,7 +533,7 @@
             else txt += mode === "count" ? (isGbp ? fmtGbp(val, false) : (isPct ? val.toFixed(1).replace(/\.0$/, "") + "%" : (slug === "game-seasons" ? val.toFixed(1) + " (Jan 2018=100)" : Math.round(val).toLocaleString() + (slug === "bike-weather" ? " bikes/day" : "")))) : val.toFixed(1);
             tip.appendChild(el("div", { style: "color:" + col }, txt));
           });
-          if (hasRaw && visibleKeys.length === 2) {
+          if (hasRaw && visibleKeys.length === 2 && !isNaN(raw[visibleKeys[1]][idx])) {
             var spread = raw[visibleKeys[1]][idx] - raw[visibleKeys[0]][idx];
             tip.appendChild(el("div", { style: "margin-top:3px;padding-top:3px;border-top:1px solid #ECE8DF;color:#5C5A55;font-size:11px" }, "Gap: $" + Math.abs(spread).toFixed(2) + "/lb above beans"));
           }
@@ -519,7 +553,7 @@
       }
       function set(i) {
         step = i;
-        steps.querySelectorAll(".step").forEach(function (e, j) { e.classList.toggle("on", j === i); });
+        steps.querySelectorAll(".step").forEach(function (e) { e.classList.toggle("on", +e.getAttribute("data-i") === i); });
         draw();
       }
       set(0);
@@ -536,7 +570,8 @@
           }
         }, { threshold: 0.35 });
         reveal.observe(box);
-        if (window.matchMedia("(min-width: 900px)").matches) {
+        if (d.short) cards(sec, steps, set);
+        else if (window.matchMedia("(min-width: 900px)").matches) {
           var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) set(+e.target.getAttribute("data-i")); }); }, { rootMargin: "-45% 0px -45% 0px" });
           steps.querySelectorAll(".step").forEach(function (e) { io.observe(e); });
         } else {
@@ -892,8 +927,146 @@
     }).catch(function () {});
   }
 
+
+  // uncover a line left to right, so two lines (and a line in pieces) keep pace with each other
+  function wipe(svg, paths, key, x0, x1, H) {
+    paths = paths.filter(Boolean);
+    var cp = svgEl("clipPath", { id: "wipe-" + key }), rc = svgEl("rect", { x: x0, y: 0, width: 0, height: H }), t0 = 0;
+    cp.appendChild(rc); svg.appendChild(cp); paths.forEach(function (q) { q.setAttribute("clip-path", "url(#wipe-" + key + ")"); });
+    function go(ts) {
+      if (!t0) t0 = ts; var t = Math.min(1, (ts - t0) / 2700);
+      rc.setAttribute("width", ((x1 - x0) * (.5 - Math.cos(Math.PI * t) / 2)).toFixed(1));
+      if (t < 1) requestAnimationFrame(go); else { paths.forEach(function (q) { q.removeAttribute("clip-path"); }); cp.remove(); }
+    }
+    requestAnimationFrame(go);
+  }
+
+  // ----- bars: one simple chart per question, for a study whose data is categories and not a timeline -----
+  function bars(svg, spec, cap, still) {
+    var W = svg.clientWidth || 600, H = svg.clientHeight || 300, n = spec.rows.length, top = n <= 4, small = W < 440;
+    var L = top ? 0 : 66, T = spec.split ? 24 : 6, B = 22, rh = (H - T - B) / n, x = function (v) { return L + (W - L - 1) * v / 100; };
+    var SANS = "Inter, sans-serif", fs = small ? 12.5 : 14; svg.textContent = ""; cap.textContent = spec.caption;
+    function text(s, X, Y, o) { o = o || {}; var t = svgEl("text", { x: X, y: Y, "text-anchor": o.a || "start", "font-size": o.s || fs, "font-weight": o.w || 400, "font-family": SANS, fill: o.f || "#1A1A1A", style: o.f === "#FFFFFF" || o.n ? "" : "paint-order:stroke;stroke:#FFFFFF;stroke-width:5px;stroke-linejoin:round" }, s); svg.appendChild(t); return t; }
+    if (spec.split) { text("Attack rounds won", L, 14, { s: 12, w: 500 }); text("Defense", W - 1, 14, { s: 12, a: "end", f: "#5C5A55" }); }
+    spec.rows.forEach(function (q, i) {
+      var y = T + i * rh, bh = top ? Math.min(30, rh - 28) : Math.min(24, rh - 9), by = top ? y + 21 : y + (rh - bh) / 2, mid = by + bh / 2 + fs * .36;
+      if (top) text(q.label, 0, y + 14, { w: 500 }); else text(q.label, 0, mid, { w: q.on ? 500 : 400 });
+      if (spec.split) svg.appendChild(svgEl("rect", { x: L, y: by, width: W - L - 1, height: bh, fill: "#E3DED3", rx: 2 }));
+      var b = svgEl("rect", { x: L, y: by, width: Math.max(1, x(q.value) - L), height: bh, rx: 2, fill: spec.split ? "#1A1A1A" : (q.on ? "#8B2E2E" : "#B9B2A5") }); svg.appendChild(b);
+      var inside = q.value > 74 || spec.split, v = text(q.text, inside ? (spec.split ? L + 8 : x(q.value) - 8) : x(q.value) + 7, mid, { w: 500, a: inside && !spec.split ? "end" : "start", f: inside && (q.on || spec.split) ? "#FFFFFF" : "#1A1A1A", n: inside, s: small ? 12 : 13.5 });
+      if (spec.split) text(100 - q.value + "%", W - 9, mid, { a: "end", f: "#5C5A55", n: 1, s: small ? 12 : 13.5 });
+      if (!still) {
+        b.style.transformOrigin = L + "px 0"; b.style.transform = "scaleX(0)"; v.style.opacity = 0; b.getBoundingClientRect();
+        b.style.transition = "transform .7s cubic-bezier(.2,.7,.2,1) " + i * 70 + "ms"; v.style.transition = "opacity .3s ease " + (420 + i * 70) + "ms";
+        requestAnimationFrame(function () { b.style.transform = "scaleX(1)"; v.style.opacity = 1; });
+      }
+    });
+    var half = svgEl("line", { x1: x(50), x2: x(50), y1: T, y2: H - B + 3, stroke: spec.split ? "#8C8982" : "#5C5A55", "stroke-dasharray": "3 3" });
+    svg.appendChild(half); [].slice.call(svg.querySelectorAll("text")).forEach(function (t) { svg.appendChild(t); }); // words stay in front of the line
+    text(spec.half || "50%, a coin flip", x(50), H - 5, { a: "middle", s: 11.5, f: "#5C5A55" });
+    svg.setAttribute("aria-label", spec.caption + " " + spec.rows.map(function (q) { return q.label + ": " + q.text; }).join(". ") + ".");
+  }
+
+  // ----- short layout: answer first, chart second, method folded -----
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function note(name, params) { try { if (typeof window.track === "function") window.track(name, params || {}); } catch (e) { /* never break the page */ } }
+  function block(name, cls) {
+    var s = el("section", { "class": "sh " + (cls || ""), id: name, "data-section": name }), w = el("div", { "class": "wrap" });
+    s.appendChild(w); root.appendChild(s); return w;
+  }
+
+  // The four questions: swipe on a phone, pick from a list on a computer. Returns set() hooks to the chart.
+  function cards(sec, steps, set) {
+    var all = [].slice.call(steps.querySelectorAll(".step")), cur = 0;
+    function id(i) { return +all[i].getAttribute("data-i"); }
+    var dots = el("div", { "class": "dots" });
+    all.forEach(function (s, i) {
+      var b = el("button", { type: "button", "aria-label": "Question " + (i + 1) }); b.addEventListener("click", function () { go(i); }); dots.appendChild(b);
+      s.addEventListener("click", function () { if (i !== cur) go(i); });
+      s.setAttribute("tabindex", "0"); s.addEventListener("keydown", function (e) { if (e.key === "Enter") go(i); });
+    });
+    steps.parentNode.appendChild(dots);
+    function mark(i) { cur = i; fit(); [].forEach.call(dots.children, function (b, j) { b.classList.toggle("on", j === i); }); }
+    function pick(i) { if (i === cur) return; mark(i); set(id(i)); note("study_open", { section: "Question " + (id(i) + 1), page: location.pathname }); }
+    function go(i) {
+      if (steps.scrollWidth > steps.clientWidth + 4) steps.scrollTo({ left: all[i].offsetLeft - all[0].offsetLeft, behavior: calm ? "auto" : "smooth" });
+      else pick(i);
+    }
+    var wait = 0;
+    steps.addEventListener("scroll", function () {
+      if (wait) return; wait = requestAnimationFrame(function () {
+        wait = 0; var b = 0, x = steps.scrollLeft;
+        all.forEach(function (s, i) { if (Math.abs(s.offsetLeft - all[0].offsetLeft - x) < Math.abs(all[b].offsetLeft - all[0].offsetLeft - x)) b = i; });
+        if (x + steps.clientWidth >= steps.scrollWidth - 4) b = all.length - 1;
+        pick(b);
+      });
+    }, { passive: true });
+    // on a phone, only take the height of the card being read
+    function fit() { steps.style.height = steps.scrollWidth > steps.clientWidth + 4 ? all[cur].offsetHeight + 8 + "px" : ""; }
+    mark(0); set(id(0));
+    if ("ResizeObserver" in window) new ResizeObserver(fit).observe(all[0]);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  }
+
+  function fold(parent, name, meta, fill) {
+    var det = el("details", { "class": "fold" }), sum = el("summary", null, name);
+    if (meta) sum.appendChild(el("span", null, meta));
+    det.appendChild(sum); var body = el("div", { "class": "fb-in" }); det.appendChild(body); parent.appendChild(det);
+    var done = false;
+    det.addEventListener("toggle", function () { if (!det.open || done) return; done = true; fill(body); note("study_open", { section: "+ " + name, page: location.pathname }); });
+  }
+  // Runs one of the original chapters, then moves what it drew into a fold.
+  function borrow(fn, d) {
+    return function (body) {
+      var had = root.children.length; fn(d);
+      while (root.children.length > had) {
+        var s = root.children[had]; [].slice.call(s.querySelectorAll(".label")).forEach(function (n) { n.remove(); });
+        s.className = "in"; s.removeAttribute("data-section"); body.appendChild(s);
+      }
+    };
+  }
+
+  function renderShort(d) {
+    document.documentElement.classList.add("short-study");
+    var w = block("question", "lead-in");
+    w.appendChild(el("p", { "class": "mono cs" }, "CS-" + pad(d.number) + " · " + d.role));
+    w.parentNode.classList.add("chart-first");
+    var hd = el("div", { "class": "qa" }); w.appendChild(hd);
+    hd.appendChild(el("h1", { id: "study-title" }, d.title));
+    hd.appendChild(el("p", { "class": "why" }, d.short.why));
+    hd.appendChild(el("p", { "class": "ans" }, d.short.answer));
+    var fg = el("div", { "class": "figs" });
+    (d.figures || []).forEach(function (x, i) {
+      var c = el("div"); c.appendChild(el("b", i === 0 ? { "class": "hi" } : null, x.value)); c.appendChild(el("span", null, x.label));
+      c.appendChild(el("a", { href: repo + x.evidence, target: "_blank", rel: "noopener" }, x.evidence)); fg.appendChild(c);
+    });
+    hd.appendChild(fg);
+    storyChapter(d);
+    var h = block("how", "how"), dash = d.dashboards || {};
+    h.appendChild(el("h2", { "class": "big" }, "How I made it"));
+    h.appendChild(el("p", { "class": "made" }, d.short.made));
+    if (dash.tableau) tableau(h, dash.tableau);
+    if (dash.powerbi) powerbi(h, dash.powerbi);
+    var f = el("div", { "class": "folds" }); h.appendChild(f);
+    fold(f, "Everything I found", "", borrow(foundChapter, d));
+    fold(f, "Where the data came from", "", borrow(dataChapter, d));
+    fold(f, "How I cleaned it", "", borrow(cleanChapter, d));
+    fold(f, "What it can't tell you", "", function (b) { b.appendChild(list(d.caveats, "list")); if (d.nextSteps.length) { b.appendChild(el("h3", null, "Next")); b.appendChild(list(d.nextSteps, "list")); } });
+    fold(f, "SQL and Python", "", function (b) { d.sql.concat(d.python).forEach(function (x) { codeBlock(b, x); }); });
+    var m = el("div", { "class": "more" }); m.appendChild(el("h2", { "class": "big" }, "The other four"));
+    fetch("/data/studies.json").then(function (r) { return r.json(); }).then(function (all) {
+      (all.studies || all).forEach(function (x) {
+        if (x.status !== "live" || x.slug === slug) return;
+        var a = link("/case-studies/" + x.slug + "/", ""); a.appendChild(el("span", { "class": "mono" }, "CS-" + pad(x.number))); a.appendChild(document.createTextNode(x.title)); m.appendChild(a);
+      });
+    });
+    h.appendChild(m);
+    if (typeof window.watchSections === "function") window.watchSections(root);
+  }
+
   function render(d) {
     root.textContent = "";
+    if (d.short) return renderShort(d);
     if (d.status !== "coming-soon") document.documentElement.classList.add("study");
     head(d);
     dataChapter(d);

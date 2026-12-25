@@ -542,3 +542,57 @@ dialog.ow-egg.leaving .ow-tracer { animation: ow-dash-out .26s cubic-bezier(.55,
   .ow-blink, .ow-hdr-track, .ow-hdr-flash { display: none; }
   .ow-hdr-badge.is-shown .ow-hdr-mark { opacity: 1; }
 }
+
+/* Short study layout: why I picked it, the question, the answer, the chart, how I made it */
+.short-study .sh { padding-block: 40px; }
+.short-study .sh.lead-in { padding-block: clamp(36px, 7vw, 92px) 16px; }
+.why { font-size: clamp(19px, 1.8vw, 23px); line-height: 1.5; margin: 0 0 clamp(26px, 3.4vw, 44px); max-width: 32em; text-wrap: pretty; }
+.lead-in h1 { font-size: clamp(32px, 4vw, 52px); max-width: 17em; text-wrap: balance; }
+.ans, .made { font-size: clamp(17px, 1.4vw, 19px); line-height: 1.55; margin: 14px 0 0; max-width: 36em; text-wrap: pretty; }
+.short-study .sh h2.big { font-size: clamp(30px, 3.4vw, 42px); margin: 0; }
+.folds { margin-top: 34px; border-bottom: 1px solid var(--rule); }
+.short-study .scrolly { border-top: 0; gap: 14px; padding-bottom: 26px; }
+.short-study .chartbox { position: relative !important; top: 0; margin-top: 16px; }
+.short-study .step { opacity: 1; }
+.short-study .step .ask { font: 500 16.5px/1.35 var(--sans); color: var(--ink); border: 0; padding: 0; margin: 0 0 8px; background: none; }
+.dots { display: flex; justify-content: center; }
+.dots button { border: 0; background: none; padding: 10px 7px; cursor: pointer; }
+.dots button::before { content: ""; display: block; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--muted); }
+.dots button.on::before { background: var(--accent); border-color: var(--accent); }
+@media (max-width: 899px) {
+  .short-study .steps { display: flex; gap: 12px; padding-block: 2px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * max(5vw, 16px)); padding-inline: max(5vw, 16px); scroll-padding-inline: max(5vw, 16px); align-items: flex-start; }
+  .short-study .steps::-webkit-scrollbar { display: none; }
+  .short-study .step { flex: 0 0 86%; scroll-snap-align: start; padding: 16px; font-size: 15.5px; line-height: 1.5; }
+}
+@media (min-width: 900px) {
+  .short-study .scrolly { gap: 40px; align-items: start; }
+  .short-study .steps { gap: 0; padding-block: 16px 0; }
+  .short-study .step { background: none; border: 0; border-radius: 0; border-top: 1px solid var(--rule); padding: 16px 0; cursor: pointer; }
+  .short-study .step .ask { margin: 0; } .short-study .step:not(.on) .ask { color: var(--muted); }
+  .short-study .step:hover .ask { color: var(--accent); }
+  .short-study .step > :not(.ask) { display: none; } .short-study .step.on > :not(.ask) { display: block; margin-top: 8px; }
+  .dots { display: none; }
+}
+.fold > summary { font-size: 17px; min-height: 32px; display: flex; justify-content: space-between; align-items: center; gap: 12px; list-style: none; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after { content: "+"; font: 400 26px/1 var(--serif); color: var(--accent); }
+.fold[open] > summary::after { content: "–"; }
+.fold > summary span { margin-left: auto; }
+.fb-in .in, .fb-in .in > .wrap { display: block; padding: 0; margin: 0; width: 100%; max-width: none; border: 0; min-height: 0; }
+.fb-in .in h2.big { font-size: 26px; margin: 10px 0 6px; } .fb-in { padding: 6px 0 12px; } .fb-in h3 { font-size: 24px; margin-top: 22px; }
+.more { font-size: 18px; margin: 30px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; } @media (max-width: 599px) { .more span { flex-basis: 100%; } } .more a { padding: 6px 0; }
+.short-study .how { padding-bottom: 64px; }
+.short-study .chart-first { padding-block: clamp(24px, 3.6vw, 48px) 0; }
+.chart-first .why { margin-bottom: 18px; } .chart-first h1 { font-size: clamp(30px, 3.3vw, 46px); max-width: 22em; } .chart-first .ans { margin-top: 10px; }
+.short-study .chart-first + .sh { padding-top: 14px; }
+@media (max-width: 899px) { .chart-first .why, .chart-first .ans { font-size: 17px; line-height: 1.48; } }
+.short-study .figs { margin-top: 22px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.short-study .figs b { font-size: clamp(32px, 3.6vw, 48px); margin-bottom: 6px; }
+@media (max-width: 899px) { .short-study .figs { margin-top: 16px; } .short-study .figs div { padding: 12px 10px 12px 0; border-top: 0; } .short-study .figs div + div { padding-left: 10px; border-left: 1px solid var(--rule); } .short-study .figs span { font-size: 12.5px; line-height: 1.35; } .short-study .figs a { display: none; } }
+.cs { margin: 0 0 12px; }
+.short-study .qa .why { margin: 14px 0 0; } .short-study .qa .ans { margin-top: 14px; }
+.short-study div.more { display: block; margin-top: 56px; } .more h2.big { margin-bottom: 10px !important; }
+.more a { display: flex; gap: 16px; align-items: baseline; padding: 13px 0; font-size: 17px; line-height: 1.4; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); } .more a:hover { color: var(--accent); }
+.more a .mono, .more a span { flex: none; flex-basis: auto; font-size: 13px; }
+@media (max-width: 899px) { .short-study .steps { overflow-y: hidden; transition: height .25s ease; } }
+@media (prefers-reduced-motion: reduce) { .short-study .steps { transition: none; } }

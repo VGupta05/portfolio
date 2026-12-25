@@ -2,7 +2,7 @@
   "slug": "online-retail-ii",
   "status": "live",
   "number": 3,
-  "title": "Do repeat buyers or one\u2011off orders drive e\u2011commerce revenue?",
+  "title": "Do repeat buyers or one‑off orders drive e‑commerce revenue?",
   "role": "Retail & Power BI",
   "question": "Using ~1.06M real UK e-commerce transactions from the UCI Online Retail II dataset (2009 to 2011), I measured how much net revenue comes from repeat buyers vs. one-off shoppers, how concentrated the customer base is, and how badly cancellations cut into gross sales.",
   "headline": "Repeat buyers (2+ orders) brought in 96.7% of identified net revenue (£15.87M), and buyers with 5+ orders alone brought in 84.8%. Just two reversed bulk orders caused 34.1% of all cancelled dollars.",
@@ -13,17 +13,17 @@
   "figures": [
     {
       "value": "84.8%",
-      "label": "net revenue from power buyers (36.6% of accounts)",
+      "label": "of sales came from buyers with 5 or more orders",
       "evidence": "sql/02_explore.sql"
     },
     {
       "value": "90.5%",
-      "label": "avg Year-2 monthly sales from returning buyers",
+      "label": "of an average month's sales in year two came from returning buyers",
       "evidence": "python/analyze.py"
     },
     {
       "value": "63.1%",
-      "label": "net revenue held by the top 10% of customers",
+      "label": "of sales came from the top 10% of customers",
       "evidence": "sql/02_explore.sql"
     }
   ],
@@ -189,5 +189,16 @@
     "13.5% of net product revenue (£2.57M) has no Customer ID (guest checkouts or unmapped POS orders) and is excluded from customer-level segmentation and cohort retention.",
     "The dataset is from a single UK giftware retailer (2009 to 2011) with a heavy wholesale mix, so exact concentration numbers will not generalize directly to pure B2C retail.",
     "Cancellation invoices (C-prefixed) have no reason code in the dataset, so you can't tell buyer returns from seller voids, though the two giant reversals happened 12 and 16 minutes after the original orders (consistent with mistyped bulk orders). Credit notes are netted in the month issued rather than matched back to the original invoice date."
-  ]
+  ],
+  "short": {
+    "why": "After working in stores, I was always curious how much of a company's business comes from repeat customers compared to one-time buyers. I found this data set online, and it helped me get an idea.",
+    "answer": "Repeat buyers, by a lot. People who ordered at least twice brought in 96.7% of the sales I could tie to a customer.",
+    "made": "The two spreadsheets overlapped by nine days, so I had to pull out 22,523 repeated rows before I could trust any total. Two huge orders that got cancelled within minutes were also making cancellations look a lot worse than they were.",
+    "order": [
+      2,
+      0,
+      1,
+      3
+    ]
+  }
 }

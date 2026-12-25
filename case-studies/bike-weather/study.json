@@ -2,7 +2,7 @@
   "slug": "bike-weather",
   "status": "live",
   "number": 2,
-  "title": "Can the weather forecast predict how many people bike to work?",
+  "title": "Can the weather predict how many people bike?",
   "role": "Demand forecasting",
   "question": "Seattle counts every bike that crosses the Fremont Bridge, every hour. I want to see how much of the daily swing comes from rain, temperature and the day of the week, and whether a simple model could plan for tomorrow.",
   "headline": "Adding weather cuts the average daily miss by 21% on 2025-2026 days the model never saw (602 bikes a day instead of 761). Adding the last 28 days of ridership gets it to 414.",
@@ -87,7 +87,7 @@
       "evidence": "python/checks.py"
     },
     {
-      "ask": "How close can weather alone get to predicting daily bikes?",
+      "ask": "How close can the weather and the calendar get?",
       "answer": "The red line predicts daily bike counts using day of week, month, rain, temperature, snow, and wind. Learned from 2013-2024 (4,362 days), it misses by about 602 bikes/day on average instead of 761 from a calendar-only guess. That is 20.9% closer.",
       "show": [
         "actual",
@@ -203,5 +203,16 @@
     "In July 2025 the east sidewalk jumped from 37% of all bikes to 72% in one month. That looks like a change to the counter, so 2025 and 2026 may not compare cleanly with earlier years. Seattle also now calls it a combined bike and scooter counter.",
     "Rolling hours up to daily totals hides timing: a dry morning commute followed by an evening downpour looks the same as all-day drizzle.",
     "The counter sees every crossing, so this is all riders and not only commuters."
-  ]
+  ],
+  "short": {
+    "why": "When I lived in Seattle, I was always curious if the rain changed how many people were out biking. So I compared the weather to the bike counter on the Fremont Bridge.",
+    "answer": "The weather does help. Knowing it got my daily guess 21% closer than the calendar alone, and adding the last 28 days of ridership got it closer still.",
+    "made": "Seattle counts every bike that crosses the Fremont Bridge. In November 2026 the counter read zero for five days in a row, and two of those days were dry, so I took all five out.",
+    "order": [
+      1,
+      0,
+      2,
+      3
+    ]
+  }
 }

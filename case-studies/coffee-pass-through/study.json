@@ -62,8 +62,8 @@
     "Correlated month-over-month percent changes rather than raw price levels, because two series that both trend upward over decades look correlated at every lag even without a real short-term link."
   ],
   "chart": {
-    "file": "data/coffee_chart.csv",
-    "caption": "Monthly coffee prices, 1992–2026. Toggle between growth since 1992 and $/lb.",
+    "file": "data/coffee_chart_full.csv",
+    "caption": "Monthly coffee prices, 1992–2026. Gray means no store price was reported.",
     "alt": "Line chart comparing global arabica bean prices and US retail ground coffee prices from January 1992 to November 2026.",
     "series": [
       {
@@ -105,8 +105,8 @@
         "retail_index"
       ],
       "shade": {
-        "from": 344,
-        "to": 377
+        "from": 384,
+        "to": 418
       },
       "evidence": "sql/03_lag.sql"
     },
@@ -222,5 +222,16 @@
     "Shelf prices creep up about 0.4% a month even when beans do nothing, which makes hikes look bigger than they are in a simple average. The model takes that creep out before comparing hikes and drops.",
     "Skipping missing retail months rather than interpolating avoids fake price moves, though it leaves a blind spot across the 2008–2009 recession window and a few shorter gaps.",
     "Beans are only part of what a bag costs. Roasting, shipping and labor aren't in here."
-  ]
+  ],
+  "short": {
+    "why": "I was always curious how quickly coffee prices in stores change after bean prices go up or down. I handle pricing at work now, so I found some data online and tried to get to the bottom of it.",
+    "answer": "Store coffee goes up faster than it comes down. That's from 34 years of prices.",
+    "made": "Bean prices come from the IMF and store prices come from the Bureau of Labor Statistics. 41 months of store prices were missing. I took those months out of the math instead of guessing, and the longer stretches are shaded gray on the chart.",
+    "order": [
+      2,
+      0,
+      1,
+      3
+    ]
+  }
 }

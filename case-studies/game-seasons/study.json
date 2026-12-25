@@ -12,18 +12,18 @@
   },
   "figures": [
     {
+      "value": "+78%",
+      "label": "more GTA V players on the best day of its casino update",
+      "evidence": "python/retention.py"
+    },
+    {
       "value": "22 days",
-      "label": "half-life, GTA V Casino drop",
+      "label": "for half of that jump to disappear",
       "evidence": "python/retention.py"
     },
     {
       "value": "+75K",
-      "label": "CS:GO players 60 days post-F2P (+24%)",
-      "evidence": "python/retention.py"
-    },
-    {
-      "value": "+78%",
-      "label": "GTA V Casino peak-day jump",
+      "label": "more CS:GO players two months after it went free",
       "evidence": "python/retention.py"
     }
   ],
@@ -40,7 +40,7 @@
     "sources": [
       {
         "name": "Steam player counts (Mendeley Data)",
-        "id": "Mendeley Data \u00b7 ycy3sy3vj2",
+        "id": "Mendeley Data · ycy3sy3vj2",
         "url": "https://data.mendeley.com/datasets/ycy3sy3vj2/1",
         "description": "5-minute Steamworks API concurrent player counts for GTA V (271590), CS:GO (730), and Rocket League (252950)."
       }
@@ -134,17 +134,17 @@
   "findingsTitle": "What the numbers show",
   "sql": [
     {
-      "title": "01 \u00b7 Clean and roll up to daily",
+      "title": "01 · Clean and roll up to daily",
       "file": "sql/01_clean.sql",
       "summary": "Loads 5-minute Steam CSVs for GTA V, CS:GO, and Rocket League, rolls to daily avg/peak, and drops 4 collector-outage days."
     },
     {
-      "title": "02 \u00b7 Measure update bumps",
+      "title": "02 · Measure update bumps",
       "file": "sql/02_seasons.sql",
       "summary": "Joins 13 verified update/season dates against each event's prior 28-day baseline for launch week, day-30, and day-60 lift."
     },
     {
-      "title": "03 \u00b7 Export chart and summary CSVs",
+      "title": "03 · Export chart and summary CSVs",
       "file": "sql/03_export.sql",
       "summary": "Exports daily totals, season bumps, and weekly player counts indexed to Jan 2018 = 100."
     }
@@ -211,5 +211,16 @@
     "Concurrent player counts mix new, returning, and veteran players together, so you can't tell which group drove a bump from total counts alone.",
     "Day-60 lift for late-2019 drops (like GTA V's Diamond Casino Heist and CS:GO's Operation Shattered Web) is confounded by early-2020 growth and pandemic lockdowns.",
     "The normal weeks in the comparison overlap each other, so the percentiles are a guide and the real evidence is a bit weaker than they look."
-  ]
+  ],
+  "short": {
+    "why": "I grew up playing these games, and a big update always got people talking. I wanted to see how much of the player base really showed up for one, and how much of it left after.",
+    "answer": "It depends on the game. GTA V's casino update had the biggest jump, but two months later it had fewer players than before. CS:GO went free and kept a lot more of them.",
+    "made": "The data is a player count every five minutes for more than two and a half years. I rolled that up to daily numbers, then compared each launch with the four weeks before it.",
+    "order": [
+      2,
+      0,
+      1,
+      3
+    ]
+  }
 }
