@@ -587,9 +587,8 @@
       if ("IntersectionObserver" in window) {
         var reveal = new IntersectionObserver(function (es) {
           if (es.some(function (e) { return e.isIntersecting; })) {
-            entered = true;
             reveal.disconnect();
-            draw();
+            afterPopup(function () { entered = true; draw(); });
           }
         }, { threshold: 0.35 });
         reveal.observe(box);
@@ -617,6 +616,13 @@
         }
       }
     }).catch(function () { svg.parentNode.appendChild(el("p", { "class": "status" }, "The chart data could not be loaded.")); });
+  }
+
+  // The hidden study opens behind a popup, so its first chart waits until that closes.
+  function afterPopup(go) {
+    var p = document.getElementById("egg-dialog");
+    if (!p || p.hasAttribute("data-done") || typeof HTMLDialogElement !== "function") return go();
+    p.addEventListener("close", go, { once: true });
   }
 
   // ----- dashboards -----
@@ -1085,6 +1091,7 @@
       if (t.closest("#story svg")) return "Chart: the graph itself";
       return "";
     }
+    if (a.closest("#egg-dialog")) return "Popup: " + (a.id === "egg-close" ? "Close" : said(a));
     if (a.matches(".fold > summary, .dots button, [data-resume], #copy, .theme-toggle, dialog *")) return "";
     if (a.matches(".site-name")) return "Menu: Home";
     if (a.closest(".site-nav")) return "Menu: " + said(a);
