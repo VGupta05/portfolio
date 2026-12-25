@@ -6,6 +6,17 @@
   "role": "Esports analytics",
   "question": "San Francisco Shock and Vancouver Titans traded blows all through 2019, then Shock closed the playoffs on a 20-map win streak and swept the Grand Finals 4-0. Using all 3,567 rounds (1,369 maps) from Blizzard's 2019 OWL Stats Lab, I looked at how 2-2-2 Role Lock and Attack time bank split the two teams apart.",
   "headline": "Shock closed the 2019 playoffs on 20 straight map wins. After 2-2-2 Role Lock arrived in Stage 4, Vancouver dropped from winning 77% of maps to 57%, while Shock held steady.",
+  "short": {
+    "why": "Overwatch is one of my favorite games, and in 2019 San Francisco and Vancouver kept trading wins all season. I wanted to see what finally split them apart.",
+    "answer": "Shock won 20 maps in a row to finish the playoffs. Vancouver went from winning 77% of maps to 57% once teams had to run two of each role, and Shock held steady.",
+    "made": "The data has one row per round, so I rolled 3,567 rounds up into 1,369 maps before working out any win rates. Tied maps are left out.",
+    "order": [
+      3,
+      0,
+      1,
+      2
+    ]
+  },
   "tag": {
     "value": "20-0",
     "caption": "Shock playoff closing map streak"
@@ -74,31 +85,52 @@
     {
       "ask": "Who started 2019 on top during the GOATS era?",
       "answer": "Vancouver Titans came out swinging in Stage 1 at 80.0% map win rate vs. Shock's 58.6%, beating Shock 3-1 in the regular season and 4-3 in the Stage 1 Title Match.",
-      "show": ["shock_win_pct", "titans_win_pct"],
+      "show": [
+        "shock_win_pct",
+        "titans_win_pct"
+      ],
       "focus": "titans_win_pct",
-      "shade": { "from": 0, "to": 1 },
+      "shade": {
+        "from": 0,
+        "to": 1
+      },
       "evidence": "sql/02_explore.sql"
     },
     {
       "ask": "When did Shock flip the rivalry?",
       "answer": "Stage 2. Shock won all 28 of their decided regular-season maps (the Golden Stage), then beat Vancouver 4-2 in the Stage 2 Finals.",
-      "show": ["shock_win_pct", "titans_win_pct"],
+      "show": [
+        "shock_win_pct",
+        "titans_win_pct"
+      ],
       "focus": "shock_win_pct",
-      "shade": { "from": 2, "to": 3 },
+      "shade": {
+        "from": 2,
+        "to": 3
+      },
       "evidence": "sql/02_explore.sql"
     },
     {
       "ask": "What happened when 2-2-2 Role Lock killed GOATS in Stage 4?",
       "answer": "Vancouver slipped. They won 94 of 122 maps (77.0%) before Role Lock and 31 of 54 (57.4%) after, a drop that size would show up by luck only about 1% of the time. Shock went from 75.6% to 82.5%, which is close enough to call steady.",
-      "show": ["shock_win_pct", "titans_win_pct"],
+      "show": [
+        "shock_win_pct",
+        "titans_win_pct"
+      ],
       "focus": "shock_win_pct",
-      "shade": { "from": 6, "to": 7 },
+      "shade": {
+        "from": 6,
+        "to": 7
+      },
       "evidence": "python/analyze.py"
     },
     {
       "ask": "How decisive was the 2019 Post-Season finish?",
       "answer": "After dropping Round 1 to Atlanta Reign, Shock went 23-4 (85.2%) overall and closed on 20 straight map wins, sweeping Vancouver 4-0 in the Grand Finals while out-banking them on all three time-bank maps.",
-      "show": ["shock_win_pct", "titans_win_pct"],
+      "show": [
+        "shock_win_pct",
+        "titans_win_pct"
+      ],
       "evidence": "python/analyze.py"
     }
   ],

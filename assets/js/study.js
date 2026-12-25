@@ -457,6 +457,7 @@
               } else {
                 ty = e.above ? Math.max(p.t + 10, ey - 10) : Math.min(H - p.b - 4, ey + 16);
               }
+              if (slug === "owl-2019" && ey < p.t + 12) { anchor = "start"; tx = ex + 9; ty = ey + 2; } // no room above a 100% dot, so sit beside it
               if (anchor === "start") tx = Math.max(p.l + 2, tx);
               if (anchor === "end") tx = Math.min(W - p.r - 2, tx);
               var txt = mode === "usd"
@@ -1116,7 +1117,7 @@
   function renderShort(d) {
     document.documentElement.classList.add("short-study");
     var w = block("question", "lead-in");
-    w.appendChild(el("p", { "class": "mono cs" }, "CS-" + pad(d.number) + " · " + d.role));
+    w.appendChild(el("p", { "class": "mono cs" }, (d.number === 99 ? "Bonus" : "CS-" + pad(d.number)) + " · " + d.role));
     w.parentNode.classList.add("chart-first");
     var hd = el("div", { "class": "qa" }); w.appendChild(hd);
     hd.appendChild(el("h1", { id: "study-title" }, d.title));
@@ -1140,7 +1141,7 @@
     fold(f, "How I cleaned it", "", borrow(cleanChapter, d));
     fold(f, "What it can't tell you", "", function (b) { b.appendChild(list(d.caveats, "list")); if (d.nextSteps.length) { b.appendChild(el("h3", null, "Next")); b.appendChild(list(d.nextSteps, "list")); } });
     fold(f, "SQL and Python", "", function (b) { d.sql.concat(d.python).forEach(function (x) { codeBlock(b, x); }); });
-    var m = el("div", { "class": "more" }); m.appendChild(el("h2", { "class": "big" }, "The other four"));
+    var m = el("div", { "class": "more" }); m.appendChild(el("h2", { "class": "big" }, d.number === 99 ? "The main five" : "The other four"));
     fetch("/data/studies.json").then(function (r) { return r.json(); }).then(function (all) {
       (all.studies || all).forEach(function (x) {
         if (x.status !== "live" || x.slug === slug) return;
