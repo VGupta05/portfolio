@@ -174,9 +174,9 @@
       "<form>" +
       '<div class="cf-row">' + field("first", "First name", "John", "given-name") + field("last", "Last name", "Smith", "family-name") + "</div>" +
       field("email", "Your email", "john.smith@company.com", "email", "email") +
-      field("subject", "Subject", "Quick question") +
+      field("subject", "Subject", "") +
       '<p class="cf-line">Hi, I\u2019m <span class="cf-name">John Smith</span>!</p>' +
-      field("message", "Message", "Type your message here", "", "area") +
+      field("message", "Message", "", "", "area") +
       '<p class="cf-line">Thanks,<br><span class="cf-name">John Smith</span></p>' +
       '<input type="checkbox" name="botcheck" class="cf-trap" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<div class="cf-foot"><p class="cf-status" aria-live="polite"></p><button type="submit" class="fill">' + (KEY ? "Send" : "Open in email app") + "</button></div>" +
