@@ -173,7 +173,7 @@
       '<div class="resume-head"><h2 id="cf-h">Send me a note</h2><button type="button" class="resume-x" aria-label="Close" data-cursor="Close">×</button></div>' +
       "<form>" +
       '<div class="cf-row">' + field("first", "First name", "John", "given-name") + field("last", "Last name", "Smith", "family-name") + "</div>" +
-      field("email", "Your email", "Where I can reply", "email", "email") +
+      field("email", "Your email", "john.smith@company.com", "email", "email") +
       field("subject", "Subject", "Loved your coffee price case study") +
       '<p class="cf-line">Hi, I\u2019m <span class="cf-name">John Smith</span>!</p>' +
       field("message", "Message", "I came across your site and would like to set up a quick chat about a role on our team.", "", "area") +
