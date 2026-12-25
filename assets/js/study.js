@@ -155,7 +155,9 @@
       var step = 0, N = xs.length;
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var entered = !("IntersectionObserver" in window);
-      var seen = {}, lastW = 0, lastShade = null, shadeRaf = 0;
+      var seen = {}, lastW = 0;
+      // What is on screen right now, so a new question can move on from it instead of starting over.
+      var stepped = false, pieces = {}, draws = {}, shadeNow = null, refNow = null, glideRaf = 0;
 
       var bar = el("div", {
         style: "display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 6px;font:11.5px/1 'JetBrains Mono',monospace;"
@@ -179,14 +181,14 @@
         toggle.appendChild(btnUsd);
         bar.appendChild(toggle);
         syncButtons();
-        btnIdx.addEventListener("click", function () { if (mode === "index") return; mode = "index"; syncButtons(); seen = {}; draw(); });
-        btnUsd.addEventListener("click", function () { if (mode === "usd") return; mode = "usd"; syncButtons(); seen = {}; draw(); });
+        btnIdx.addEventListener("click", function () { if (mode === "index") return; mode = "index"; syncButtons(); seen = {}; draws = {}; draw(); });
+        btnUsd.addEventListener("click", function () { if (mode === "usd") return; mode = "usd"; syncButtons(); seen = {}; draws = {}; draw(); });
       } else {
         bar.style.justifyContent = "flex-end";
       }
       bar.appendChild(btnReplay);
       box.insertBefore(bar, svg);
-      btnReplay.addEventListener("click", function () { entered = true; seen = {}; draw(); });
+      btnReplay.addEventListener("click", function () { entered = true; seen = {}; draws = {}; draw(); });
 
       var tip = el("div", {
         style: "position:absolute;pointer-events:none;display:none;background:#FFFFFF;color:#1A1A1A;border:1px solid #DCD7CC;border-radius:6px;padding:8px 10px;font:12px/1.5 'JetBrains Mono',monospace;box-shadow:0 8px 20px -10px rgba(0,0,0,.22);z-index:3;white-space:nowrap;"
@@ -203,10 +205,20 @@
         var pct = Math.round(idxVal - 100);
         return (pct >= 0 ? "+" : "") + pct + "% vs '92";
       }
+      // keep the caption as tall as its longest version, so the chart doesn't jump between questions
+      var capAll = d.short ? (d.short.bars ? d.short.bars.map(function (b) { return b.caption; }) : [d.chart.caption]) : [], capW = 0;
+      function holdCaption() {
+        var c = box.querySelector(".mono"), was = c.textContent, most = 0;
+        if (!capAll.length || c.clientWidth === capW) return;
+        capW = c.clientWidth; c.style.minHeight = "";
+        capAll.forEach(function (x) { c.textContent = x; most = Math.max(most, c.offsetHeight); });
+        c.textContent = was; c.style.minHeight = most + "px";
+      }
       function draw() {
+        holdCaption();
         if (d.short && d.short.bars) {
           lastW = svg.clientWidth || 600; if (!entered) return;
-          bars(svg, d.short.bars[step], box.querySelector(".mono"), reduce || seen["b" + step]); seen["b" + step] = true; return;
+          bars(svg, d.short.bars[step], box.querySelector(".mono"), reduce || (seen["b" + step] && !stepped), stepped); seen["b" + step] = true; stepped = false; return;
         }
         var seriesData = mode === "usd" ? raw : data;
         var all = []; for (var k in seriesData) all = all.concat(seriesData[k].filter(function (v) { return !isNaN(v); }));
@@ -246,7 +258,28 @@
         };
         var Y = function (v) { return p.t + (H - p.t - p.b) * (hi - v) / (hi - lo); };
         var palette = { accent: "#8B2E2E", ink: "#1A1A1A", muted: "#5C5A55" };
+        var moving = stepped && !reduce && !!svg.animate, old = {}, now = {};
+        stepped = false;
+        Object.keys(pieces).forEach(function (k) { old[k] = { g: pieces[k], o: +getComputedStyle(pieces[k]).opacity }; });
         svg.textContent = "";
+        // A part of the chart that can fade: one line, one callout, the gray bands.
+        function piece(id, op, fresh) {
+          var g = svgEl("g", { opacity: op }), was = old[id] ? old[id].o : 0;
+          svg.appendChild(g); now[id] = g;
+          if (moving && !fresh && Math.abs(was - op) > .01) g.animate([{ opacity: was }, { opacity: op }], { duration: 380, easing: "ease" });
+          return g;
+        }
+        // How far along a first-time line is. A click partway through speeds it up instead of snapping it to the end.
+        function progress(key, dur) {
+          var ts = performance.now(), dr = draws[key];
+          if (!seen[key]) { seen[key] = true; dr = draws[key] = { e: 0, at: ts, rate: 1, dur: dur }; }
+          if (!dr) return null;
+          dr.e += (ts - dr.at) * dr.rate; dr.at = ts;
+          if (dr.e > dr.dur + 2600) { delete draws[key]; return null; }
+          if (moving && dr.e > 0) dr.rate = 3;
+          return dr;
+        }
+        function play(n, frames, opts, dr) { var a = n.animate(frames, opts); a.currentTime = dr.e; a.playbackRate = dr.rate; return a; }
         var t, i;
         for (var v = lo; v <= hi; v += tickStep) {
           var isBase = (mode === "index" || slug === "game-seasons") && v === 100;
@@ -301,86 +334,54 @@
           }
         }
         var cur = d.story[step];
-        var activeShade = entered ? (cur.shade || null) : null;
-        var prevShade = lastShade;
-        if (entered) lastShade = activeShade;
-        if (shadeRaf) { cancelAnimationFrame(shadeRaf); shadeRaf = 0; }
-        var sameShade = activeShade && prevShade && activeShade.from === prevShade.from && activeShade.to === prevShade.to;
-        var shadeSpec = activeShade || (prevShade && !reduce ? prevShade : null);
-        if (entered && shadeSpec) {
-          var plotH = H - p.t - p.b;
-          var sRect = svgEl("rect", {
-            x: X(shadeSpec.from), y: p.t,
-            width: Math.max(0, X(shadeSpec.to) - X(shadeSpec.from)),
-            height: plotH, fill: "var(--sale)", opacity: .3
-          });
-          svg.appendChild(sRect);
-          function animateUp(spec, dur) {
-            sRect.setAttribute("x", X(spec.from));
-            sRect.setAttribute("width", Math.max(0, X(spec.to) - X(spec.from)));
-            sRect.setAttribute("y", H - p.b);
-            sRect.setAttribute("height", 0);
-            var sStart = null;
-            function sUp(ts) {
-              if (!sStart) sStart = ts;
-              var t = Math.min(1, (ts - sStart) / dur);
-              var e = 1 - Math.pow(1 - t, 3);
-              var h = plotH * e;
-              sRect.setAttribute("y", (H - p.b - h).toFixed(1));
-              sRect.setAttribute("height", h.toFixed(1));
-              if (t < 1) shadeRaf = requestAnimationFrame(sUp);
-              else shadeRaf = 0;
+        if (glideRaf) { cancelAnimationFrame(glideRaf); glideRaf = 0; }
+        if (entered) {
+          var shadeTo = cur.shade ? { x: X(cur.shade.from), w: Math.max(0, X(cur.shade.to) - X(cur.shade.from)), o: .3 } : null;
+          var refTo = cur.ref ? { v: cur.ref, o: 1, tail: narrow ? "" : (cur.refLabel || "") } : null;
+          var still = reduce || (!moving && (shadeNow || refNow)); // a resize or a unit switch lands right away
+          var sA = shadeNow || (shadeTo && { x: shadeTo.x, w: shadeTo.w, o: 0 }), sB = shadeTo || (shadeNow && { x: shadeNow.x, w: shadeNow.w, o: 0 });
+          var rA = refNow || (refTo && { v: refTo.v, o: 0 }), rB = refTo || (refNow && { v: refNow.v, o: 0, tail: refNow.tail });
+          var sRect = sB && svg.appendChild(svgEl("rect", { y: p.t, height: H - p.t - p.b, fill: "var(--sale)" }));
+          var rLine = rB && svg.appendChild(svgEl("line", { x1: p.l, x2: W - p.r, stroke: "#6B665C", "stroke-width": 1.2, "stroke-dasharray": "5 4" }));
+          var rText = rB && svg.appendChild(svgEl("text", { x: W - p.r - 6, "text-anchor": "end", "font-size": 10.5, "font-family": "JetBrains Mono, monospace", fill: "#6B665C" }));
+          var place = function (e) {
+            var mix = function (a, b) { return a + (b - a) * e; };
+            if (sB) { shadeNow = { x: mix(sA.x, sB.x), w: mix(sA.w, sB.w), o: mix(sA.o, sB.o) }; sRect.setAttribute("x", shadeNow.x.toFixed(1)); sRect.setAttribute("width", shadeNow.w.toFixed(1)); sRect.setAttribute("opacity", shadeNow.o.toFixed(3)); }
+            if (rB) {
+              refNow = { v: mix(rA.v, rB.v), o: mix(rA.o, rB.o), tail: rB.tail };
+              rLine.setAttribute("y1", Y(refNow.v)); rLine.setAttribute("y2", Y(refNow.v)); rText.setAttribute("y", Y(refNow.v) + 15);
+              rText.textContent = "$" + refNow.v.toFixed(2) + rB.tail; rLine.setAttribute("opacity", refNow.o); rText.setAttribute("opacity", refNow.o);
             }
-            shadeRaf = requestAnimationFrame(sUp);
-          }
-          if (!reduce && activeShade && !prevShade) {
-            animateUp(activeShade, 480);
-          } else if (!reduce && activeShade && prevShade && !sameShade) {
-            // Smooth two-phase transition: drain old highlight down, then fill new highlight up
-            sRect.setAttribute("x", X(prevShade.from));
-            sRect.setAttribute("width", Math.max(0, X(prevShade.to) - X(prevShade.from)));
-            var swStart = null, swDur = 240;
-            function sSwap(ts) {
-              if (!swStart) swStart = ts;
-              var t = Math.min(1, (ts - swStart) / swDur);
-              var e = t * t;
-              var h = plotH * (1 - e);
-              sRect.setAttribute("y", (H - p.b - h).toFixed(1));
-              sRect.setAttribute("height", h.toFixed(1));
-              if (t < 1) shadeRaf = requestAnimationFrame(sSwap);
-              else animateUp(activeShade, 360);
-            }
-            shadeRaf = requestAnimationFrame(sSwap);
-          } else if (!reduce && !activeShade && prevShade) {
-            var dStart = null, dDur = 360;
-            function sDown(ts) {
-              if (!dStart) dStart = ts;
-              var t = Math.min(1, (ts - dStart) / dDur);
-              var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-              var h = plotH * (1 - e);
-              sRect.setAttribute("y", (H - p.b - h).toFixed(1));
-              sRect.setAttribute("height", h.toFixed(1));
-              if (t < 1) shadeRaf = requestAnimationFrame(sDown);
-              else { if (sRect.parentNode) sRect.parentNode.removeChild(sRect); shadeRaf = 0; }
-            }
-            shadeRaf = requestAnimationFrame(sDown);
+            if (e < 1) return;
+            if (sB && !shadeTo) { sRect.remove(); shadeNow = null; }
+            if (rB && !refTo) { rLine.remove(); rText.remove(); refNow = null; }
+          };
+          if (still || !(sB || rB)) place(1);
+          else {
+            place(0); var g0 = 0;
+            var glide = function (ts) {
+              if (!g0) g0 = ts; var q = Math.min(1, (ts - g0) / 460);
+              place(q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2);
+              glideRaf = q < 1 ? requestAnimationFrame(glide) : 0;
+            };
+            glideRaf = requestAnimationFrame(glide);
           }
         }
         if (isCoffee && d.short) box.querySelector(".mono").textContent = (cur.show || []).indexOf("retail_index") >= 0 ? d.chart.caption : d.chart.caption.replace(/ Gray.*$/, "");
         if (entered && isCoffee && d.short && (cur.show || []).indexOf("retail_index") >= 0) {
-          var from = -1, bandNo = 0, open1 = !reduce && !seen.retail_index;
+          var from = -1, bandNo = 0, bandDr = reduce || !svg.animate ? null : progress("bands", moving ? 1200 : 2700), bandG = piece("bands", 1, bandDr && !bandDr.e);
           seriesData.retail_index.forEach(function (val, j) {
             if (isNaN(val)) { if (from < 0) from = j - 1; return; }
             if (from >= 0 && j - from > 8) {
               var band = svgEl("rect", { x: X(from), y: p.t, width: X(j) - X(from), height: H - p.t - p.b, fill: "#E4DFD5", "class": "band" });
               var bandTx = svgEl("text", { x: (X(from) + X(j)) / 2, y: H - p.b - 6, "text-anchor": "middle", "font-size": narrow ? 9.5 : 12, "font-weight": 500, "font-family": "Inter, sans-serif", fill: "#5C5A55", style: "paint-order:stroke;stroke:#FFFFFF;stroke-width:4px;stroke-linejoin:round" }, "no store data");
-              svg.appendChild(band); svg.appendChild(bandTx);
+              bandG.appendChild(band); bandG.appendChild(bandTx);
               // once the lines are in: a thin line up and down the middle, then it opens left and right
-              if (open1 && band.animate) {
-                var wait = 2700 + 260 * bandNo++;
+              if (bandDr) {
+                var wait = bandDr.dur + 260 * bandNo++;
                 band.style.transformBox = "fill-box"; band.style.transformOrigin = "50% 50%";
-                band.animate([{ transform: "scale(.12, 0)", easing: "cubic-bezier(.3,0,.2,1)" }, { transform: "scale(.12, 1)", offset: .42, easing: "cubic-bezier(.3,0,.1,1)" }, { transform: "scale(1, 1)" }], { duration: 950, delay: wait, fill: "backwards" });
-                bandTx.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: wait + 800, fill: "backwards" });
+                play(band, [{ transform: "scale(.12, 0)", easing: "cubic-bezier(.3,0,.2,1)" }, { transform: "scale(.12, 1)", offset: .42, easing: "cubic-bezier(.3,0,.1,1)" }, { transform: "scale(1, 1)" }], { duration: 950, delay: wait, fill: "backwards" }, bandDr);
+                play(bandTx, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: wait + 800, fill: "backwards" }, bandDr);
               }
             }
             from = -1;
@@ -391,6 +392,8 @@
             if ((cur.show || []).indexOf(s.key) < 0) return;
             var col = palette[s.color] || palette.ink;
             var op = cur.focus && cur.focus !== s.key ? .25 : 1;
+            var dr = reduce || !svg.animate ? null : progress(s.key, isCoffee && d.short ? (moving ? 1200 : 2700) : (moving ? 1400 : 3200));
+            var g = piece("line " + s.key, op, dr && !dr.e);
             var hole = "", seenPt = -1;
             var pts = seriesData[s.key].map(function (val, j) {
               if (isNaN(val)) return "";
@@ -400,10 +403,10 @@
               var cmd = j === 0 || skipped || (isCoffee && monthNums && monthNums[j] - monthNums[j - 1] > 1) ? "M" : "L";
               return cmd + X(j).toFixed(1) + "," + Y(val).toFixed(1);
             }).join("");
-            var path = svgEl("path", { d: pts, fill: "none", stroke: col, "stroke-width": 2.1, opacity: op });
-            var dot = svgEl("circle", { cx: X(N - 1), cy: Y(seriesData[s.key][N - 1]), r: 3, fill: col, opacity: op });
-            var lbl = svgEl("text", { x: X(N - 1) + 8, y: Y(seriesData[s.key][N - 1]) + 4, "text-anchor": "start", "font-size": narrow ? 10 : 12, "font-weight": 500, "font-family": "Inter, sans-serif", fill: col, opacity: op }, s.label);
-            svg.appendChild(path); svg.appendChild(dot); svg.appendChild(lbl);
+            var path = svgEl("path", { d: pts, fill: "none", stroke: col, "stroke-width": 2.1 });
+            var dot = svgEl("circle", { cx: X(N - 1), cy: Y(seriesData[s.key][N - 1]), r: 3, fill: col });
+            var lbl = svgEl("text", { x: X(N - 1) + 8, y: Y(seriesData[s.key][N - 1]) + 4, "text-anchor": "start", "font-size": narrow ? 10 : 12, "font-weight": 500, "font-family": "Inter, sans-serif", fill: col }, s.label);
+            g.appendChild(path); g.appendChild(dot); g.appendChild(lbl);
 
             // Min & max callouts with white halo and collision offsets
             var vals = seriesData[s.key];
@@ -420,7 +423,7 @@
             ];
             var extNodes = [];
             var hp = null;
-            if (hole) { hp = svgEl("path", { d: hole, fill: "none", stroke: col, "stroke-width": 2.1, "stroke-dasharray": narrow ? "3 3" : "5 4", opacity: op }); svg.appendChild(hp); }
+            if (hole) { hp = svgEl("path", { d: hole, fill: "none", stroke: col, "stroke-width": 2.1, "stroke-dasharray": narrow ? "3 3" : "5 4" }); g.appendChild(hp); }
             if (d.chart.series.length <= 2) ext.forEach(function (e) {
               var ev = vals[e.idx];
               var ex = X(e.idx), ey = Y(ev);
@@ -451,38 +454,36 @@
                     : (mode === "count"
                       ? Math.round(ev).toLocaleString() + e.tag
                       : ((Math.round(ev - 100) >= 0 ? "+" : "") + Math.round(ev - 100) + "%" + e.tag))));
-              var ed = svgEl("circle", { cx: ex, cy: ey, r: 2.8, fill: "#FFFFFF", stroke: col, "stroke-width": 1.6, opacity: op });
+              var ed = svgEl("circle", { cx: ex, cy: ey, r: 2.8, fill: "#FFFFFF", stroke: col, "stroke-width": 1.6 });
               var elbl = svgEl("text", {
                 x: tx, y: ty, "text-anchor": anchor, "font-size": narrow ? 9.5 : 10.5, "font-weight": 500,
-                "font-family": "JetBrains Mono, monospace", fill: col, opacity: op,
+                "font-family": "JetBrains Mono, monospace", fill: col,
                 style: "paint-order:stroke;stroke:#FFFFFF;stroke-width:4.5px;stroke-linejoin:round;"
               }, txt);
-              svg.appendChild(ed); svg.appendChild(elbl);
+              var eg = piece("callout " + s.key + e.idx, op, dr && !dr.e);
+              eg.appendChild(ed); eg.appendChild(elbl);
               extNodes.push(ed, elbl);
             });
 
-            if (!reduce && !seen[s.key] && path.getTotalLength) {
-              seen[s.key] = true;
-              var len = path.getTotalLength();
-              if (isCoffee && d.short) wipe(svg, [path, hp], s.key, p.l - 4, W - p.r + 4, H);
-              else { path.style.strokeDasharray = len; path.style.strokeDashoffset = len; }
-              dot.style.opacity = 0;
-              lbl.style.opacity = 0;
-              extNodes.forEach(function (n) { n.style.opacity = 0; });
-              path.getBoundingClientRect();
-              path.style.transition = "stroke-dashoffset 3.2s cubic-bezier(.25, .1, .25, 1)";
-              dot.style.transition = "opacity .4s ease 2.8s";
-              lbl.style.transition = "opacity .4s ease 2.8s";
-              extNodes.forEach(function (n) { n.style.transition = "opacity .4s ease 2.8s"; });
-              requestAnimationFrame(function () {
-                path.style.strokeDashoffset = 0;
-                dot.style.opacity = op;
-                lbl.style.opacity = op;
-                extNodes.forEach(function (n) { n.style.opacity = op; });
-              });
+            if (dr) {
+              var len = path.getTotalLength(), late = isCoffee && d.short ? dr.dur + 100 : dr.dur * .875;
+              if (isCoffee && d.short) wipe(svg, [path, hp], s.key, p.l - 4, W - p.r + 4, H, dr);
+              else if (dr.e < dr.dur) {
+                path.style.strokeDasharray = len;
+                play(path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: dr.dur, easing: "cubic-bezier(.25, .1, .25, 1)", fill: "backwards" }, dr).onfinish = function () { path.style.strokeDasharray = ""; };
+              }
+              [dot, lbl].concat(extNodes).forEach(function (n) { play(n, [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: late, fill: "backwards" }, dr); });
             }
           });
         }
+        // whatever this question doesn't use fades out on top, then goes away
+        if (moving) Object.keys(old).forEach(function (id) {
+          if (now[id] || old[id].o < .01) return;
+          var g = old[id].g; g.setAttribute("opacity", 0); svg.appendChild(g); now[id] = g;
+          g.getAnimations().forEach(function (a) { a.cancel(); });
+          g.animate([{ opacity: old[id].o }, { opacity: 0 }], { duration: 320, easing: "ease" }).onfinish = function () { if (pieces[id] === g) { g.remove(); delete pieces[id]; } };
+        });
+        pieces = now;
         var guide = svgEl("line", { x1: 0, x2: 0, y1: p.t, y2: H - p.b, stroke: "#8C8982", "stroke-dasharray": "3 3", visibility: "hidden" });
         svg.appendChild(guide);
         var hDots = {};
@@ -552,6 +553,7 @@
         svg.appendChild(hit);
       }
       function set(i) {
+        stepped = entered && i !== step;
         step = i;
         steps.querySelectorAll(".step").forEach(function (e) { e.classList.toggle("on", +e.getAttribute("data-i") === i); });
         draw();
@@ -933,41 +935,48 @@
 
 
   // uncover a line left to right, so two lines (and a line in pieces) keep pace with each other
-  function wipe(svg, paths, key, x0, x1, H) {
+  function wipe(svg, paths, key, x0, x1, H, dr) {
+    if (dr.e >= dr.dur) return;
     paths = paths.filter(Boolean);
-    var cp = svgEl("clipPath", { id: "wipe-" + key }), rc = svgEl("rect", { x: x0, y: 0, width: 0, height: H }), t0 = 0;
+    var cp = svgEl("clipPath", { id: "wipe-" + key }), rc = svgEl("rect", { x: x0, y: 0, width: 0, height: H }), t0 = 0, e0 = dr.e, rate = dr.rate;
     cp.appendChild(rc); svg.appendChild(cp); paths.forEach(function (q) { q.setAttribute("clip-path", "url(#wipe-" + key + ")"); });
     function go(ts) {
-      if (!t0) t0 = ts; var t = Math.min(1, (ts - t0) / 2700);
+      if (!t0) t0 = ts; var t = Math.min(1, (e0 + (ts - t0) * rate) / dr.dur);
       rc.setAttribute("width", ((x1 - x0) * (.5 - Math.cos(Math.PI * t) / 2)).toFixed(1));
-      if (t < 1) requestAnimationFrame(go); else { paths.forEach(function (q) { q.removeAttribute("clip-path"); }); cp.remove(); }
+      if (t < 1) { if (cp.isConnected) requestAnimationFrame(go); } else { paths.forEach(function (q) { q.removeAttribute("clip-path"); }); cp.remove(); }
     }
-    requestAnimationFrame(go);
+    go(performance.now());
   }
 
   // ----- bars: one simple chart per question, for a study whose data is categories and not a timeline -----
-  function bars(svg, spec, cap, still) {
+  function bars(svg, spec, cap, still, moving) {
     var W = svg.clientWidth || 600, H = svg.clientHeight || 300, n = spec.rows.length, top = n <= 4, small = W < 440;
     var L = top ? 0 : 66, T = spec.split ? 24 : 6, B = 22, rh = (H - T - B) / n, x = function (v) { return L + (W - L - 1) * v / 100; };
-    var SANS = "Inter, sans-serif", fs = small ? 12.5 : 14; svg.textContent = ""; cap.textContent = spec.caption;
-    function text(s, X, Y, o) { o = o || {}; var t = svgEl("text", { x: X, y: Y, "text-anchor": o.a || "start", "font-size": o.s || fs, "font-weight": o.w || 400, "font-family": SANS, fill: o.f || "#1A1A1A", style: o.f === "#FFFFFF" || o.n ? "" : "paint-order:stroke;stroke:#FFFFFF;stroke-width:5px;stroke-linejoin:round" }, s); svg.appendChild(t); return t; }
+    var SANS = "Inter, sans-serif", fs = small ? 12.5 : 14; var was = moving && !still ? svg.querySelector(".bars-on") : null, g = svgEl("g", { "class": "bars-on" }); svg.textContent = ""; svg.appendChild(g); cap.textContent = spec.caption;
+    function text(s, X, Y, o) { o = o || {}; var t = svgEl("text", { x: X, y: Y, "text-anchor": o.a || "start", "font-size": o.s || fs, "font-weight": o.w || 400, "font-family": SANS, fill: o.f || "#1A1A1A", style: o.f === "#FFFFFF" || o.n ? "" : "paint-order:stroke;stroke:#FFFFFF;stroke-width:5px;stroke-linejoin:round" }, s); g.appendChild(t); return t; }
     if (spec.split) { text("Attack rounds won", L, 14, { s: 12, w: 500 }); text("Defense", W - 1, 14, { s: 12, a: "end", f: "#5C5A55" }); }
     spec.rows.forEach(function (q, i) {
       var y = T + i * rh, bh = top ? Math.min(30, rh - 28) : Math.min(24, rh - 9), by = top ? y + 21 : y + (rh - bh) / 2, mid = by + bh / 2 + fs * .36;
       if (top) text(q.label, 0, y + 14, { w: 500 }); else text(q.label, 0, mid, { w: q.on ? 500 : 400 });
-      if (spec.split) svg.appendChild(svgEl("rect", { x: L, y: by, width: W - L - 1, height: bh, fill: "#E3DED3", rx: 2 }));
-      var b = svgEl("rect", { x: L, y: by, width: Math.max(1, x(q.value) - L), height: bh, rx: 2, fill: spec.split ? "#1A1A1A" : (q.on ? "#8B2E2E" : "#B9B2A5") }); svg.appendChild(b);
+      if (spec.split) g.appendChild(svgEl("rect", { x: L, y: by, width: W - L - 1, height: bh, fill: "#E3DED3", rx: 2 }));
+      var b = svgEl("rect", { x: L, y: by, width: Math.max(1, x(q.value) - L), height: bh, rx: 2, fill: spec.split ? "#1A1A1A" : (q.on ? "#8B2E2E" : "#B9B2A5") }); g.appendChild(b);
       var inside = q.value > 74 || spec.split, v = text(q.text, inside ? (spec.split ? L + 8 : x(q.value) - 8) : x(q.value) + 7, mid, { w: 500, a: inside && !spec.split ? "end" : "start", f: inside && (q.on || spec.split) ? "#FFFFFF" : "#1A1A1A", n: inside, s: small ? 12 : 13.5 });
       if (spec.split) text(100 - q.value + "%", W - 9, mid, { a: "end", f: "#5C5A55", n: 1, s: small ? 12 : 13.5 });
       if (!still) {
         b.style.transformOrigin = L + "px 0"; b.style.transform = "scaleX(0)"; v.style.opacity = 0; b.getBoundingClientRect();
-        b.style.transition = "transform .7s cubic-bezier(.2,.7,.2,1) " + i * 70 + "ms"; v.style.transition = "opacity .3s ease " + (420 + i * 70) + "ms";
+        var gap = was ? 30 : 70, hold = was ? 130 : 0;
+        b.style.transition = "transform " + (was ? .5 : .7) + "s cubic-bezier(.2,.7,.2,1) " + (hold + i * gap) + "ms"; v.style.transition = "opacity .3s ease " + (was ? 330 + i * gap : 420 + i * gap) + "ms";
         requestAnimationFrame(function () { b.style.transform = "scaleX(1)"; v.style.opacity = 1; });
       }
     });
     var half = svgEl("line", { x1: x(50), x2: x(50), y1: T, y2: H - B + 3, stroke: spec.split ? "#8C8982" : "#5C5A55", "stroke-dasharray": "3 3" });
-    svg.appendChild(half); [].slice.call(svg.querySelectorAll("text")).forEach(function (t) { svg.appendChild(t); }); // words stay in front of the line
+    g.appendChild(half); [].slice.call(g.querySelectorAll("text")).forEach(function (t) { g.appendChild(t); }); // words stay in front of the line
     text(spec.half || "50%, a coin flip", x(50), H - 5, { a: "middle", s: 11.5, f: "#5C5A55" });
+    if (was && g.animate) { // the last question's bars fade out while these grow in
+      was.setAttribute("class", ""); was.setAttribute("opacity", 0); svg.appendChild(was);
+      was.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: "ease" }).onfinish = function () { was.remove(); };
+      g.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, delay: 130, fill: "backwards", easing: "ease" });
+    }
     svg.setAttribute("aria-label", spec.caption + " " + spec.rows.map(function (q) { return q.label + ": " + q.text; }).join(". ") + ".");
   }
 
@@ -991,7 +1000,18 @@
     });
     steps.parentNode.appendChild(dots);
     function mark(i) { cur = i; fit(); [].forEach.call(dots.children, function (b, j) { b.classList.toggle("on", j === i); }); }
-    function pick(i) { if (i === cur) return; mark(i); set(id(i)); note("study_open", { section: "Question " + (id(i) + 1), page: location.pathname }); }
+    function pick(i) {
+      if (i === cur) return;
+      var slide = !calm && steps.animate && steps.scrollWidth <= steps.clientWidth + 4, before = slide && all.map(function (s) { return s.getBoundingClientRect().top; });
+      mark(i); set(id(i));
+      if (slide) all.forEach(function (s, j) { // each question glides to its new spot, and the new answer fades in
+        if (s.slid) s.slid.cancel();
+        var dy = before[j] - s.getBoundingClientRect().top;
+        if (Math.abs(dy) > 1) s.slid = s.animate([{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], { duration: 360, easing: "cubic-bezier(.3,0,.1,1)" });
+        if (j === i) [].slice.call(s.children, 1).forEach(function (c) { c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 80, fill: "backwards" }); });
+      });
+      note("study_open", { section: "Question " + (id(i) + 1), page: location.pathname });
+    }
     function go(i) {
       if (steps.scrollWidth > steps.clientWidth + 4) steps.scrollTo({ left: all[i].offsetLeft - all[0].offsetLeft, behavior: calm ? "auto" : "smooth" });
       else pick(i);
