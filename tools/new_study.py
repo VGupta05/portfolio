@@ -52,7 +52,7 @@ STUB = """<!DOCTYPE html>
 <script src="/assets/js/resume.js?v=3" defer></script>
 <script src="/assets/js/study.js?v=32" defer></script>
 </head>
-<body data-page="work">
+<body data-page="work" data-clarity-unmask="true">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap bar">
