@@ -170,23 +170,22 @@
     dlg.setAttribute("aria-labelledby", "cf-h");
     dlg.setAttribute("data-clarity-mask", "True"); // keep what people type out of session recordings
     dlg.innerHTML =
-      '<div class="resume-head"><h2 id="cf-h">Send me a note</h2><button type="button" class="resume-x" aria-label="Close" data-cursor="Close">×</button></div>' +
+      '<div class="resume-head"><h2 id="cf-h">Send me a message</h2><button type="button" class="resume-x" aria-label="Close" data-cursor="Close">×</button></div>' +
       "<form>" +
-      '<div class="cf-row">' + field("first", "First name", "John", "given-name") + field("last", "Last name", "Smith", "family-name") + "</div>" +
-      field("email", "Your email", "john.smith@company.com", "email", "email") +
+      field("name", "Name", "", "name") +
+      field("email", "Your email", "", "email", "email") +
       field("subject", "Subject", "") +
-      '<p class="cf-line">Hi, I\u2019m <span class="cf-name">John Smith</span>!</p>' +
+      '<p class="cf-line">Hi, I\u2019m <span class="cf-name"></span>!</p>' +
       field("message", "Message", "", "", "area") +
-      '<p class="cf-line">Thanks,<br><span class="cf-name">John Smith</span></p>' +
+      '<p class="cf-line">Thanks,<br><span class="cf-name"></span></p>' +
       '<input type="checkbox" name="botcheck" class="cf-trap" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<div class="cf-foot"><p class="cf-status" aria-live="polite"></p><button type="submit" class="fill">' + (KEY ? "Send" : "Open in email app") + "</button></div>" +
       "</form>";
     var form = dlg.querySelector("form"), status = dlg.querySelector(".cf-status"), send = dlg.querySelector("[type=submit]");
     // The greeting and sign-off fill in as the name is typed, so nobody has to write them.
     function sign() {
-      var n = (form.elements.first.value.trim() || "John") + " " + (form.elements.last.value.trim() || "Smith");
-      var typed = form.elements.first.value.trim() || form.elements.last.value.trim();
-      dlg.querySelectorAll(".cf-name").forEach(function (x) { x.textContent = n; x.classList.toggle("blank", !typed); });
+      var n = form.elements.name.value.trim() || "\u00a0".repeat(14); // an underlined blank until there is a name
+      dlg.querySelectorAll(".cf-name").forEach(function (x) { x.textContent = n; });
     }
     form.addEventListener("input", sign);
     form.addEventListener("reset", function () { setTimeout(sign); });
@@ -203,7 +202,7 @@
       var v = {};
       new FormData(form).forEach(function (x, k) { v[k] = String(x).trim(); });
       if (v.botcheck) return;
-      var name = v.first + " " + v.last;
+      var name = v.name;
       var note = "Hi, I'm " + name + "!\n\n" + v.message + "\n\nThanks,\n" + name;
       if (!KEY) {
         track("contact_mailto");
