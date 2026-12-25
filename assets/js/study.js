@@ -340,37 +340,46 @@
         }
         var cur = d.story[step];
         if (glideRaf) { cancelAnimationFrame(glideRaf); glideRaf = 0; }
+        var lineEnd = 0, light = null; // when the last line finishes drawing, and what to run after the lines are set up
         if (entered) {
           var shadeTo = cur.shade ? { x: X(cur.shade.from), w: Math.max(0, X(cur.shade.to) - X(cur.shade.from)), o: .3 } : null;
           var refTo = cur.ref ? { v: cur.ref, o: 1, tail: narrow ? "" : (cur.refLabel || "") } : null;
-          var still = reduce || (!moving && (shadeNow || refNow)); // a resize or a unit switch lands right away
-          var sA = shadeNow || (shadeTo && { x: shadeTo.x, w: shadeTo.w, o: 0 }), sB = shadeTo || (shadeNow && { x: shadeNow.x, w: shadeNow.w, o: 0 });
-          var rA = refNow || (refTo && { v: refTo.v, o: 0 }), rB = refTo || (refNow && { v: refNow.v, o: 0, tail: refNow.tail });
-          var sRect = sB && svg.appendChild(svgEl("rect", { y: p.t, height: H - p.t - p.b, fill: "var(--sale)" }));
-          var rLine = rB && svg.appendChild(svgEl("line", { x1: p.l, x2: W - p.r, stroke: "#6B665C", "stroke-width": 1.2, "stroke-dasharray": "5 4" }));
-          var rText = rB && svg.appendChild(svgEl("text", { x: W - p.r - 6, "text-anchor": "end", "font-size": 10.5, "font-family": "JetBrains Mono, monospace", fill: "#6B665C" }));
-          var place = function (e) {
-            var mix = function (a, b) { return a + (b - a) * e; };
-            if (sB) { shadeNow = { x: mix(sA.x, sB.x), w: mix(sA.w, sB.w), o: mix(sA.o, sB.o) }; sRect.setAttribute("x", shadeNow.x.toFixed(1)); sRect.setAttribute("width", shadeNow.w.toFixed(1)); sRect.setAttribute("opacity", shadeNow.o.toFixed(3)); }
-            if (rB) {
-              refNow = { v: mix(rA.v, rB.v), o: mix(rA.o, rB.o), tail: rB.tail };
-              rLine.setAttribute("y1", Y(refNow.v)); rLine.setAttribute("y2", Y(refNow.v)); rText.setAttribute("y", Y(refNow.v) + 15);
-              rText.textContent = "$" + refNow.v.toFixed(2) + rB.tail; rLine.setAttribute("opacity", refNow.o); rText.setAttribute("opacity", refNow.o);
-            }
-            if (e < 1) return;
-            if (sB && !shadeTo) { sRect.remove(); shadeNow = null; }
-            if (rB && !refTo) { rLine.remove(); rText.remove(); refNow = null; }
+          if (shadeNow && shadeNow.o < .01) shadeNow = null;
+          if (refNow && refNow.o < .01) refNow = null;
+          var sA = shadeNow, rA = refNow;
+          var sRect = (sA || shadeTo) && svg.appendChild(svgEl("rect", { y: p.t, height: H - p.t - p.b, fill: "var(--sale)", opacity: 0 }));
+          var rLine = (rA || refTo) && svg.appendChild(svgEl("line", { x1: p.l, x2: W - p.r, stroke: "#6B665C", "stroke-width": 1.2, "stroke-dasharray": "5 4", opacity: 0 }));
+          var rText = (rA || refTo) && svg.appendChild(svgEl("text", { x: W - p.r - 6, "text-anchor": "end", "font-size": 10.5, "font-family": "JetBrains Mono, monospace", fill: "#6B665C", opacity: 0 }));
+          var ease = function (q) { q = Math.max(0, Math.min(1, q)); return q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2; };
+          // Where a highlight is "ms" after the click. It slides if no line is drawing. If one is, the old
+          // highlight fades and the new one waits for the line to finish.
+          var at = function (a, b, ms) {
+            var key, o = {}, e = ease(ms / 460), same = a && b && Math.abs((a.x || a.v) - (b.x || b.v)) < .5 && Math.abs((a.w || 0) - (b.w || 0)) < .5;
+            if (!b) { for (key in a) o[key] = a[key]; o.o = a.o * (1 - e); return o; }
+            if (a && (same || !lineEnd)) { for (key in b) o[key] = typeof b[key] === "number" ? a[key] + (b[key] - a[key]) * e : b[key]; return o; }
+            var hold = lineEnd ? Math.max(lineEnd, a ? 280 : 0) : 0, src = ms < hold && a ? a : b;
+            for (key in src) o[key] = src[key];
+            o.o = ms < hold ? (a ? a.o * (1 - Math.min(1, ms / 260)) : 0) : b.o * ease((ms - hold) / 460);
+            return o;
           };
-          if (still || !(sB || rB)) place(1);
-          else {
+          var place = function (ms) {
+            if (sRect) { shadeNow = at(sA, shadeTo, ms); sRect.setAttribute("x", shadeNow.x.toFixed(1)); sRect.setAttribute("width", shadeNow.w.toFixed(1)); sRect.setAttribute("opacity", shadeNow.o.toFixed(3)); }
+            if (rLine) {
+              refNow = at(rA, refTo, ms);
+              rLine.setAttribute("y1", Y(refNow.v)); rLine.setAttribute("y2", Y(refNow.v)); rText.setAttribute("y", Y(refNow.v) + 15);
+              rText.textContent = "$" + refNow.v.toFixed(2) + refNow.tail; rLine.setAttribute("opacity", refNow.o); rText.setAttribute("opacity", refNow.o);
+            }
+          };
+          if (sRect || rLine) light = function () {
+            var last = Math.max(lineEnd, 280) + 460;
+            if (reduce || (!moving && !lineEnd && (sA || rA))) return place(last); // a resize or a unit switch lands right away
             place(0); var g0 = 0;
             var glide = function (ts) {
-              if (!g0) g0 = ts; var q = Math.min(1, (ts - g0) / 460);
-              place(q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2);
-              glideRaf = q < 1 ? requestAnimationFrame(glide) : 0;
+              if (!g0) g0 = ts; place(ts - g0);
+              glideRaf = ts - g0 < last ? requestAnimationFrame(glide) : 0;
             };
             glideRaf = requestAnimationFrame(glide);
-          }
+          };
         }
         if (isCoffee && d.short) box.querySelector(".mono").textContent = (cur.show || []).indexOf("retail_index") >= 0 ? d.chart.caption : d.chart.caption.replace(/ Gray.*$/, "");
         if (entered && isCoffee && d.short && (cur.show || []).indexOf("retail_index") >= 0) {
@@ -472,6 +481,7 @@
 
             if (dr) {
               var len = path.getTotalLength(), late = d.short ? dr.dur - 60 : dr.dur * .875;
+              lineEnd = Math.max(lineEnd, (dr.dur - dr.e) / dr.rate);
               if (d.short) wipe(g, [path, hp], s.key, p.l - 4, W - p.r + 4, H, dr);
               else if (dr.e < dr.dur) {
                 path.style.strokeDasharray = len;
@@ -493,6 +503,7 @@
           g.animate([{ opacity: old[id].o }, { opacity: 0 }], { duration: 260, easing: "ease" }).onfinish = done;
         });
         pieces = now;
+        if (light) light();
         var guide = svgEl("line", { x1: 0, x2: 0, y1: p.t, y2: H - p.b, stroke: "#8C8982", "stroke-dasharray": "3 3", visibility: "hidden" });
         svg.appendChild(guide);
         var hDots = {};
