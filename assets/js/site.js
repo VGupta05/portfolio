@@ -149,9 +149,11 @@
   var links = document.querySelectorAll('.site-footer .mail a[href^="mailto:"]');
   if (!links.length || typeof HTMLDialogElement !== "function") return;
   var to = links[0].getAttribute("href").slice(7), dlg, opener;
+  // Tracking: open, first typing, sent, failed, and closed without sending. Only which box was used, never what was typed.
+  var typed = false, sent = false, last = "";
 
-  function track(name) {
-    try { if (typeof window.track === "function") window.track(name); } catch (e) { /* never break the page */ }
+  function track(name, section) {
+    try { if (typeof window.track === "function") window.track(name, section ? { section: section, page: location.pathname } : { page: location.pathname }); } catch (e) { /* never break the page */ }
   }
   // Same as the résumé viewer: the custom cursor has to move into the dialog to stay visible.
   function cursor(parent) {
@@ -188,6 +190,11 @@
       dlg.querySelectorAll(".cf-name").forEach(function (x) { x.textContent = n; });
     }
     form.addEventListener("input", sign);
+    form.addEventListener("input", function (e) {
+      last = { name: "Name", email: "Email", subject: "Subject", message: "Message" }[e.target.name] || last;
+      sent = false;
+      if (!typed) { typed = true; track("contact_start"); }
+    });
     form.addEventListener("reset", function () { setTimeout(sign); });
     sign();
     dlg.querySelector(".resume-x").addEventListener("click", function () { dlg.close(); });
@@ -196,6 +203,7 @@
       cursor(document.body);
       document.documentElement.classList.remove("resume-open");
       if (opener) opener.focus();
+      if (!sent && !send.disabled) track("contact_close", last ? "Contact: stopped at " + last : "Contact: closed without typing");
     });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -205,6 +213,7 @@
       var name = v.name;
       var note = "Hi, I'm " + name + "!\n\n" + v.message + "\n\nThanks,\n" + name;
       if (!KEY) {
+        sent = true;
         track("contact_mailto");
         location.href = "mailto:" + to + "?subject=" + encodeURIComponent(v.subject) +
           "&body=" + encodeURIComponent(note);
@@ -221,8 +230,10 @@
         if (!r.success) throw new Error("not sent");
         form.reset();
         status.textContent = "Sent. Thanks, I'll get back to you.";
+        sent = true; typed = false; last = "";
         track("contact_send");
       }).catch(function () {
+        track("contact_error", "Contact: sending failed");
         status.textContent = "That didn't send. Email me at " + to + ".";
       }).then(function () { send.disabled = false; });
     });
@@ -239,6 +250,7 @@
       document.documentElement.classList.add("resume-open");
       cursor(dlg);
       dlg.showModal();
+      sent = false;
       track("contact_open");
     });
   });
