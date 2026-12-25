@@ -1026,6 +1026,45 @@
     };
   }
 
+  // ----- clicks: one study_click per click, with a plain name in "section" -----
+  // Left out because they already have their own event: questions and + tabs (study_open), résumé, copy email, dark mode.
+  function clickName(t) {
+    var a = t.closest("a, button, summary"), f;
+    function said(n) { return (n.textContent || n.getAttribute("aria-label") || "").replace(/^[↻\s]+/, "").trim(); }
+    if (!a) {
+      if (t.closest(".dashboard-mobile")) return "Dashboard picture (not clickable)";
+      if (t.closest("#story svg")) return "Chart: the graph itself";
+      return "";
+    }
+    if (a.matches(".fold > summary, .dots button, [data-resume], #copy, .theme-toggle, dialog *")) return "";
+    if (a.matches(".site-name")) return "Menu: Home";
+    if (a.closest(".site-nav")) return "Menu: " + said(a);
+    if (a.closest(".figs")) return "Number source: " + said(a);
+    if (a.closest(".more")) return "Other study: " + a.getAttribute("href").split("/")[2];
+    if (a.matches("summary")) { f = a.querySelector("span"); return a.parentNode.open ? "" : "Code: " + said(f || a); }
+    if (a.matches("button") && a.closest("#story")) return "Chart button: " + said(a);
+    if (a.closest(".ev")) return "Evidence: " + said(a);
+    if (a.closest(".site-footer")) return "Footer: " + (/^mailto:/.test(a.getAttribute("href") || "") ? "Email address" : said(a));
+    return "Link: " + said(a);
+  }
+  function watchClicks() {
+    function sent(name) { if (name) note("study_click", { section: name.slice(0, 100), page: location.pathname }); }
+    function hear(e) { if (e.type === "auxclick" && e.button !== 1) return; if (e.target && e.target.closest) sent(clickName(e.target)); }
+    document.addEventListener("click", hear, true);
+    document.addEventListener("auxclick", hear, true); // middle click opens a link in a new tab
+
+    // A dashboard is another site inside a frame, so its clicks can't be read. The page does lose focus to it
+    // on the first click, which is enough to say someone used it. Counted once per visit, only with the pointer over it.
+    var over = null, used = false;
+    document.addEventListener("mouseover", function (e) {
+      over = e.target && e.target.matches && e.target.matches(".dashboard-desktop iframe") ? e.target : null;
+      if (over && !used && document.activeElement === over) { over.blur(); window.focus(); } // it took focus by itself while loading
+    });
+    window.addEventListener("blur", function () {
+      setTimeout(function () { if (!used && over && document.activeElement === over) { used = true; sent("Dashboard: clicked inside"); } }, 0);
+    });
+  }
+
   function renderShort(d) {
     document.documentElement.classList.add("short-study");
     var w = block("question", "lead-in");
@@ -1062,6 +1101,7 @@
     });
     h.appendChild(m);
     if (typeof window.watchSections === "function") window.watchSections(root);
+    watchClicks();
   }
 
   function render(d) {
