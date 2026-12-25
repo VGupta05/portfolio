@@ -404,6 +404,9 @@ html.theme-wash::view-transition-new(root) {
 .hero-h{font-size:clamp(48px,7vw,84px)}
 .ch > .wrap{width:100%}
 
+/* Popups sit where the browser puts them anyway. Saying it here keeps them on screen in Clarity replays, which reopen them without the browser's own popup layer. */
+dialog.resume, dialog.contact, dialog.egg { position: fixed; inset: 0; margin: auto; z-index: 90; }
+
 /* Résumé viewer (assets/js/resume.js) */
 html.resume-open { overflow: hidden; }
 dialog.resume { width: min(900px, 92vw); height: 88vh; max-width: none; max-height: none; padding: 0; border: 1px solid var(--rule); border-radius: 8px; background: var(--bg); color: var(--ink); box-shadow: 0 24px 60px var(--shadow); overflow: hidden; }
