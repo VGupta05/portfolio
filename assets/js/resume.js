@@ -20,7 +20,7 @@
   var touch = matchMedia("(pointer: coarse)").matches;
 
   function build() {
-    dlg = el("dialog", { "class": "resume", "aria-labelledby": "resume-h" });
+    dlg = el("dialog", { "class": "resume", "aria-labelledby": "resume-h", tabindex: "-1" });
     var panel = el("div", { "class": "resume-panel" });
     var head = el("div", { "class": "resume-head" });
     head.appendChild(el("h2", { id: "resume-h" }, "Résumé"));
@@ -74,6 +74,8 @@
     document.documentElement.classList.add("resume-open");
     cursor(dlg);
     dlg.showModal();
+    // Focus the dialog, not its first button, so nothing looks pre-selected. Tab still reaches the buttons.
+    dlg.focus();
     track("resume_open");
   }
 

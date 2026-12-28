@@ -410,6 +410,7 @@ dialog.resume, dialog.contact, dialog.egg { position: fixed; inset: 0; margin: a
 /* Résumé viewer (assets/js/resume.js) */
 html.resume-open { overflow: hidden; }
 dialog.resume { width: min(900px, 92vw); height: 88vh; max-width: none; max-height: none; padding: 0; border: 1px solid var(--rule); border-radius: 8px; background: var(--bg); color: var(--ink); box-shadow: 0 24px 60px var(--shadow); overflow: hidden; }
+dialog.resume:focus, dialog.resume:focus-visible { outline: none; }
 dialog.resume::backdrop { background: rgba(20, 16, 10, .45); }
 dialog.resume[open] { animation: resume-in .22s cubic-bezier(.2, .7, .3, 1); }
 dialog.resume[open]::backdrop { animation: resume-fade .22s ease; }
