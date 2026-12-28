@@ -90,6 +90,18 @@ STUB = """<!DOCTYPE html>
 """
 
 
+ASSET = r'(/assets/[A-Za-z0-9_./-]+)[?]v=([0-9]+)'
+
+
+def current_versions(page):
+    # Give the stub the newest ?v= numbers the site uses, so the ones typed into STUB never go stale.
+    latest = {}
+    for other in ROOT.rglob('*.html'):
+        for path, v in re.findall(ASSET, other.read_text(encoding='utf-8')):
+            latest[path] = max(int(v), latest.get(path, 0))
+    return re.sub(ASSET, lambda m: f'{m[1]}?v={latest.get(m[1], m[2])}', page)
+
+
 def skeleton(slug, number, title, role):
     return {
         "slug": slug,
@@ -140,12 +152,12 @@ def main():
 
     study = skeleton(args.slug, number, args.title, args.role)
     (folder / "study.json").write_text(json.dumps(study, indent=2, ensure_ascii=False) + "\n")
-    (folder / "index.html").write_text(STUB.format(
+    (folder / "index.html").write_text(current_versions(STUB.format(
         title=html.escape(args.title),
         description=html.escape(study["question"]),
         url=f"{SITE}/case-studies/{args.slug}/",
         slug=args.slug,
-    ))
+    )))
 
     studies.append({k: study[k] for k in ("slug", "status", "number", "title", "role", "headline")})
     index_path.parent.mkdir(parents=True, exist_ok=True)
