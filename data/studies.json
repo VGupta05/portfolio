@@ -5,6 +5,7 @@
     "number": 1,
     "title": "When coffee bean prices jump, how fast do shelf prices follow?",
     "role": "Pricing",
+    "take": "Store coffee goes up faster than it comes down.",
     "headline": "Store coffee goes up faster than it comes down. Over 34 years, bean hikes started showing on the shelf within about 2 months. Drops took closer to 9, and after a year it looks about even.",
     "tag": {
       "value": "2 mo",
@@ -17,6 +18,7 @@
     "number": 2,
     "title": "Can the weather predict how many people bike?",
     "role": "Demand forecasting",
+    "take": "It helps. Knowing the weather got my daily guess 21% closer than the calendar alone.",
     "headline": "Adding weather cuts the average daily miss by 21% on 2025-2026 days the model never saw (602 bikes a day instead of 761). Adding the last 28 days of ridership gets it to 414.",
     "tag": {
       "value": "543",
@@ -29,6 +31,7 @@
     "number": 3,
     "title": "Do repeat buyers or one‑off orders drive e‑commerce revenue?",
     "role": "Retail & Power BI",
+    "take": "Repeat buyers, by a lot.",
     "headline": "Repeat buyers (2+ orders) brought in 96.7% of identified net revenue (£15.87M), and buyers with 5+ orders alone brought in 84.8%. Just two reversed bulk orders caused 34.1% of all cancelled dollars.",
     "tag": {
       "value": "96.7%",
@@ -41,6 +44,7 @@
     "number": 4,
     "title": "Do new seasons bring players back, and for how long?",
     "role": "Product analytics",
+    "take": "It depends on the game. GTA V’s casino bump was gone within two months.",
     "headline": "GTA V's Diamond Casino & Resort had the biggest launch spike (+78%), but players were 23% below where they started by day 60. CS:GO was still up 24% two months after going free.",
     "tag": {
       "value": "+75K",
@@ -53,6 +57,7 @@
     "number": 5,
     "title": "What actually wins maps at Valorant Champions 2025?",
     "role": "Esports analytics",
+    "take": "Picking your own map was about a coin flip.",
     "headline": "Picking your own map was a coin flip (47.2%), and higher seeds won exactly half of the maps between different seed pools. Clutches, team damage and multi-kills separated winners from losers the most.",
     "tag": {
       "value": "47.2%",

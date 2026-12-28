@@ -49,6 +49,10 @@
       "type": "string",
       "description": "The business question in one sentence."
     },
+    "take": {
+      "type": "string",
+      "description": "One-line answer to the question, shown under it on the Home card. Copied into data/studies.json."
+    },
     "headline": {
       "type": "string",
       "description": "One-sentence finding for the Home card. Empty while coming-soon."

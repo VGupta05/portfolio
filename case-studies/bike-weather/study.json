@@ -5,6 +5,7 @@
   "title": "Can the weather predict how many people bike?",
   "role": "Demand forecasting",
   "question": "Seattle counts every bike that crosses the Fremont Bridge, every hour. I want to see how much of the daily swing comes from rain, temperature and the day of the week, and whether a simple model could plan for tomorrow.",
+  "take": "It helps. Knowing the weather got my daily guess 21% closer than the calendar alone.",
   "headline": "Adding weather cuts the average daily miss by 21% on 2025-2026 days the model never saw (602 bikes a day instead of 761). Adding the last 28 days of ridership gets it to 414.",
   "tag": {
     "value": "543",

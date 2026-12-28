@@ -4,7 +4,7 @@
 - Each case-studies/<slug>/study.json validates against SCHEMA.json.
 - slug matches the folder name; the stub's <title> ends with " · Vardaan Gupta" and is 60 characters or fewer.
 - data/studies.json has an entry per study folder, with matching slug, status,
-  number, title, role and headline. Live entries must have a folder.
+  number, title, role, take and headline. Live entries must have a folder.
 - A live study has a headline and at least one finding. A coming-soon study carries no results.
 - A sample study (made-up numbers, dev only) is noindex.
 - Figure, story and chart paths exist, and story steps only show series the chart defines.
@@ -25,7 +25,7 @@ except ImportError:
              "then .venv/bin/python tools/check_studies.py")
 
 ROOT = Path(__file__).resolve().parent.parent
-CARD_FIELDS = ("slug", "status", "number", "title", "role", "headline", "tag")
+CARD_FIELDS = ("slug", "status", "number", "title", "role", "take", "headline", "tag")
 
 
 def main():

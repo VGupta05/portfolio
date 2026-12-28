@@ -41,6 +41,7 @@
       sku.appendChild(el("span", null, s.role.toUpperCase()));
       a.appendChild(sku);
       a.appendChild(el("h3", null, s.title));
+      if (!soon && s.take) a.appendChild(el("p", "take", s.take));
       if (!soon && s.tag) {
         var p = el("div", "price");
         p.appendChild(el("b", null, s.tag.value));

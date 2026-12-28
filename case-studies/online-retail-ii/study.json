@@ -5,6 +5,7 @@
   "title": "Do repeat buyers or one‑off orders drive e‑commerce revenue?",
   "role": "Retail & Power BI",
   "question": "Using ~1.06M real UK e-commerce transactions from the UCI Online Retail II dataset (2009 to 2011), I measured how much net revenue comes from repeat buyers vs. one-off shoppers, how concentrated the customer base is, and how badly cancellations cut into gross sales.",
+  "take": "Repeat buyers, by a lot.",
   "headline": "Repeat buyers (2+ orders) brought in 96.7% of identified net revenue (£15.87M), and buyers with 5+ orders alone brought in 84.8%. Just two reversed bulk orders caused 34.1% of all cancelled dollars.",
   "tag": {
     "value": "96.7%",
