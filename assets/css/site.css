@@ -424,7 +424,14 @@ dialog.resume[open]::backdrop { animation: resume-fade .22s ease; }
 .resume-x:hover, .resume-x:focus-visible { background: var(--rule); }
 .resume-fallback { margin: 0; padding: 8px 20px; border-bottom: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
 .resume-fallback a { color: var(--accent); }
-.resume-frame { flex: 1; background: var(--tag); }
+.resume-frame { flex: 1; min-height: 0; overflow: auto; background: var(--tag); }
+.resume-frame img { display: block; width: 100%; height: auto; }
+/* Touch shows an image of the page, so the dialog shrinks to it and scrolls only on short screens. */
+@media (pointer: coarse) {
+  dialog.resume { height: fit-content; max-height: 88vh; }
+  dialog.resume .resume-panel { height: auto; max-height: calc(88vh - 2px); }
+  dialog.resume .resume-frame { flex: 0 1 auto; }
+}
 .resume-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 @media (prefers-reduced-motion: reduce) {
   dialog.resume[open], dialog.resume[open]::backdrop,
@@ -597,6 +604,9 @@ dialog.ow-egg.leaving .ow-tracer { animation: ow-dash-out .26s cubic-bezier(.55,
 .short-study .qa .why { margin: 14px 0 0; } .short-study .qa .ans { margin-top: 14px; }
 .short-study div.more { display: block; margin-top: 56px; } .more h2.big { margin-bottom: 10px !important; }
 .more a { display: flex; gap: 16px; align-items: baseline; padding: 13px 0; font-size: 17px; line-height: 1.4; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); } .more a:hover { color: var(--accent); }
+.more .next-study { margin: 0 0 28px; }
+.more .next-study a.fill { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-bottom: 0; font-size: 15px; line-height: 1.3; color: var(--bg); background: var(--ink); }
+.more .next-study a.fill:hover { color: var(--bg); opacity: .9; }
 .more a .mono, .more a span { flex: none; flex-basis: auto; font-size: 13px; }
 @media (max-width: 899px) { .short-study .steps { overflow-y: hidden; transition: height .25s ease; } }
 @media (prefers-reduced-motion: reduce) { .short-study .steps { transition: none; } }

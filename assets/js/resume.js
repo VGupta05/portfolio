@@ -15,7 +15,8 @@
   }
 
   var dlg, frameBox, dl, fallback, opener, pdf;
-  // iOS Safari shows only the first page of an inline PDF, so give touch devices a way out.
+  // Mobile browsers draw inline PDFs badly, so touch devices get an image of the page
+  // (same name as the PDF, .png) plus a link to the PDF itself.
   var touch = matchMedia("(pointer: coarse)").matches;
 
   function build() {
@@ -24,7 +25,7 @@
     var head = el("div", { "class": "resume-head" });
     head.appendChild(el("h2", { id: "resume-h" }, "Résumé"));
     var actions = el("div", { "class": "resume-actions" });
-    dl = el("a", { "class": "fill", download: "", "data-cursor": "Download" }, "Download");
+    dl = el("a", { "class": "fill", download: "", "data-cursor": "Download" }, "Download PDF");
     dl.addEventListener("click", function () { track("resume_download"); });
     var close = el("button", { type: "button", "class": "resume-x", "aria-label": "Close résumé", "data-cursor": "Close" }, "×");
     close.addEventListener("click", function () { dlg.close(); });
@@ -32,8 +33,9 @@
     head.appendChild(actions);
     panel.appendChild(head);
     if (touch) {
-      fallback = el("p", { "class": "resume-fallback" }, "Preview not loading? ");
+      fallback = el("p", { "class": "resume-fallback" }, "Too small to read? ");
       var a = el("a", { target: "_blank", rel: "noopener" }, "Open the PDF.");
+      a.addEventListener("click", function () { track("resume_open_pdf"); });
       fallback.appendChild(a);
       panel.appendChild(fallback);
     }
@@ -65,7 +67,9 @@
       dl.setAttribute("href", url);
       if (fallback) fallback.querySelector("a").setAttribute("href", url);
       frameBox.textContent = "";
-      frameBox.appendChild(el("iframe", { src: url + "#toolbar=0&navpanes=0&view=FitH", title: "Résumé preview" }));
+      frameBox.appendChild(touch
+        ? el("img", { src: url.replace(".pdf", ".png"), width: "1700", height: "2200", alt: "Résumé page. Open the PDF for a text version." })
+        : el("iframe", { src: url + "#toolbar=0&navpanes=0&view=FitH", title: "Résumé preview" }));
     }
     document.documentElement.classList.add("resume-open");
     cursor(dlg);

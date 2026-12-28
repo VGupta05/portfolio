@@ -1096,6 +1096,7 @@
     if (a.matches(".site-name")) return "Menu: Home";
     if (a.closest(".site-nav")) return "Menu: " + said(a);
     if (a.closest(".figs")) return "Number source: " + said(a);
+    if (a.closest(".next-study")) return "Next study: " + a.getAttribute("href").split("/")[2];
     if (a.closest(".more")) return "Other study: " + a.getAttribute("href").split("/")[2];
     if (a.matches("summary")) { f = a.querySelector("span"); return a.parentNode.open ? "" : "Code: " + said(f || a); }
     if (a.matches("button") && a.closest("#story")) return "Chart button: " + said(a);
@@ -1148,10 +1149,22 @@
     fold(f, "How I cleaned it", "", borrow(cleanChapter, d));
     fold(f, "What it can't tell you", "", function (b) { b.appendChild(list(d.caveats, "list")); if (d.nextSteps.length) { b.appendChild(el("h3", null, "Next")); b.appendChild(list(d.nextSteps, "list")); } });
     fold(f, "SQL and Python", "", function (b) { d.sql.concat(d.python).forEach(function (x) { codeBlock(b, x); }); });
-    var m = el("div", { "class": "more" }); m.appendChild(el("h2", { "class": "big" }, d.number === 99 ? "The main five" : "The other four"));
+    var m = el("div", { "class": "more" });
     fetch("/data/studies.json").then(function (r) { return r.json(); }).then(function (all) {
-      (all.studies || all).forEach(function (x) {
-        if (x.status !== "live" || x.slug === slug) return;
+      var live = (all.studies || all).filter(function (x) { return x.status === "live"; });
+      var idx = live.findIndex(function (x) { return x.slug === slug; });
+      var next = live.length ? live[(idx + 1) % live.length] : null;
+      if (next && next.slug !== slug) {
+        var nb = el("div", { "class": "next-study" });
+        var na = link("/case-studies/" + next.slug + "/", "");
+        na.className = "fill";
+        na.appendChild(document.createTextNode("Next: " + next.title + " →"));
+        nb.appendChild(na);
+        m.appendChild(nb);
+      }
+      var others = live.filter(function (x) { return x.slug !== slug && x !== next; });
+      if (others.length) m.appendChild(el("h2", { "class": "big" }, "More case studies"));
+      others.forEach(function (x) {
         var a = link("/case-studies/" + x.slug + "/", ""); a.appendChild(el("span", { "class": "mono" }, "CS-" + pad(x.number))); a.appendChild(document.createTextNode(x.title)); m.appendChild(a);
       });
     });
