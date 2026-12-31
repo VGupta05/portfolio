@@ -54,6 +54,9 @@
     if (!isNaN(d)) $("updated").textContent = "Updated " + d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
   }
 
+  // footer year
+  if ($("year")) $("year").textContent = new Date().getFullYear();
+
   // copy email
   var copy = $("copy");
   if (copy) copy.addEventListener("click", function () {

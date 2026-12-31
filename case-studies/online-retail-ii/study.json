@@ -98,7 +98,7 @@
     },
     {
       "ask": "How uneven is the customer base underneath?",
-      "answer": "The gap between buyer tiers is huge. Across 5,852 identified buyers, repeat buyers (2+ orders, 72.4% of accounts) drove 96.7% of net revenue, led by Power buyers (5+ orders, 36.6%) at £13.92M (84.8%) with a higher median order value (£307 vs. £227 for one-off buyers, p < 0.0001). One-off shoppers (27.6% of accounts) made up just 3.3%.",
+      "answer": "Very. Buyers with 5 or more orders were 36.6% of accounts and brought in 84.8% of net revenue. The 27.6% who bought once brought in just 3.3%.",
       "show": [
         "returning_buyer_gbp",
         "new_buyer_gbp"

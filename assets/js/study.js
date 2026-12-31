@@ -389,7 +389,7 @@
             if (from >= 0 && j - from > 8) {
               var band = svgEl("rect", { x: X(from), y: p.t, width: X(j) - X(from), height: H - p.t - p.b, fill: "#E4DFD5", "class": "band" });
               var bandTx = svgEl("text", { x: (X(from) + X(j)) / 2, y: H - p.b - 6, "text-anchor": "middle", "font-size": narrow ? 9.5 : 12, "font-weight": 500, "font-family": "Inter, sans-serif", fill: "#5C5A55", style: "paint-order:stroke;stroke:#FFFFFF;stroke-width:4px;stroke-linejoin:round" }, "no store data");
-              bandG.appendChild(band); bandG.appendChild(bandTx);
+              bandG.appendChild(band); if (!narrow) bandG.appendChild(bandTx); // two labels do not fit side by side on a phone, and the caption says what gray means
               // once the lines are in: a thin line up and down the middle, then it opens left and right
               if (bandDr) {
                 var wait = bandDr.dur + 260 * bandNo++;
@@ -632,6 +632,35 @@
     var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); go(); } }, { rootMargin: "250px 0px" });
     io.observe(box);
   }
+  // Phones get a picture of the dashboard. Tapping it opens the picture tall enough to read, and it scrolls sideways.
+  var zoom, zoomBox, zoomFrom;
+  function enlarge(btn, src, alt) {
+    if (!zoom) {
+      zoom = el("dialog", { "class": "resume zoom", "aria-labelledby": "zoom-h", tabindex: "-1" });
+      var panel = el("div", { "class": "resume-panel" }), head = el("div", { "class": "resume-head" });
+      var x = el("button", { type: "button", "class": "resume-x", "aria-label": "Close dashboard picture" }, "×");
+      x.addEventListener("click", function () { zoom.close(); });
+      head.appendChild(el("h2", { id: "zoom-h" }, "Dashboard")); head.appendChild(x);
+      zoomBox = el("div", { "class": "resume-frame", tabindex: "0", role: "region", "aria-label": "Dashboard picture, scrolls sideways" });
+      panel.appendChild(head); panel.appendChild(el("p", { "class": "zoom-tip" }, "Swipe sideways to see the rest.")); panel.appendChild(zoomBox); zoom.appendChild(panel);
+      zoom.addEventListener("click", function (e) { if (e.target === zoom) zoom.close(); });
+      zoom.addEventListener("close", function () { document.documentElement.classList.remove("resume-open"); if (zoomFrom) zoomFrom.focus(); });
+      document.body.appendChild(zoom);
+    }
+    zoomFrom = btn; zoomBox.textContent = ""; zoomBox.appendChild(el("img", { src: src, alt: alt }));
+    document.documentElement.classList.add("resume-open"); zoom.showModal(); zoom.focus(); zoomBox.scrollLeft = 0;
+  }
+  function phonePicture(s, src, alt) {
+    var mobile = el("div", { "class": "dashboard-mobile" }), mf = el("div", { "class": "frame" });
+    var pic = el("img", { alt: alt, width: "1200", height: "750" }), can = typeof HTMLDialogElement === "function";
+    if (can) {
+      var b = el("button", { type: "button", "class": "enlarge" });
+      b.appendChild(pic); b.appendChild(el("span", null, "Tap to enlarge")); mf.appendChild(b);
+      b.addEventListener("click", function () { enlarge(b, src, alt); });
+    } else mf.appendChild(pic);
+    near(mf, function () { pic.src = src; });
+    mobile.appendChild(mf); s.appendChild(mobile);
+  }
   function tableau(s, t) {
     var desktop = el("div", { "class": "dashboard-desktop" }), frame = el("div", { "class": "frame" });
     desktop.appendChild(frame);
@@ -641,9 +670,7 @@
     }
     s.appendChild(desktop);
     near(desktop, embed);
-    var mobile = el("div", { "class": "dashboard-mobile" }), mf = el("div", { "class": "frame" });
-    var pic = el("img", { alt: t.alt, width: "1200", height: "750" }); mf.appendChild(pic); near(mf, function () { pic.src = base + t.mobileImage; });
-    mobile.appendChild(mf); s.appendChild(mobile);
+    phonePicture(s, base + t.mobileImage, t.alt);
     var p = el("p", { "class": "fine" }); p.appendChild(link(t.url, "Open the full dashboard on Tableau Public", true)); s.appendChild(p);
   }
   function powerbi(s, pb) {
@@ -656,9 +683,7 @@
       }
       s.appendChild(desktop);
       near(desktop, embed);
-      var mobile = el("div", { "class": "dashboard-mobile" }), mf = el("div", { "class": "frame" });
-      var pic = el("img", { alt: pb.alt, width: "1200", height: "750" }); mf.appendChild(pic); near(mf, function () { pic.src = base + pb.mobileImage; });
-      mobile.appendChild(mf); s.appendChild(mobile);
+      phonePicture(s, base + pb.mobileImage, pb.alt);
       var p = el("p", { "class": "fine" });
       p.appendChild(link(pb.url, "Open the full dashboard in Power BI", true));
       if (pb.file) {
@@ -992,6 +1017,8 @@
       if (spec.split) g.appendChild(svgEl("rect", { x: L, y: by, width: W - L - 1, height: bh, fill: "#E3DED3", rx: 2 }));
       var b = svgEl("rect", { x: L, y: by, width: Math.max(1, x(q.value) - L), height: bh, rx: 2, fill: spec.split ? "#1A1A1A" : (q.on ? "#8B2E2E" : "#B9B2A5") }); g.appendChild(b);
       var inside = q.value > 74 || spec.split, v = text(q.text, inside ? (spec.split ? L + 8 : x(q.value) - 8) : x(q.value) + 7, mid, { w: 500, a: inside && !spec.split ? "end" : "start", f: inside && (q.on || spec.split) ? "#FFFFFF" : "#1A1A1A", n: inside, s: small ? 12 : 13.5 });
+      // a number that would land on the 50% line starts just past it instead
+      if (!inside && x(q.value) + 3 < x(50) && x(q.value) + 11 + v.getComputedTextLength() > x(50)) v.setAttribute("x", x(50) + 7);
       if (spec.split) text(100 - q.value + "%", W - 9, mid, { a: "end", f: "#5C5A55", n: 1, s: small ? 12 : 13.5 });
       if (!still) {
         b.style.transformOrigin = L + "px 0"; b.style.transform = "scaleX(0)"; v.style.opacity = 0; b.getBoundingClientRect();
@@ -1000,7 +1027,8 @@
         requestAnimationFrame(function () { b.style.transform = "scaleX(1)"; v.style.opacity = 1; });
       }
     });
-    var half = svgEl("line", { x1: x(50), x2: x(50), y1: T, y2: H - B + 3, stroke: spec.split ? "#8C8982" : "#5C5A55", "stroke-dasharray": "3 3" });
+    // The 50% line. With the names above the bars it only crosses the bars, so it never runs through a name.
+    var half = svgEl("path", { d: top ? spec.rows.map(function (q, i) { var y = T + i * rh + 20; return "M" + x(50) + "," + y + "V" + (y + Math.min(30, rh - 28) + 5); }).join("") : "M" + x(50) + "," + T + "V" + (H - B + 3), stroke: spec.split ? "#8C8982" : "#5C5A55", "stroke-dasharray": "3 3" });
     g.appendChild(half); [].slice.call(g.querySelectorAll("text")).forEach(function (t) { g.appendChild(t); }); // words stay in front of the line
     text(spec.half || "50%, a coin flip", x(50), H - 5, { a: "middle", s: 11.5, f: "#5C5A55" });
     if (was && g.animate) { // the last question's bars fade out while these grow in
@@ -1087,10 +1115,10 @@
     var a = t.closest("a, button, summary"), f;
     function said(n) { return (n.textContent || n.getAttribute("aria-label") || "").replace(/^[↻\s]+/, "").trim(); }
     if (!a) {
-      if (t.closest(".dashboard-mobile")) return "Dashboard picture (not clickable)";
       if (t.closest("#story svg")) return "Chart: the graph itself";
       return "";
     }
+    if (a.matches(".enlarge")) return "Dashboard picture: enlarge";
     if (a.closest("#egg-dialog")) return "Popup: " + (a.id === "egg-close" ? "Close" : said(a));
     if (a.matches(".fold > summary, .dots button, [data-resume], #copy, .theme-toggle, dialog *")) return "";
     if (a.matches(".site-name")) return "Menu: Home";

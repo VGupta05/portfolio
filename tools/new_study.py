@@ -81,7 +81,7 @@ STUB = """<!DOCTYPE html>
     </div>
     <div class="base">
       <div class="clocks"><span>Seattle <b id="sea">--:--</b></span><span>Minneapolis <b id="msp">--:--</b></span><span id="updated"></span></div>
-      <p>© 2026 Vardaan Gupta. Public data only. <a href="https://github.com/VGupta05/portfolio" target="_blank" rel="noopener">Source on GitHub</a></p>
+      <p>© <span id="year">2026</span> Vardaan Gupta. Public data only. <a href="https://github.com/VGupta05/portfolio" target="_blank" rel="noopener">Source on GitHub</a></p>
     </div>
   </div>
 </footer>
