@@ -100,7 +100,7 @@
     },
     {
       "ask": "After beans jump like in 2024–2026, how long does the lag take?",
-      "answer": "Across all 363 valid months, this month's shelf price lines up best with the bean price from two months ago (r = 0.331). Since 2020 it's been slower, with the best match at 5 to 6 months.",
+      "answer": "About 5 to 6 months. That's how far back the bean price best matches the shelf price since 2020. Across all 363 valid months, it's 2 months (r = 0.331).",
       "show": [
         "bean_index",
         "retail_index"
@@ -109,7 +109,7 @@
         "from": 384,
         "to": 418
       },
-      "evidence": "sql/03_lag.sql"
+      "evidence": "python/deep_check.py"
     },
     {
       "ask": "When beans drop back down, do shelf prices follow?",
